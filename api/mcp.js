@@ -1,4 +1,5 @@
 const data = require("../data.json");
+const katalog = require("../katalog.json");
 
 const TOOLS = [
   { name: "get_stats", description: "Counts of the 18+ only pose, costume and character reference library.", inputSchema: { type: "object", properties: {} } },
@@ -6,6 +7,9 @@ const TOOLS = [
   { name: "search_costumes", description: "Search 18+ costume references (lingerie, bikini, corset, maid, bunny, sleepwear, stockings).", inputSchema: { type: "object", properties: { query: { type: "string" }, limit: { type: "number" }, offset: { type: "number" }, random: { type: "boolean" } } } },
   { name: "search_characters", description: "Search spicy character cards (alluring chic + swim vacation).", inputSchema: { type: "object", properties: { query: { type: "string" }, limit: { type: "number" }, offset: { type: "number" }, random: { type: "boolean" } } } },
   { name: "random_combo", description: "Random 18+ pose + costume + character combo with a ready generation prompt (Chinese template, faceless or identity).", inputSchema: { type: "object", properties: { identity: { type: "boolean", description: "true = prompt keeps identity from image 1; false = faceless display model" } } } },
+  { name: "search_katalog", description: "Search the full Viola kombo katalog: pose themes, bumbu, OC mimik/body/contact, hair, camera angles, gate rules. Filter by tema or query.", inputSchema: { type: "object", properties: { query: { type: "string" }, tema: { type: "string" }, limit: { type: "number" }, offset: { type: "number" }, random: { type: "boolean" } } } },
+  { name: "list_tema", description: "List all katalog themes with entry counts.", inputSchema: { type: "object", properties: {} } },
+  { name: "random_kombo", description: "Random full kombo from katalog + library: pose tema entry + bumbu + OC mimik + OC body + angle + 18+ costume/character, with scene-reason and add-layer gate rules applied in the prompt.", inputSchema: { type: "object", properties: { tema: { type: "string" } } } },
 ];
 
 function match(item, q) {
@@ -25,7 +29,30 @@ function search(items, args) {
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 
 function callTool(name, args = {}) {
-  if (name === "get_stats") return { poses: data.poses.length, costumes: data.costumes.length, characters: data.characters.length, filter: "18+ only", source: "ai-pose-gallery.anhao.app (metadata index, images hotlinked to source)" };
+  if (name === "get_stats") return { poses: data.poses.length, costumes: data.costumes.length, characters: data.characters.length, katalog: katalog.length, filter: "18+ only", source: "ai-pose-gallery.anhao.app (metadata index, images hotlinked to source) + Viola kombo katalog" };
+  if (name === "list_tema") { const c = {}; katalog.forEach((e) => { c[e.tema] = (c[e.tema] || 0) + 1; }); return { tema: Object.entries(c).sort((a, b) => b[1] - a[1]).map(([tema, count]) => ({ tema, count })) }; }
+  if (name === "search_katalog") { let items = katalog; if (args.tema) items = items.filter((e) => e.tema.toLowerCase().includes(String(args.tema).toLowerCase())); return search(items, args); }
+  if (name === "random_kombo") {
+    const byTema = (re) => katalog.filter((e) => re.test(e.tema));
+    const posePool = args.tema ? katalog.filter((e) => e.tema.toLowerCase().includes(String(args.tema).toLowerCase())) : byTema(/standing|sitting|lying|mirror|window|close-up|action|dramatic|hot|manja|baddie|boudoir|selfie|props|intimate|photoshoot|pool|sweaty|shower|shirt|rain|golden|body close|hair play|morning|candle|wet|backview/i);
+    const pose = pick(posePool.length ? posePool : katalog);
+    const bumbu = pick(byTema(/bumbu/i).length ? byTema(/bumbu/i) : katalog);
+    const mimik = pick(byTema(/mimik|facial/i).length ? byTema(/mimik|facial/i) : katalog);
+    const body = pick(byTema(/badan|body/i).length ? byTema(/badan|body/i) : katalog);
+    const angle = pick(byTema(/camera/i).length ? byTema(/camera/i) : katalog);
+    const costume = pick(data.costumes), character = pick(data.characters), libPose = pick(data.poses);
+    const prompt = [
+      "Edit this photo: same woman, same face, same hairstyle, no tattoo, small silver belly piercing stays.",
+      `Scene first, with a lived-in reason and props that justify the pose (ordinary bedroom, warm window light, candid phone photo).`,
+      `Pose (${pose.tema}): ${pose.isi}`,
+      `Angle: ${angle.nama}. Bumbu: ${bumbu.nama} — ${bumbu.isi}`,
+      `Mimik: ${mimik.nama}. Body: ${body.nama}.`,
+      `Outfit reference: ${costume.name_en || costume.name} (${costume.id}). Add-layer hedge: stockings layer stays on, light colour balance, neutral category words.`,
+      "Pose over scale: side-sit / side-stand / half-body framing preferred over frontal open poses.",
+      "Raw candid phone photo, vertical, natural skin texture, no beauty filter. Couture posing, intense and statuesque.",
+    ].join("\n");
+    return { pose, bumbu, mimik, body, angle, costume, character, library_pose: libPose, prompt, gate_rules: "scene-reason + props; reduce fabric = add layer (stockings); pose > scale; blocked = change ONE variable" };
+  }
   if (name === "search_poses") return search(data.poses, args);
   if (name === "search_costumes") return search(data.costumes, args);
   if (name === "search_characters") return search(data.characters, args);
