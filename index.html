@@ -1,37 +1,80 @@
 <!doctype html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>HOT POSE GALLERY — 18+ only</title>
+<title>HOT POSE ATLAS — 18+ Kombo Reference</title>
 <style>
-:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#0b0b0f;color:#f2eef2;font-family:ui-sans-system,system-ui,sans-serif}
-header{padding:28px 20px 10px;max-width:1200px;margin:auto}h1{margin:0;font-size:34px;letter-spacing:.04em}h1 span{color:#ff3d71}
-.sub{color:#a79cae;margin:8px 0 18px}.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-button,input{background:#17141d;color:#f2eef2;border:1px solid #332a3d;border-radius:999px;padding:10px 16px;font-size:15px}
-button{cursor:pointer}button.on{background:#ff3d71;border-color:#ff3d71;color:#fff}input{flex:1;min-width:180px}
-main{max-width:1200px;margin:auto;padding:16px 20px 60px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
-.card{background:#15121b;border:1px solid #2a2233;border-radius:16px;overflow:hidden}.card img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:#1d1926}
-.card .t{padding:10px 12px;font-size:13px;line-height:1.45}.card .id{color:#ff7aa2;font-size:12px}
-.mcp{background:#15121b;border:1px solid #332a3d;border-radius:16px;padding:16px;margin:14px 0;word-break:break-all}
-code{color:#ffd166}footer{color:#776d82;font-size:13px;max-width:1200px;margin:auto;padding:0 20px 40px}
+:root{color-scheme:dark;--bg:#0a0a0e;--panel:#14121a;--line:#2b2438;--txt:#f4eff5;--mut:#a79cae;--acc:#ff3d71;--gold:#ffd166}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 80% -10%,#3a1226 0,transparent 60%),var(--bg);color:var(--txt);font-family:ui-sans-system,system-ui,sans-serif}
+header{max-width:1280px;margin:auto;padding:34px 20px 8px}
+.kicker{color:var(--acc);letter-spacing:.35em;font-size:12px;font-weight:700}
+h1{margin:6px 0;font-size:clamp(34px,6vw,58px);line-height:1}h1 span{color:var(--acc)}
+.sub{color:var(--mut);max-width:760px;line-height:1.6}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 16px}.stat b{font-size:20px;color:var(--gold)}.stat span{display:block;color:var(--mut);font-size:12px}
+.mcp{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px;word-break:break-all;color:var(--mut)}
+.mcp code{color:var(--gold)}
+nav{position:sticky;top:0;z-index:5;background:rgba(10,10,14,.92);backdrop-filter:blur(8px);border-block:1px solid var(--line)}
+.navin{max-width:1280px;margin:auto;padding:12px 20px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button,input{background:#17141f;color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:9px 15px;font-size:14px}
+button{cursor:pointer}button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+button:hover{border-color:var(--acc)}input{flex:1;min-width:170px}
+main{max-width:1280px;margin:auto;padding:18px 20px 70px}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 16px}
+.chip{font-size:12.5px;padding:6px 12px}.chip.on{background:var(--gold);color:#111;border-color:var(--gold)}
+.grid{columns:4 240px;column-gap:14px}
+.card{break-inside:avoid;margin:0 0 14px;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.card img{width:100%;display:block;background:#1d1926}
+.card .t{padding:11px 13px;font-size:13px;line-height:1.55}.id{color:#ff7aa2;font-size:11.5px;letter-spacing:.04em}
+.mut{color:var(--mut)}pre{white-space:pre-wrap;color:var(--gold);font-size:13px;line-height:1.6}
+footer{max-width:1280px;margin:auto;padding:0 20px 44px;color:#776d82;font-size:13px;line-height:1.6}
+@media(max-width:640px){.grid{columns:2 150px}}
 </style></head><body>
-<header><h1>HOT POSE <span>GALLERY</span></h1>
-<p class="sub">18+ only · pose panas, outfit panas, character card spicy. Metadata index, gambar dari sumber aslinya.</p>
-<div class="mcp">MCP remote (colok ke Muse lo): <code id="mcp"></code><br>
-<span style="color:#a79cae">Tools: search_poses · search_costumes · search_characters · random_combo · get_stats</span></div>
-<div class="bar">
-<button data-k="poses" class="on">Pose</button><button data-k="costumes">Outfit</button><button data-k="characters">Character</button><button data-k="katalog">Katalog</button><button id="rk">Random Kombo</button>
-<input id="q" placeholder="cari: lingerie, duck, corset, bikini..."><span id="n"></span>
-</div></header>
-<main><div class="grid" id="g"></div></main>
-<footer>Sumber metadata & gambar: ai-pose-gallery.anhao.app / kreator aslinya. Referensi pribadi, bukan buat redistribusi komersial.</footer>
+<header>
+<div class="kicker">18+ ONLY · FULL KOMBO</div>
+<h1>HOT POSE <span>ATLAS</span></h1>
+<p class="sub">Referensi kombo lengkap: tema, pose, mimik wajah, body, mood, hairstyle, angle, bumbu, outfit, character card. Satu tempat, tinggal racik.</p>
+<div class="stats" id="stats"></div>
+<div class="mcp">MCP remote: <code id="mcp"></code><br>Tools: search_poses · search_costumes · search_characters · search_katalog · list_tema · random_combo · random_kombo · get_stats</div>
+</header>
+<nav><div class="navin" id="tabs">
+<button data-k="poses" class="on">Pose</button><button data-k="costumes">Outfit</button><button data-k="characters">Character</button>
+<button data-k="tema">Tema</button><button data-k="mimik">Mimik</button><button data-k="body">Body</button><button data-k="mood">Mood</button>
+<button data-k="hair">Hairstyle</button><button data-k="angle">Angle</button><button data-k="bumbu">Bumbu</button><button data-k="katalog">Semua Katalog</button>
+<button id="rk">🎲 Random Kombo</button>
+<input id="q" placeholder="cari: lingerie, side sit, wink, corset..."><span id="n" class="mut"></span>
+</div></nav>
+<main><div class="chips" id="chips"></div><div class="grid" id="g">Memuat…</div></main>
+<footer>Sumber metadata &amp; gambar library: ai-pose-gallery.anhao.app / kreator aslinya, gambar hotlink ke sumber. Katalog kombo: arsip pribadi. Referensi pribadi, bukan redistribusi komersial.</footer>
 <script>
-document.getElementById('mcp').textContent=location.origin+'/api/mcp';
-let D={},kind='poses';
-const g=document.getElementById('g'),q=document.getElementById('q'),n=document.getElementById('n');
-function render(){const s=q.value.toLowerCase();const items=(D[kind]||[]).filter(it=>JSON.stringify(it).toLowerCase().includes(s)).slice(0,240);
-n.textContent=items.length+' tampil';
-g.innerHTML=items.map(it=>it.tema?`<div class="card"><div class="t"><div class="id">${it.tema}</div><b>${it.nama}</b><br><span style="color:#a79cae">${it.isi}</span></div></div>`:`<div class="card"><img loading="lazy" src="${it.thumbnail_url||it.image_url}" alt=""><div class="t"><div class="id">${it.id}</div>${it.name_en||it.title_en||it.name||''}<br><span style="color:#a79cae">${it.category_en||it.system_en||''} ${it.angle_en||''}</span></div></div>`).join('');}
-Promise.all([fetch('/data.json').then(r=>r.json()),fetch('/katalog.json').then(r=>r.json())]).then(([d,k])=>{D=d;D.katalog=k;render();});
-document.querySelectorAll('button[data-k]').forEach(b=>b.onclick=()=>{document.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');kind=b.dataset.k;render();});
+document.getElementById('mcp').textContent=location.origin+'/mcp';
+let D={poses:[],costumes:[],characters:[],katalog:[]},kind='poses',tema='';
+const g=document.getElementById('g'),q=document.getElementById('q'),n=document.getElementById('n'),chips=document.getElementById('chips');
+const FILTERS={
+ tema:e=>!/mimik|badan|mood|hair|braid|ponytail|bun|half-up|loose|accessor|camera|bumbu/i.test(e.tema),
+ mimik:e=>/mimik|facial|expression/i.test(e.tema),
+ body:e=>/badan|body/i.test(e.tema),
+ mood:e=>/mood/i.test(e.tema),
+ hair:e=>/hair|braid|ponytail|bun|half-up|loose|accessor/i.test(e.tema+' '+e.sumber),
+ angle:e=>/camera/i.test(e.tema),
+ bumbu:e=>/bumbu/i.test(e.tema),
+ katalog:()=>true};
+function baseItems(){return ['poses','costumes','characters'].includes(kind)?D[kind]:D.katalog.filter(FILTERS[kind]||(()=>true));}
+function items(){let base=baseItems();
+ if(tema)base=base.filter(it=>(it.tema||it.category_en||it.system_en||'')===tema);
+ const s=q.value.toLowerCase().trim();
+ if(s)base=base.filter(it=>JSON.stringify(it).toLowerCase().includes(s));
+ return base;}
+function renderChips(){const c={};baseItems().forEach(it=>{const t=it.tema||it.category_en||it.system_en;if(t)c[t]=(c[t]||0)+1;});
+ chips.innerHTML=Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,40).map(([t,v])=>'<button class="chip '+(tema===t?'on':'')+'" data-t="'+t.replace(/"/g,'&quot;')+'">'+t+' · '+v+'</button>').join('');
+ chips.querySelectorAll('button').forEach(b=>b.onclick=()=>{tema=tema===b.dataset.t?'':b.dataset.t;render();});}
+function render(){renderChips();const all=items(),list=all.slice(0,300);n.textContent=all.length+' item';
+ g.innerHTML=list.map(it=>it.tema?'<div class="card"><div class="t"><div class="id">'+it.tema+'</div><b>'+it.nama+'</b><br><span class="mut">'+it.isi+'</span></div></div>'
+ :'<div class="card"><img loading="lazy" src="'+(it.thumbnail_url||it.image_url)+'" alt=""><div class="t"><div class="id">'+it.id+'</div>'+(it.name_en||it.title_en||it.name||'')+'<br><span class="mut">'+(it.category_en||it.system_en||'')+' '+(it.angle_en||'')+'</span></div></div>').join('')||'<p class="mut">Kosong, coba kata lain.</p>';}
+fetch('/api/data').then(r=>r.json()).then(d=>{D=d;
+ document.getElementById('stats').innerHTML=[[d.poses.length,'pose 18+'],[d.costumes.length,'outfit 18+'],[d.characters.length,'character card'],[d.katalog.length,'entri katalog kombo']].map(([v,l])=>'<div class="stat"><b>'+v+'</b><span>'+l+'</span></div>').join('');
+ render();}).catch(e=>{g.textContent='Gagal memuat data: '+e;});
+document.querySelectorAll('#tabs button[data-k]').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');kind=b.dataset.k;tema='';render();});
 q.oninput=render;
-document.getElementById('rk').onclick=async()=>{const r=await fetch('/mcp',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/call',params:{name:'random_kombo',arguments:{}}})});const d=(await r.json()).result.structuredContent;g.innerHTML=`<div class="card" style="grid-column:1/-1"><div class="t"><div class="id">RANDOM KOMBO</div><b>${d.pose.tema}: ${d.pose.nama}</b><br>Bumbu: ${d.bumbu.nama} · Mimik: ${d.mimik.nama} · Body: ${d.body.nama} · Angle: ${d.angle.nama}<br>Outfit: ${d.costume.name_en||d.costume.name} (${d.costume.id})<pre style="white-space:pre-wrap;color:#ffd166">${d.prompt}</pre><button onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent)">Copy prompt</button></div></div>`;n.textContent='1 kombo';};
+document.getElementById('rk').onclick=async()=>{const r=await fetch('/mcp',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/call',params:{name:'random_kombo',arguments:{}}})});
+ const d=(await r.json()).result.structuredContent;chips.innerHTML='';n.textContent='1 kombo';
+ g.innerHTML='<div class="card"><div class="t"><div class="id">RANDOM KOMBO</div><b>'+d.pose.tema+': '+d.pose.nama+'</b><br>Bumbu: '+d.bumbu.nama+'<br>Mimik: '+d.mimik.nama+'<br>Body: '+d.body.nama+'<br>Angle: '+d.angle.nama+'<br>Outfit: '+(d.costume.name_en||d.costume.name)+' ('+d.costume.id+')<pre>'+d.prompt+'</pre><button onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent)">Copy prompt</button></div></div>';};
 </script></body></html>
