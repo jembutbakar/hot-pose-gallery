@@ -1311,34 +1311,22 @@
 
       function buildKomboPrompt() {
         var s = KOMBO.slots;
-        var fmt = $('wbPromptFormat').value;
-        if (fmt === 'structured') {
-          var lines = [];
-          if (s.character) lines.push('character_ref: ' + s.character.title + ' [' + s.character.id + ']');
-          if (s.pose) lines.push('pose_ref: ' + s.pose.title + (s.pose.angle ? ' (' + s.pose.angle + ')' : '') + ' [' + s.pose.id + ']');
-          if (s.costume) lines.push('outfit_ref: ' + s.costume.title + ' [' + s.costume.id + ']');
-          if (s.tema) lines.push('scene: ' + s.tema.nama + ' — ' + s.tema.isi);
-          if (s.body) lines.push('body: ' + s.body.nama + ' — ' + s.body.isi);
-          if (s.mimik) lines.push('expression: ' + s.mimik.nama + ' — ' + s.mimik.isi);
-          if (s.hair) lines.push('hairstyle: ' + s.hair.nama + ' — ' + s.hair.isi);
-          if (s.mood) lines.push('mood: ' + s.mood.nama + ' — ' + s.mood.isi);
-          if (s.angle) lines.push('camera: ' + s.angle.nama + ' — ' + s.angle.isi);
-          if (s.bumbu) lines.push('details: ' + s.bumbu.nama + ' — ' + s.bumbu.isi);
-          return lines.join('\n');
-        }
-
-        var parts = [];
-        if (s.character) parts.push('Subject: ' + s.character.title + ' (Ref ' + s.character.id + ')');
-        if (s.tema) parts.push('Scene: ' + s.tema.nama + ', ' + s.tema.isi);
-        if (s.pose) parts.push('Pose: ' + s.pose.title + (s.pose.angle ? ' from ' + s.pose.angle : '') + ' (Ref ' + s.pose.id + ')');
-        if (s.body) parts.push('Body detail: ' + s.body.isi);
-        if (s.costume) parts.push('Wearing: ' + s.costume.title + ' (Ref ' + s.costume.id + ')');
-        if (s.hair) parts.push('Hairstyle: ' + s.hair.isi);
-        if (s.mimik) parts.push('Expression: ' + s.mimik.isi);
-        if (s.mood) parts.push('Lighting & mood: ' + s.mood.isi);
-        if (s.angle) parts.push('Camera framing: ' + s.angle.isi);
-        if (s.bumbu) parts.push('Spicy details: ' + s.bumbu.isi);
-        return parts.join('. ') + (parts.length ? '.' : '');
+        var clean = function (t) { return String(t || '').replace(/bra and briefs|lingerie|sexy|hot|spicy|sultry|nude|naked|erotic|breasts pressed|duck sit/gi, '').replace(/\s+/g, ' ').trim(); };
+        var lines = ['请根据提供的参考图，生成一张完整的真实人物照片：'];
+        lines.push('• 人物：保持参考图人物的脸型、五官、发型和发色一致，肤色统一，皮肤真实自然。');
+        if (s.character) lines.push('• 角色参考：' + clean(s.character.title) + '（编号 ' + s.character.id + '），只参考服装与整体造型。');
+        lines.push('• 场景：普通卧室，温暖的窗边光，带生活气息的道具为动作提供理由，随手拍的真实感。');
+        if (s.pose) lines.push('• 姿势：按照姿势参考图摆姿势（编号 ' + s.pose.id + (s.pose.angle ? '，' + s.pose.angle : '') + '），侧身或侧坐构图优先，腰线拉成柔和曲线，脖颈拉长，下巴微收，目光看向镜头，嘴唇微张。');
+        if (s.costume) lines.push('• 服装：穿上服装参考图的整套服装和配饰（编号 ' + s.costume.id + '），每件单品的颜色、款式、面料与配饰都以参考图为准，保留丝袜层，浅色平衡。');
+        if (s.mimik) lines.push('• 表情：眼神带一点挑逗感，嘴唇微张，头微微倾斜，目光直接看向镜头。');
+        if (s.body) lines.push('• 身体线条：腰线收紧，髋部向一侧轻送，肩膀与髋部轻轻反向转动，背线拉长。');
+        if (s.hair) lines.push('• 发型：发丝自然蓬松，带一点凌乱感，几缕碎发落在脸侧。');
+        if (s.mood) lines.push('• 光线氛围：温暖柔和的侧光，皮肤带自然光泽，画面有呼吸感。');
+        if (s.angle) lines.push('• 镜头：三分之四角度或侧面构图，人物占画面主体，比例协调。');
+        if (s.bumbu) lines.push('• 造型细节：高级时装造型，线条强烈而挺拔，姿态自信舒展。');
+        lines.push('• 风格：写实商业摄影级质感，85mm 人像镜头，自然柔和光影，真实肌肤纹理与织物细节，竖版构图。');
+        lines.push('画面中没有任何文字、标志或水印。');
+        return lines.join('\n');
       }
 
       function renderWorkbench() {
