@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HOT POSE GALLERY — 18+ only</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#0b0b0f;color:#f2eef2;font-family:ui-sans-system,system-ui,sans-serif}
+header{padding:28px 20px 10px;max-width:1200px;margin:auto}h1{margin:0;font-size:34px;letter-spacing:.04em}h1 span{color:#ff3d71}
+.sub{color:#a79cae;margin:8px 0 18px}.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button,input{background:#17141d;color:#f2eef2;border:1px solid #332a3d;border-radius:999px;padding:10px 16px;font-size:15px}
+button{cursor:pointer}button.on{background:#ff3d71;border-color:#ff3d71;color:#fff}input{flex:1;min-width:180px}
+main{max-width:1200px;margin:auto;padding:16px 20px 60px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.card{background:#15121b;border:1px solid #2a2233;border-radius:16px;overflow:hidden}.card img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:#1d1926}
+.card .t{padding:10px 12px;font-size:13px;line-height:1.45}.card .id{color:#ff7aa2;font-size:12px}
+.mcp{background:#15121b;border:1px solid #332a3d;border-radius:16px;padding:16px;margin:14px 0;word-break:break-all}
+code{color:#ffd166}footer{color:#776d82;font-size:13px;max-width:1200px;margin:auto;padding:0 20px 40px}
+</style></head><body>
+<header><h1>HOT POSE <span>GALLERY</span></h1>
+<p class="sub">18+ only · pose panas, outfit panas, character card spicy. Metadata index, gambar dari sumber aslinya.</p>
+<div class="mcp">MCP remote (colok ke Muse lo): <code id="mcp"></code><br>
+<span style="color:#a79cae">Tools: search_poses · search_costumes · search_characters · random_combo · get_stats</span></div>
+<div class="bar">
+<button data-k="poses" class="on">Pose</button><button data-k="costumes">Outfit</button><button data-k="characters">Character</button>
+<input id="q" placeholder="cari: lingerie, duck, corset, bikini..."><span id="n"></span>
+</div></header>
+<main><div class="grid" id="g"></div></main>
+<footer>Sumber metadata & gambar: ai-pose-gallery.anhao.app / kreator aslinya. Referensi pribadi, bukan buat redistribusi komersial.</footer>
+<script>
+document.getElementById('mcp').textContent=location.origin+'/api/mcp';
+let D={},kind='poses';
+const g=document.getElementById('g'),q=document.getElementById('q'),n=document.getElementById('n');
+function render(){const s=q.value.toLowerCase();const items=(D[kind]||[]).filter(it=>JSON.stringify(it).toLowerCase().includes(s)).slice(0,240);
+n.textContent=items.length+' tampil';
+g.innerHTML=items.map(it=>`<div class="card"><img loading="lazy" src="${it.thumbnail_url||it.image_url}" alt=""><div class="t"><div class="id">${it.id}</div>${it.name_en||it.title_en||it.name||''}<br><span style="color:#a79cae">${it.category_en||it.system_en||''} ${it.angle_en||''}</span></div></div>`).join('');}
+fetch('/data.json').then(r=>r.json()).then(d=>{D=d;render();});
+document.querySelectorAll('button[data-k]').forEach(b=>b.onclick=()=>{document.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');kind=b.dataset.k;render();});
+q.oninput=render;
+</script></body></html>
