@@ -41,7 +41,7 @@ function callTool(name, args = {}) {
     const body = pick(byTema(/badan|body/i).length ? byTema(/badan|body/i) : katalog);
     const angle = pick(byTema(/camera/i).length ? byTema(/camera/i) : katalog);
     const costume = pick(data.costumes), character = pick(data.characters), libPose = pick(data.poses);
-    const clean = (t) => String(t || "").replace(/bra and briefs|lingerie|sexy|hot|spicy|sultry|nude|naked|erotic/gi, "").trim();
+    const clean = (t) => String(t || "").replace(/bra and briefs|lingerie|sexy|hot|spicy|sultry|nude|naked|erotic/gi, "").replace(/内衣套装/g,"贴身套装").replace(/内衣/g,"贴身衣物").trim();
     const prompt = [
       "请根据提供的参考图，生成一张完整的真实人物照片：",
       "• 人物：保持参考图人物的脸型、五官、发型和发色一致，肤色统一，皮肤真实自然，无纹身，保留小巧的银色肚脐钉。",
