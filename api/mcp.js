@@ -60,7 +60,12 @@ function callTool(name, args = {}) {
       "• 风格：写实商业摄影级质感，85mm 人像镜头，自然柔和光影，真实肌肤纹理与织物细节，竖版构图，高级时装造型，强烈而挺拔。",
       "画面中没有任何文字、标志或水印。",
     ].join("\n");
-    return { star, pose, bumbu, mimik, body, angle, costume, character, library_pose: libPose, prompt, gate_rules: "anti-tabrak: satu slot bintang; character XOR outfit; angle muka kelihatan; " + "scene-reason + props; reduce fabric = add layer (stockings); pose > scale; blocked = change ONE variable" };
+    const temaMap = { standing: /standing/i, sitting: /sitting/i, lying: /lying/i, kneeling: /sitting|lying/i, crouching: /sitting/i, leaning: /standing|window/i };
+    const cat = String(libPose.category_en || "").toLowerCase();
+    const temaRe = temaMap[Object.keys(temaMap).find((k) => cat.includes(k))] || /standing|sitting/i;
+    const temaPool = katalog.filter((e) => temaRe.test(e.tema));
+    const tema = temaPool.length ? pick(temaPool) : pose;
+    return { star, tema, pose: tema, bumbu, mimik, body, angle, costume, character, library_pose: libPose, prompt, gate_rules: "anti-tabrak: satu slot bintang; character XOR outfit; angle muka kelihatan; " + "scene-reason + props; reduce fabric = add layer (stockings); pose > scale; blocked = change ONE variable" };
   }
   if (name === "search_poses") return search(data.poses, args);
   if (name === "search_costumes") return search(data.costumes, args);
