@@ -39,19 +39,28 @@ function callTool(name, args = {}) {
     const bumbu = pick(byTema(/bumbu/i).length ? byTema(/bumbu/i) : katalog);
     const mimik = pick(byTema(/mimik|facial/i).length ? byTema(/mimik|facial/i) : katalog);
     const body = pick(byTema(/badan|body/i).length ? byTema(/badan|body/i) : katalog);
-    const angle = pick(byTema(/camera/i).length ? byTema(/camera/i) : katalog);
-    const costume = pick(data.costumes), character = pick(data.characters), libPose = pick(data.poses);
+    const anglePool = byTema(/camera/i).filter((e) => !/back|behind/i.test(e.nama + e.isi)); const angle = pick(anglePool.length ? anglePool : katalog);
+    // Anti-tabrak: satu slot bintang, slot lain turun level. Character XOR outfit.
+    const hotCostume = /SXY|LNG|lingerie|bunny|bikini|内衣|兔女郎|比基尼/i;
+    const hotPose = /pair|prone|duck|kneel|四肢着地|鸭子坐|跪/i;
+    const star = Math.random() < 0.5 ? "outfit" : "pose";
+    const costumePool = data.costumes.filter((c) => star === "outfit" ? true : !hotCostume.test(JSON.stringify(c)));
+    const poseLibPool = data.poses.filter((x) => star === "pose" ? !/pair/i.test(x.id) : !hotPose.test(JSON.stringify(x)) && !/pair/i.test(x.id));
+    const useCharacter = Math.random() < 0.4;
+    const costume = useCharacter ? null : pick(costumePool.length ? costumePool : data.costumes);
+    const character = useCharacter ? pick(data.characters) : null;
+    const libPose = pick(poseLibPool.length ? poseLibPool : data.poses);
     const clean = (t) => String(t || "").replace(/bra and briefs|lingerie|sexy|hot|spicy|sultry|nude|naked|erotic/gi, "").replace(/内衣套装/g,"贴身套装").replace(/内衣/g,"贴身衣物").trim();
     const prompt = [
       "请根据提供的参考图，生成一张完整的真实人物照片：",
       "• 人物：保持参考图人物的脸型、五官、发型和发色一致，肤色统一，皮肤真实自然，无纹身，保留小巧的银色肚脐钉。",
       `• 场景：普通卧室，温暖的窗边光，带生活气息的道具为动作提供理由，随手拍的真实感。`,
       `• 姿势：按照姿势参考图摆姿势（${libPose.name || "性感站姿"}，${libPose.angle || "正面"}），侧身或侧坐构图优先，腰线拉成柔和曲线，脖颈拉长，下巴微收，目光看向镜头，嘴唇微张。`,
-      `• 服装：穿上服装参考图的整套服装和配饰（${clean(costume.name) || "时尚套装"}），保留丝袜层，浅色平衡，品类词中性。`,
+      character ? `• 服装：按照角色参考卡的整套服装和配饰穿着（${clean(character.name) || "时尚造型"}），保留丝袜层，浅色平衡。` : `• 服装：穿上服装参考图的整套服装和配饰（${clean(costume.name) || "时尚套装"}），保留丝袜层，浅色平衡，品类词中性。`,
       "• 风格：写实商业摄影级质感，85mm 人像镜头，自然柔和光影，真实肌肤纹理与织物细节，竖版构图，高级时装造型，强烈而挺拔。",
       "画面中没有任何文字、标志或水印。",
     ].join("\n");
-    return { pose, bumbu, mimik, body, angle, costume, character, library_pose: libPose, prompt, gate_rules: "scene-reason + props; reduce fabric = add layer (stockings); pose > scale; blocked = change ONE variable" };
+    return { star, pose, bumbu, mimik, body, angle, costume, character, library_pose: libPose, prompt, gate_rules: "anti-tabrak: satu slot bintang; character XOR outfit; angle muka kelihatan; " + "scene-reason + props; reduce fabric = add layer (stockings); pose > scale; blocked = change ONE variable" };
   }
   if (name === "search_poses") return search(data.poses, args);
   if (name === "search_costumes") return search(data.costumes, args);

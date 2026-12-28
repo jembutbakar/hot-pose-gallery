@@ -1400,13 +1400,13 @@
           }
         } catch (err) {}
 
-        if (!KOMBO.locks.character) KOMBO.slots.character = pickRandom(DATA.characters);
-        if (!KOMBO.locks.pose) KOMBO.slots.pose = pickRandom(DATA.poses);
+        if (!KOMBO.locks.character) KOMBO.slots.character = mcpData ? (mcpData.character ? DATA.characters.find(function(c){return c.id===mcpData.character.id;}) || null : null) : null;
+        if (!KOMBO.locks.pose) KOMBO.slots.pose = mcpData && mcpData.library_pose ? DATA.poses.find(function(c){return c.id===mcpData.library_pose.id;}) || pickRandom(DATA.poses) : pickRandom(DATA.poses);
         if (!KOMBO.locks.costume) {
           var matchedCostume = mcpData && mcpData.costume && mcpData.costume.id
             ? DATA.costumes.find(function (c) { return c.id === mcpData.costume.id; })
             : null;
-          KOMBO.slots.costume = matchedCostume || pickRandom(DATA.costumes);
+          KOMBO.slots.costume = mcpData ? matchedCostume : pickRandom(DATA.costumes);
         }
 
         var katBuckets = ['tema', 'mimik', 'body', 'mood', 'hair', 'angle', 'bumbu'];
