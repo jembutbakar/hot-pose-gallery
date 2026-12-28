@@ -1,80 +1,1736 @@
-<!doctype html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>HOT POSE ATLAS — 18+ Kombo Reference</title>
-<style>
-:root{color-scheme:dark;--bg:#0a0a0e;--panel:#14121a;--line:#2b2438;--txt:#f4eff5;--mut:#a79cae;--acc:#ff3d71;--gold:#ffd166}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 80% -10%,#3a1226 0,transparent 60%),var(--bg);color:var(--txt);font-family:ui-sans-system,system-ui,sans-serif}
-header{max-width:1280px;margin:auto;padding:34px 20px 8px}
-.kicker{color:var(--acc);letter-spacing:.35em;font-size:12px;font-weight:700}
-h1{margin:6px 0;font-size:clamp(34px,6vw,58px);line-height:1}h1 span{color:var(--acc)}
-.sub{color:var(--mut);max-width:760px;line-height:1.6}
-.stats{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
-.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 16px}.stat b{font-size:20px;color:var(--gold)}.stat span{display:block;color:var(--mut);font-size:12px}
-.mcp{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px;word-break:break-all;color:var(--mut)}
-.mcp code{color:var(--gold)}
-nav{position:sticky;top:0;z-index:5;background:rgba(10,10,14,.92);backdrop-filter:blur(8px);border-block:1px solid var(--line)}
-.navin{max-width:1280px;margin:auto;padding:12px 20px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-button,input{background:#17141f;color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:9px 15px;font-size:14px}
-button{cursor:pointer}button.on{background:var(--acc);border-color:var(--acc);color:#fff}
-button:hover{border-color:var(--acc)}input{flex:1;min-width:170px}
-main{max-width:1280px;margin:auto;padding:18px 20px 70px}
-.chips{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 16px}
-.chip{font-size:12.5px;padding:6px 12px}.chip.on{background:var(--gold);color:#111;border-color:var(--gold)}
-.grid{columns:4 240px;column-gap:14px}
-.card{break-inside:avoid;margin:0 0 14px;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.card img{width:100%;display:block;background:#1d1926}
-.card .t{padding:11px 13px;font-size:13px;line-height:1.55}.id{color:#ff7aa2;font-size:11.5px;letter-spacing:.04em}
-.mut{color:var(--mut)}pre{white-space:pre-wrap;color:var(--gold);font-size:13px;line-height:1.6}
-footer{max-width:1280px;margin:auto;padding:0 20px 44px;color:#776d82;font-size:13px;line-height:1.6}
-@media(max-width:640px){.grid{columns:2 150px}}
-</style></head><body>
-<header>
-<div class="kicker">18+ ONLY · FULL KOMBO</div>
-<h1>HOT POSE <span>ATLAS</span></h1>
-<p class="sub">Referensi kombo lengkap: tema, pose, mimik wajah, body, mood, hairstyle, angle, bumbu, outfit, character card. Satu tempat, tinggal racik.</p>
-<div class="stats" id="stats"></div>
-<div class="mcp">MCP remote: <code id="mcp"></code><br>Tools: search_poses · search_costumes · search_characters · search_katalog · list_tema · random_combo · random_kombo · get_stats</div>
-</header>
-<nav><div class="navin" id="tabs">
-<button data-k="poses" class="on">Pose</button><button data-k="costumes">Outfit</button><button data-k="characters">Character</button>
-<button data-k="tema">Tema</button><button data-k="mimik">Mimik</button><button data-k="body">Body</button><button data-k="mood">Mood</button>
-<button data-k="hair">Hairstyle</button><button data-k="angle">Angle</button><button data-k="bumbu">Bumbu</button><button data-k="katalog">Semua Katalog</button>
-<button id="rk">🎲 Random Kombo</button>
-<input id="q" placeholder="cari: lingerie, side sit, wink, corset..."><span id="n" class="mut"></span>
-</div></nav>
-<main><div class="chips" id="chips"></div><div class="grid" id="g">Memuat…</div></main>
-<footer>Sumber metadata &amp; gambar library: ai-pose-gallery.anhao.app / kreator aslinya, gambar hotlink ke sumber. Katalog kombo: arsip pribadi. Referensi pribadi, bukan redistribusi komersial.</footer>
-<script>
-document.getElementById('mcp').textContent=location.origin+'/mcp';
-let D={poses:[],costumes:[],characters:[],katalog:[]},kind='poses',tema='';
-const g=document.getElementById('g'),q=document.getElementById('q'),n=document.getElementById('n'),chips=document.getElementById('chips');
-const FILTERS={
- tema:e=>!/mimik|badan|mood|hair|braid|ponytail|bun|half-up|loose|accessor|camera|bumbu/i.test(e.tema),
- mimik:e=>/mimik|facial|expression/i.test(e.tema),
- body:e=>/badan|body/i.test(e.tema),
- mood:e=>/mood/i.test(e.tema),
- hair:e=>/hair|braid|ponytail|bun|half-up|loose|accessor/i.test(e.tema+' '+e.sumber),
- angle:e=>/camera/i.test(e.tema),
- bumbu:e=>/bumbu/i.test(e.tema),
- katalog:()=>true};
-function baseItems(){return ['poses','costumes','characters'].includes(kind)?D[kind]:D.katalog.filter(FILTERS[kind]||(()=>true));}
-function items(){let base=baseItems();
- if(tema)base=base.filter(it=>(it.tema||it.category_en||it.system_en||'')===tema);
- const s=q.value.toLowerCase().trim();
- if(s)base=base.filter(it=>JSON.stringify(it).toLowerCase().includes(s));
- return base;}
-function renderChips(){const c={};baseItems().forEach(it=>{const t=it.tema||it.category_en||it.system_en;if(t)c[t]=(c[t]||0)+1;});
- chips.innerHTML=Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,40).map(([t,v])=>'<button class="chip '+(tema===t?'on':'')+'" data-t="'+t.replace(/"/g,'&quot;')+'">'+t+' · '+v+'</button>').join('');
- chips.querySelectorAll('button').forEach(b=>b.onclick=()=>{tema=tema===b.dataset.t?'':b.dataset.t;render();});}
-function render(){renderChips();const all=items(),list=all.slice(0,300);n.textContent=all.length+' item';
- g.innerHTML=list.map(it=>it.tema?'<div class="card"><div class="t"><div class="id">'+it.tema+'</div><b>'+it.nama+'</b><br><span class="mut">'+it.isi+'</span></div></div>'
- :'<div class="card"><img loading="lazy" src="'+(it.thumbnail_url||it.image_url)+'" alt=""><div class="t"><div class="id">'+it.id+'</div>'+(it.name_en||it.title_en||it.name||'')+'<br><span class="mut">'+(it.category_en||it.system_en||'')+' '+(it.angle_en||'')+'</span></div></div>').join('')||'<p class="mut">Kosong, coba kata lain.</p>';}
-fetch('/api/data').then(r=>r.json()).then(d=>{D=d;
- document.getElementById('stats').innerHTML=[[d.poses.length,'pose 18+'],[d.costumes.length,'outfit 18+'],[d.characters.length,'character card'],[d.katalog.length,'entri katalog kombo']].map(([v,l])=>'<div class="stat"><b>'+v+'</b><span>'+l+'</span></div>').join('');
- render();}).catch(e=>{g.textContent='Gagal memuat data: '+e;});
-document.querySelectorAll('#tabs button[data-k]').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');kind=b.dataset.k;tema='';render();});
-q.oninput=render;
-document.getElementById('rk').onclick=async()=>{const r=await fetch('/mcp',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/call',params:{name:'random_kombo',arguments:{}}})});
- const d=(await r.json()).result.structuredContent;chips.innerHTML='';n.textContent='1 kombo';
- g.innerHTML='<div class="card"><div class="t"><div class="id">RANDOM KOMBO</div><b>'+d.pose.tema+': '+d.pose.nama+'</b><br>Bumbu: '+d.bumbu.nama+'<br>Mimik: '+d.mimik.nama+'<br>Body: '+d.body.nama+'<br>Angle: '+d.angle.nama+'<br>Outfit: '+(d.costume.name_en||d.costume.name)+' ('+d.costume.id+')<pre>'+d.prompt+'</pre><button onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent)">Copy prompt</button></div></div>';};
-</script></body></html>
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>HOT POSE ATLAS — 18+ Kombo Workbench</title>
+  <style>
+    :root {
+      --bg: #09090b;
+      --bg-elev: #111115;
+      --bg-card: #16161c;
+      --bg-hover: #1e1e26;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #f4f4f5;
+      --text-muted: #a1a1aa;
+      --text-dim: #71717a;
+      --accent: #f43f5e;
+      --accent-soft: rgba(244, 63, 94, 0.15);
+      --accent-border: rgba(244, 63, 94, 0.45);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --emerald: #10b981;
+      --radius: 14px;
+      --radius-sm: 9px;
+      --sidebar-w: 268px;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: none; }
+    a { color: inherit; text-decoration: none; }
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.14); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.25); }
+
+    .app-shell { display: flex; min-height: 100vh; }
+
+    .sidebar {
+      position: fixed; top: 0; left: 0; bottom: 0; width: var(--sidebar-w);
+      background: var(--bg-elev); border-right: 1px solid var(--border);
+      display: flex; flex-direction: column; z-index: 40;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), width 0.22s ease;
+    }
+    .sidebar.collapsed { transform: translateX(-100%); }
+    .sidebar-backdrop {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.65); backdrop-filter: blur(4px); z-index: 35;
+    }
+    .sidebar-head {
+      padding: 18px 16px 14px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, #f43f5e, #fb923c);
+      display: grid; place-items: center; font-weight: 800; font-size: 13px; color: #fff;
+      box-shadow: 0 6px 18px rgba(244, 63, 94, 0.35);
+    }
+    .brand-title { font-size: 14px; font-weight: 700; letter-spacing: 0.02em; line-height: 1.2; }
+    .brand-sub { font-size: 11px; color: var(--accent); font-weight: 600; letter-spacing: 0.04em; }
+    .icon-btn {
+      width: 34px; height: 34px; border-radius: 9px; display: inline-grid; place-items: center;
+      background: rgba(255,255,255,0.04); border: 1px solid var(--border); color: var(--text-muted);
+      transition: all 0.15s ease;
+    }
+    .icon-btn:hover { background: rgba(255,255,255,0.09); color: var(--text); border-color: var(--border-strong); }
+
+    .sidebar-scroll { flex: 1; overflow-y: auto; padding: 14px 10px; }
+    .nav-group { margin-bottom: 18px; }
+    .nav-label {
+      font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.09em;
+      color: var(--text-dim); padding: 0 10px 7px;
+    }
+    .nav-item {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 9px 10px; border-radius: 10px; font-size: 13px; font-weight: 500; color: var(--text-muted);
+      transition: all 0.14s ease; margin-bottom: 2px; text-align: left;
+    }
+    .nav-item:hover { background: rgba(255,255,255,0.05); color: var(--text); }
+    .nav-item.active { background: var(--accent-soft); color: #fff; border: 1px solid var(--accent-border); }
+    .nav-item-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .nav-item-left span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .nav-count {
+      font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 99px;
+      background: rgba(255,255,255,0.06); color: var(--text-muted); flex-shrink: 0;
+    }
+    .nav-item.active .nav-count { background: rgba(244, 63, 94, 0.25); color: #fecdd3; }
+
+    .sidebar-foot {
+      padding: 12px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px;
+    }
+    .mcp-pill {
+      width: 100%; padding: 9px 12px; border-radius: 10px; font-size: 12px; font-weight: 600;
+      background: rgba(255,255,255,0.04); border: 1px solid var(--border); color: var(--text-muted);
+      display: flex; align-items: center; justify-content: space-between; transition: all 0.15s ease;
+    }
+    .mcp-pill:hover { background: rgba(255,255,255,0.08); color: var(--text); }
+    .dot-live { width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 8px var(--emerald); }
+
+    .main {
+      flex: 1; margin-left: var(--sidebar-w); min-width: 0;
+      display: flex; flex-direction: column; transition: margin-left 0.22s ease;
+      padding-bottom: 92px;
+    }
+    .main.expanded { margin-left: 0; }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 25;
+      background: rgba(9, 9, 11, 0.85); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border); padding: 12px 20px;
+    }
+    .topbar-row {
+      display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    }
+    .title-block { display: flex; align-items: center; gap: 10px; min-width: 180px; }
+    .view-title { font-size: 16px; font-weight: 700; margin: 0; }
+    .result-badge {
+      font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 99px;
+      background: rgba(255,255,255,0.07); color: var(--text-muted); white-space: nowrap;
+    }
+
+    .search-wrap {
+      position: relative; flex: 1; min-width: 220px; max-width: 480px;
+    }
+    .search-icon {
+      position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+      color: var(--text-dim); pointer-events: none; font-size: 13px;
+    }
+    .search-input {
+      width: 100%; height: 38px; padding: 0 64px 0 36px; border-radius: 10px;
+      background: var(--bg-card); border: 1px solid var(--border); font-size: 13px;
+      outline: none; transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .search-input:focus { border-color: var(--accent-border); box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.12); }
+    .search-kbd {
+      position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+      font-size: 11px; color: var(--text-dim); background: rgba(255,255,255,0.06);
+      padding: 2px 6px; border-radius: 5px; pointer-events: none;
+    }
+    .search-clear {
+      position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+      width: 22px; height: 22px; border-radius: 6px; display: none; place-items: center;
+      background: rgba(255,255,255,0.1); color: var(--text); font-size: 12px;
+    }
+    .search-clear.show { display: grid; }
+
+    .toolbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-left: auto; }
+    .segmented {
+      display: inline-flex; padding: 3px; border-radius: 10px;
+      background: var(--bg-card); border: 1px solid var(--border);
+    }
+    .seg-btn {
+      padding: 5px 10px; border-radius: 7px; font-size: 12px; font-weight: 600;
+      color: var(--text-muted); transition: all 0.14s ease; white-space: nowrap;
+    }
+    .seg-btn.active { background: rgba(255,255,255,0.12); color: #fff; }
+    .select-ctrl {
+      height: 36px; padding: 0 10px; border-radius: 10px; font-size: 12px; font-weight: 500;
+      background: var(--bg-card); border: 1px solid var(--border); outline: none;
+    }
+    .btn-primary {
+      height: 36px; padding: 0 14px; border-radius: 10px; font-size: 12px; font-weight: 700;
+      background: linear-gradient(135deg, #f43f5e, #e11d48); color: #fff;
+      display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+      box-shadow: 0 6px 20px rgba(244, 63, 94, 0.25); transition: transform 0.12s ease, filter 0.15s ease;
+    }
+    .btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-ghost {
+      height: 36px; padding: 0 12px; border-radius: 10px; font-size: 12px; font-weight: 600;
+      background: var(--bg-card); border: 1px solid var(--border); color: var(--text);
+      display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; transition: all 0.14s ease;
+    }
+    .btn-ghost:hover { border-color: var(--border-strong); background: var(--bg-hover); }
+
+    .filter-panel {
+      padding: 14px 20px 10px; border-bottom: 1px solid var(--border); background: rgba(17, 17, 21, 0.65);
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .filter-row { display: flex; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+    .filter-row-label {
+      font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--text-dim); min-width: 78px; padding-top: 6px; flex-shrink: 0;
+    }
+    .chip-wrap { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; flex: 1; }
+    .chip {
+      padding: 5px 10px; border-radius: 99px; font-size: 12px; font-weight: 500;
+      background: var(--bg-card); border: 1px solid var(--border); color: var(--text-muted);
+      display: inline-flex; align-items: center; gap: 5px; transition: all 0.13s ease;
+    }
+    .chip:hover { border-color: var(--border-strong); color: var(--text); }
+    .chip.active { background: var(--accent-soft); border-color: var(--accent-border); color: #fff; font-weight: 600; }
+    .chip-count { font-size: 10px; opacity: 0.72; }
+    .chip-more { background: transparent; border-style: dashed; color: var(--amber); border-color: rgba(245,158,11,0.35); }
+
+    .active-bar {
+      padding: 8px 20px; display: none; align-items: center; gap: 8px; flex-wrap: wrap;
+      background: rgba(244, 63, 94, 0.05); border-bottom: 1px solid var(--border);
+    }
+    .active-bar.show { display: flex; }
+    .active-pill {
+      font-size: 11px; font-weight: 600; padding: 4px 9px; border-radius: 99px;
+      background: var(--accent-soft); border: 1px solid var(--accent-border); color: #fecdd3;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .active-pill button { font-size: 12px; line-height: 1; color: #fff; opacity: 0.8; }
+    .reset-link { font-size: 12px; font-weight: 600; color: var(--text-muted); margin-left: auto; text-decoration: underline; }
+    .reset-link:hover { color: #fff; }
+
+    .content-area { padding: 18px 20px; }
+    .gallery-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 14px;
+    }
+    .gallery-grid.compact { grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 10px; }
+    .gallery-grid.wide-cards { grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); }
+    .gallery-grid.katalog-cards { grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
+
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+      overflow: hidden; display: flex; flex-direction: column; position: relative;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .card:hover { transform: translateY(-2px); border-color: var(--border-strong); box-shadow: 0 12px 30px rgba(0,0,0,0.35); }
+    .card.in-kombo { border-color: var(--accent-border); box-shadow: 0 0 0 1px var(--accent-border); }
+
+    .card-media {
+      position: relative; aspect-ratio: 3 / 4; background: #0e0e12; overflow: hidden; cursor: zoom-in;
+    }
+    .gallery-grid.wide-cards .card-media { aspect-ratio: 3 / 2; }
+    .card-media img {
+      width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.25s ease;
+    }
+    .card:hover .card-media img { transform: scale(1.03); }
+    .img-fallback {
+      position: absolute; inset: 0; display: grid; place-items: center; padding: 12px; text-align: center;
+      font-size: 11px; color: var(--text-dim); background: #121218;
+    }
+    .card-overlay-top {
+      position: absolute; top: 8px; left: 8px; right: 8px; display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none;
+    }
+    .id-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; font-weight: 700;
+      padding: 3px 7px; border-radius: 6px; background: rgba(9,9,11,0.75); backdrop-filter: blur(6px);
+      border: 1px solid rgba(255,255,255,0.12); color: #e4e4e7;
+    }
+    .fav-btn {
+      pointer-events: auto; width: 28px; height: 28px; border-radius: 8px;
+      background: rgba(9,9,11,0.72); backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,0.12);
+      display: grid; place-items: center; font-size: 13px; color: var(--text-muted); transition: all 0.14s ease;
+    }
+    .fav-btn:hover { background: rgba(244,63,94,0.25); color: #fff; }
+    .fav-btn.saved { color: var(--accent); border-color: var(--accent-border); }
+
+    .card-body { padding: 11px 12px 12px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
+    .card-title {
+      font-size: 13px; font-weight: 600; line-height: 1.35; color: var(--text);
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .card-meta { font-size: 11px; color: var(--text-muted); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .meta-tag {
+      padding: 2px 6px; border-radius: 5px; background: rgba(255,255,255,0.05); font-size: 10px; color: var(--text-muted);
+    }
+    .angle-strip { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 2px; }
+    .angle-pill {
+      font-size: 10px; font-weight: 600; padding: 3px 7px; border-radius: 6px;
+      background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: var(--text-muted);
+    }
+    .angle-pill:hover { color: #fff; border-color: var(--border-strong); }
+    .angle-pill.active { background: var(--accent-soft); border-color: var(--accent-border); color: #fff; }
+
+    .card-actions { margin-top: auto; padding-top: 6px; display: flex; gap: 6px; }
+    .card-btn {
+      flex: 1; height: 30px; border-radius: 8px; font-size: 11px; font-weight: 600;
+      background: rgba(255,255,255,0.06); border: 1px solid var(--border); color: var(--text);
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px; transition: all 0.14s ease;
+    }
+    .card-btn:hover { background: rgba(255,255,255,0.12); }
+    .card-btn.added { background: var(--accent-soft); border-color: var(--accent-border); color: #fecdd3; }
+
+    .kcard { padding: 14px; gap: 9px; }
+    .kcard-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .kcard-tema {
+      font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      padding: 3px 8px; border-radius: 99px; background: var(--amber-soft); color: #fcd34d;
+    }
+    .kcard-title { font-size: 14px; font-weight: 700; line-height: 1.3; }
+    .kcard-isi { font-size: 12px; line-height: 1.5; color: var(--text-muted); }
+    .kcard-sumber { font-size: 11px; color: var(--text-dim); }
+
+    .load-more-wrap { padding: 24px 0 8px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .empty-state {
+      padding: 60px 20px; text-align: center; display: none; flex-direction: column; align-items: center; gap: 12px;
+      border: 1px dashed var(--border); border-radius: var(--radius); background: rgba(255,255,255,0.015);
+    }
+    .empty-state.show { display: flex; }
+
+    .workbench-dock {
+      position: fixed; bottom: 14px; right: 20px; left: calc(var(--sidebar-w) + 20px); z-index: 32;
+      display: flex; justify-content: center; pointer-events: none; transition: left 0.22s ease;
+    }
+    .main.expanded ~ .workbench-dock, body.sidebar-closed .workbench-dock { left: 20px; }
+    .workbench-card {
+      pointer-events: auto; width: 100%; max-width: 1080px;
+      background: rgba(18, 18, 24, 0.94); backdrop-filter: blur(18px);
+      border: 1px solid var(--border-strong); border-radius: 16px; box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .wb-bar {
+      padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .wb-summary { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; flex: 1; }
+    .wb-chip {
+      font-size: 11px; padding: 4px 8px; border-radius: 8px; background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border); color: var(--text-muted); max-width: 190px;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .wb-chip.filled { background: var(--accent-soft); border-color: var(--accent-border); color: #fff; }
+    .wb-drawer { display: none; border-top: 1px solid var(--border); padding: 14px; max-height: 62vh; overflow-y: auto; }
+    .workbench-card.open .wb-drawer { display: grid; grid-template-columns: 1.25fr 1fr; gap: 14px; }
+    .wb-slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 8px; }
+    .slot-box {
+      padding: 9px; border-radius: 11px; background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .slot-box.locked { border-color: rgba(245, 158, 11, 0.5); background: rgba(245, 158, 11, 0.05); }
+    .slot-head { display: flex; align-items: center; justify-content: space-between; font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--text-dim); }
+    .slot-controls { display: flex; gap: 4px; }
+    .slot-mini-btn { font-size: 11px; padding: 2px 5px; border-radius: 5px; background: rgba(255,255,255,0.06); color: var(--text-muted); }
+    .slot-mini-btn:hover { color: #fff; }
+    .slot-content { display: flex; align-items: center; gap: 8px; min-height: 34px; }
+    .slot-thumb { width: 34px; height: 44px; border-radius: 6px; object-fit: cover; flex-shrink: 0; background: #09090b; }
+    .slot-val { font-size: 12px; font-weight: 600; color: var(--text); line-height: 1.3; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+    .slot-empty { font-size: 11px; color: var(--text-dim); font-style: italic; }
+    .wb-prompt-box { display: flex; flex-direction: column; gap: 8px; }
+    .wb-textarea {
+      width: 100%; min-height: 150px; padding: 10px; border-radius: 10px; resize: vertical;
+      background: #09090b; border: 1px solid var(--border); font-size: 12px; line-height: 1.5; outline: none;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .wb-textarea:focus { border-color: var(--accent-border); }
+
+    .modal {
+      position: fixed; inset: 0; z-index: 60; display: none; align-items: center; justify-content: center;
+      padding: 18px; background: rgba(0,0,0,0.82); backdrop-filter: blur(8px);
+    }
+    .modal.open { display: flex; }
+    .modal-box {
+      width: 100%; max-width: 980px; max-height: 90vh; background: var(--bg-elev);
+      border: 1px solid var(--border-strong); border-radius: 18px; overflow: hidden;
+      display: grid; grid-template-columns: 1.2fr 0.9fr; box-shadow: var(--shadow);
+    }
+    .modal-media {
+      position: relative; background: #050507; display: flex; align-items: center; justify-content: center;
+      min-height: 360px; max-height: 88vh; overflow: hidden;
+    }
+    .modal-media img { max-width: 100%; max-height: 86vh; object-fit: contain; }
+    .lb-nav {
+      position: absolute; top: 50%; transform: translateY(-50%); width: 38px; height: 38px;
+      border-radius: 99px; background: rgba(9,9,11,0.75); border: 1px solid var(--border-strong);
+      color: #fff; font-size: 16px; display: grid; place-items: center;
+    }
+    .lb-nav.prev { left: 12px; }
+    .lb-nav.next { right: 12px; }
+    .modal-info { padding: 20px; display: flex; flex-direction: column; gap: 14px; overflow-y: auto; }
+    .modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .tag-cloud { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .mcp-box {
+      width: 100%; max-width: 560px; background: var(--bg-elev); border: 1px solid var(--border-strong);
+      border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 12px; box-shadow: var(--shadow);
+    }
+    .code-line {
+      padding: 10px 12px; border-radius: 10px; background: #09090b; border: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; word-break: break-all;
+    }
+
+    .toast {
+      position: fixed; top: 18px; right: 20px; z-index: 80; padding: 10px 14px; border-radius: 10px;
+      background: #18181f; border: 1px solid var(--accent-border); color: #fff; font-size: 12px; font-weight: 600;
+      box-shadow: var(--shadow); transform: translateY(-16px); opacity: 0; pointer-events: none; transition: all 0.2s ease;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    .skeleton-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 14px; }
+    .skeleton-card { aspect-ratio: 3 / 4; border-radius: var(--radius); background: linear-gradient(90deg, #14141a 25%, #1c1c25 50%, #14141a 75%); background-size: 200% 100%; animation: shimmer 1.2s infinite; }
+    @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+    @media (max-width: 960px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.mobile-open { transform: translateX(0); }
+      .sidebar-backdrop.show { display: block; }
+      .main { margin-left: 0 !important; }
+      .workbench-dock { left: 10px !important; right: 10px; bottom: 10px; }
+      .workbench-card.open .wb-drawer { grid-template-columns: 1fr; }
+      .modal-box { grid-template-columns: 1fr; max-height: 92vh; }
+      .modal-media { max-height: 46vh; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-head">
+        <div class="brand">
+          <div class="brand-mark">18+</div>
+          <div>
+            <div class="brand-title">HOT POSE ATLAS</div>
+            <div class="brand-sub">KOMBO WORKBENCH</div>
+          </div>
+        </div>
+        <button id="closeSidebarBtn" class="icon-btn" title="Tutup Sidebar">✕</button>
+      </div>
+      <div class="sidebar-scroll">
+        <div class="nav-group">
+          <div class="nav-label">Visual Library</div>
+          <div id="navLibraries"></div>
+        </div>
+        <div class="nav-group">
+          <div class="nav-label">Katalog Racikan</div>
+          <div id="navKatalog"></div>
+        </div>
+        <div class="nav-group">
+          <div class="nav-label">Koleksi</div>
+          <div id="navPersonal"></div>
+        </div>
+      </div>
+      <div class="sidebar-foot">
+        <button id="openMcpBtn" class="mcp-pill">
+          <span style="display:flex;align-items:center;gap:8px"><span class="dot-live"></span> Remote MCP API</span>
+          <span>↗</span>
+        </button>
+      </div>
+    </aside>
+    <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+    <main id="main" class="main">
+      <header class="topbar">
+        <div class="topbar-row">
+          <div class="title-block">
+            <button id="openSidebarBtn" class="icon-btn" title="Menu">☰</button>
+            <h1 id="viewTitle" class="view-title">Poses</h1>
+            <span id="resultCount" class="result-badge">Memuat...</span>
+          </div>
+
+          <div class="search-wrap">
+            <span class="search-icon">🔍</span>
+            <input id="searchInput" class="search-input" type="text" placeholder="Cari pose, outfit, tag, tema, atau ID..." autocomplete="off">
+            <span id="searchKbd" class="search-kbd">/</span>
+            <button id="clearSearchBtn" class="search-clear" title="Bersihkan">✕</button>
+          </div>
+
+          <div class="toolbar-actions">
+            <div id="poseViewToggle" class="segmented" style="display:none">
+              <button class="seg-btn active" data-pose-mode="grouped">Grouped</button>
+              <button class="seg-btn" data-pose-mode="single">Single</button>
+            </div>
+            <div id="poseMediaToggle" class="segmented" style="display:none">
+              <button class="seg-btn active" data-pose-media="white">Mannequin</button>
+              <button class="seg-btn" data-pose-media="depth">Depth</button>
+            </div>
+            <select id="sortSelect" class="select-ctrl" title="Urutan">
+              <option value="default">Urutan Default</option>
+              <option value="az">ID / Nama A–Z</option>
+              <option value="za">ID / Nama Z–A</option>
+              <option value="shuffle">Acak Urutan</option>
+            </select>
+            <button id="densityBtn" class="btn-ghost" title="Ubah ukuran grid">⊞ Grid</button>
+            <button id="rollKomboBtn" class="btn-primary">🎲 Random Kombo</button>
+          </div>
+        </div>
+      </header>
+
+      <section id="filterPanel" class="filter-panel"></section>
+      <section id="activeFiltersBar" class="active-bar"></section>
+
+      <section class="content-area">
+        <div id="galleryGrid" class="gallery-grid"></div>
+        <div id="emptyState" class="empty-state">
+          <div style="font-size:28px">🧭</div>
+          <div style="font-weight:700;font-size:15px">Tidak ada item yang cocok dengan filter ini</div>
+          <div style="font-size:12px;color:var(--text-muted)">Coba kurangi kombinasi filter atau reset pencarian.</div>
+          <button id="emptyResetBtn" class="btn-primary">Reset Semua Filter</button>
+        </div>
+        <div id="loadMoreWrap" class="load-more-wrap" style="display:none">
+          <button id="loadMoreBtn" class="btn-ghost"></button>
+          <div id="sentinel" style="height:4px;width:100%"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="workbench-dock">
+    <div id="workbenchCard" class="workbench-card">
+      <div class="wb-bar">
+        <div id="wbSummary" class="wb-summary"></div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <button id="wbRollUnlockedBtn" class="btn-primary" style="height:32px;font-size:11px">🎲 Roll Unlocked</button>
+          <button id="wbClearBtn" class="btn-ghost" style="height:32px;font-size:11px">Clear</button>
+          <button id="toggleWorkbenchBtn" class="btn-ghost" style="height:32px;font-size:11px">Kombo Studio ▲</button>
+        </div>
+      </div>
+      <div class="wb-drawer">
+        <div>
+          <div style="font-size:12px;font-weight:700;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center">
+            <span>Slot Racikan Kombo (Klik 🔒 untuk mengunci slot saat diacak)</span>
+          </div>
+          <div id="wbSlots" class="wb-slots"></div>
+        </div>
+        <div class="wb-prompt-box">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+            <span style="font-size:12px;font-weight:700">Assembled Prompt</span>
+            <select id="wbPromptFormat" class="select-ctrl" style="height:28px;font-size:11px">
+              <option value="natural">Format Natural</option>
+              <option value="structured">Format Tag Terstruktur</option>
+            </select>
+          </div>
+          <textarea id="wbPromptText" class="wb-textarea" placeholder="Pilih item atau klik Random Kombo..."></textarea>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button id="wbCopyPromptBtn" class="btn-primary" style="flex:1;justify-content:center">📋 Copy Prompt</button>
+            <button id="wbCopyJsonBtn" class="btn-ghost" style="flex:1;justify-content:center">{} Copy JSON</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="lightboxModal" class="modal">
+    <div class="modal-box">
+      <div class="modal-media">
+        <button id="lbPrevBtn" class="lb-nav prev" title="Sebelumnya">‹</button>
+        <div id="lbImgWrap" style="display:grid;place-items:center;width:100%;height:100%"></div>
+        <button id="lbNextBtn" class="lb-nav next" title="Berikutnya">›</button>
+      </div>
+      <div class="modal-info">
+        <div class="modal-head">
+          <div>
+            <div id="lbId" class="id-badge" style="display:inline-block;margin-bottom:6px"></div>
+            <h2 id="lbTitle" style="margin:0;font-size:17px;line-height:1.35"></h2>
+          </div>
+          <button id="lbCloseBtn" class="icon-btn">✕</button>
+        </div>
+        <div id="lbMeta" style="font-size:12px;color:var(--text-muted);line-height:1.6"></div>
+        <div id="lbAngles" style="display:none">
+          <div style="font-size:11px;font-weight:700;color:var(--text-dim);margin-bottom:6px;text-transform:uppercase">Sudut Kamera</div>
+          <div id="lbAnglesList" class="angle-strip"></div>
+        </div>
+        <div id="lbTagsWrap" style="display:none">
+          <div style="font-size:11px;font-weight:700;color:var(--text-dim);margin-bottom:6px;text-transform:uppercase">Tags</div>
+          <div id="lbTags" class="tag-cloud"></div>
+        </div>
+        <div style="margin-top:auto;display:flex;flex-direction:column;gap:8px;padding-top:10px;border-top:1px solid var(--border)">
+          <div style="display:flex;gap:8px">
+            <button id="lbAddKomboBtn" class="btn-primary" style="flex:1;justify-content:center">+ Masuk ke Kombo</button>
+            <button id="lbFavBtn" class="btn-ghost" style="justify-content:center">♡ Simpan</button>
+          </div>
+          <a id="lbOrigLink" class="btn-ghost" target="_blank" rel="noopener noreferrer" style="justify-content:center">Buka Gambar Sumber ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="mcpModal" class="modal">
+    <div class="mcp-box">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h3 style="margin:0;font-size:16px">Remote Streamable HTTP MCP</h3>
+        <button id="closeMcpModal" class="icon-btn">✕</button>
+      </div>
+      <div style="font-size:12px;color:var(--text-muted);line-height:1.5">
+        Hubungkan AI Agent (Claude, Cursor, Codex, dll.) tanpa API Key ke endpoint berikut:
+      </div>
+      <div class="code-line">
+        <code id="mcpUrlCode"></code>
+        <button id="copyMcpBtn" class="btn-ghost" style="height:28px;font-size:11px">Copy</button>
+      </div>
+      <div style="font-size:11px;color:var(--text-dim);line-height:1.6">
+        Tools tersedia: search_poses, search_costumes, search_characters, search_katalog, list_tema, random_combo, random_kombo, get_stats.
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var LIB_TABS = [
+        { id: 'poses', label: 'Pose 18+', icon: '🧍' },
+        { id: 'costumes', label: 'Outfit 18+', icon: '👗' },
+        { id: 'characters', label: 'Character Cards', icon: '🪪' }
+      ];
+
+      var KATALOG_TABS = [
+        { id: 'tema', label: 'Tema & Scene', icon: '🎬' },
+        { id: 'mimik', label: 'Mimik Wajah', icon: '😏' },
+        { id: 'body', label: 'Body & Postur', icon: '💃' },
+        { id: 'mood', label: 'Mood & Lighting', icon: '🌙' },
+        { id: 'hair', label: 'Hairstyle', icon: '💇' },
+        { id: 'angle', label: 'Camera Angle', icon: '📷' },
+        { id: 'bumbu', label: 'Bumbu Spicy', icon: '🌶️' },
+        { id: 'katalog', label: 'Semua Katalog', icon: '📚' }
+      ];
+
+      var VALID_TABS = ['poses', 'costumes', 'characters', 'tema', 'mimik', 'body', 'mood', 'hair', 'angle', 'bumbu', 'katalog', 'favorites'];
+
+      var KOMBO_SLOTS = [
+        { key: 'character', label: 'Character', kind: 'visual' },
+        { key: 'costume', label: 'Outfit', kind: 'visual' },
+        { key: 'pose', label: 'Pose', kind: 'visual' },
+        { key: 'tema', label: 'Tema', kind: 'katalog' },
+        { key: 'mimik', label: 'Mimik', kind: 'katalog' },
+        { key: 'body', label: 'Body', kind: 'katalog' },
+        { key: 'mood', label: 'Mood', kind: 'katalog' },
+        { key: 'hair', label: 'Hairstyle', kind: 'katalog' },
+        { key: 'angle', label: 'Angle', kind: 'katalog' },
+        { key: 'bumbu', label: 'Bumbu', kind: 'katalog' }
+      ];
+
+      var ANGLE_ORDER = ['Front', '3/4 view', 'Side', 'High angle', 'Low angle', 'Back'];
+
+      var COSTUME_KEYWORDS = [
+        'Black', 'White', 'Red', 'Pink', 'Blue', 'Purple', 'Green', 'Gold', 'Silver',
+        'Sheer', 'Transparent', 'Lace', 'Silk', 'Satin', 'Leather', 'Latex', 'Mesh', 'Fishnet',
+        'Stockings', 'Thigh-high', 'Lingerie', 'Bodysuit', 'Bikini', 'Swimsuit', 'Bra', 'Panties',
+        'Corset', 'Kimono', 'Maid', 'Bunny', 'Nurse', 'Uniform', 'Dress', 'Skirt', 'Choker',
+        'Ribbon', 'Straps', 'Open', 'Backless', 'Micro', 'Mini', 'Hoodie', 'Garter'
+      ];
+
+      var STATE = {
+        tab: 'poses',
+        q: '',
+        system: '',
+        category: '',
+        angle: '',
+        tag: '',
+        subtema: '',
+        sort: 'default',
+        poseGrouped: true,
+        poseDepth: false,
+        compact: false,
+        pageLimit: 48,
+        shuffleSeed: 1,
+        showAllCats: false,
+        showAllTags: false,
+        workbenchOpen: false
+      };
+
+      var DATA = { poses: [], costumes: [], characters: [], katalog: [], byKey: {}, hasDepth: false };
+      var FAVORITES = new Set(JSON.parse(localStorage.getItem('hpa_favorites_v1') || '[]'));
+      var KOMBO = {
+        slots: { character: null, costume: null, pose: null, tema: null, mimik: null, body: null, mood: null, hair: null, angle: null, bumbu: null },
+        locks: { character: false, costume: false, pose: false, tema: false, mimik: false, body: false, mood: false, hair: false, angle: false, bumbu: false }
+      };
+      var ACTIVE_GROUP_VARIANT = {};
+      var LAST_RENDERED_ENTRIES = [];
+      var LB_INDEX = -1;
+      var SEARCH_TIMER = null;
+
+      var $ = function (id) { return document.getElementById(id); };
+
+      function esc(val) {
+        return String(val == null ? '' : val)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function safeUrl(u) {
+        var s = String(u || '').trim();
+        if (!s) return '';
+        if (s.indexOf('https://') === 0 || s.indexOf('http://') === 0 || s.indexOf('/') === 0) return s;
+        return '';
+      }
+
+      function toast(msg) {
+        var el = $('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(el._t);
+        el._t = setTimeout(function () { el.classList.remove('show'); }, 2100);
+      }
+
+      function copyText(text, label) {
+        if (!text) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { toast(label || 'Disalin!'); });
+        } else {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+          toast(label || 'Disalin!');
+        }
+      }
+
+      function normalizeAngle(raw, id) {
+        var s = String(raw || '').trim();
+        if (!s && id) {
+          var m = String(id).match(/_(front|34|three_quarter|diagonal|side|high|high_angle|low|low_angle|back)$/i);
+          if (m) s = m[1];
+        }
+        var low = s.toLowerCase();
+        if (!low) return '';
+        if (low === 'front' || low.indexOf('front') !== -1) return 'Front';
+        if (low === '34' || low.indexOf('3/4') !== -1 || low.indexOf('three') !== -1 || low.indexOf('diagonal') !== -1) return '3/4 view';
+        if (low.indexOf('high') !== -1) return 'High angle';
+        if (low.indexOf('low') !== -1) return 'Low angle';
+        if (low.indexOf('side') !== -1) return 'Side';
+        if (low.indexOf('back') !== -1) return 'Back';
+        return s;
+      }
+
+      function inferGroupId(it) {
+        if (it.group_id) return String(it.group_id);
+        if (it.pose_group) return String(it.pose_group);
+        var id = String(it.id || '');
+        var stripped = id.replace(/_(front|34|three_quarter|diagonal|side|high|high_angle|low|low_angle|back)$/i, '');
+        return stripped || id;
+      }
+
+      function extractTags(it) {
+        var raw = it.tags_en || it.tags || it.keywords || it.items_en || [];
+        var arr = [];
+        if (Array.isArray(raw)) {
+          arr = raw;
+        } else if (typeof raw === 'string') {
+          arr = raw.split(/[,・|/]+/);
+        }
+        return arr.map(function (t) { return String(t).trim(); }).filter(function (t) { return t && t.length <= 36; });
+      }
+
+      function inferCostumeTags(title) {
+        var low = String(title || '').toLowerCase();
+        var found = [];
+        for (var i = 0; i < COSTUME_KEYWORDS.length; i++) {
+          var kw = COSTUME_KEYWORDS[i];
+          if (low.indexOf(kw.toLowerCase()) !== -1) found.push(kw);
+        }
+        return found;
+      }
+
+      function classifyKatalogBucket(tema) {
+        var t = String(tema || '').trim();
+        if (/mimik|ekspresi|facial|expression/i.test(t)) return 'mimik';
+        if (/badan|body|postur|figur|anatomy/i.test(t)) return 'body';
+        if (/mood|suasana|atmosfer|lighting|cahaya/i.test(t)) return 'mood';
+        if (/camera|angle|sudut|framing|shot/i.test(t)) return 'angle';
+        if (/bumbu|spicy|efek|effect|detail/i.test(t)) return 'bumbu';
+        if (/^(hair|rambut)|hairstyle|braid|ponytail|bun|half-up|loose|bangs|twintail/i.test(t)) return 'hair';
+        return 'tema';
+      }
+
+      function normalizeData(raw) {
+        DATA.byKey = {};
+        DATA.hasDepth = false;
+
+        DATA.poses = (raw.poses || []).map(function (it, idx) {
+          var id = String(it.id || ('POSE-' + idx));
+          var title = String(it.name_en || it.title_en || it.name || id);
+          var system = String(it.system_en || it.system || '');
+          var category = String(it.category_en || it.category || '');
+          var angle = normalizeAngle(it.angle_en || it.angle, id);
+          var tags = extractTags(it);
+          var thumb = safeUrl(it.thumbnail_url || it.thumb_url || it.image_url);
+          var full = safeUrl(it.image_url || it.thumbnail_url || it.thumb_url);
+          var depthThumb = safeUrl(it.depth_thumbnail_url || it.depth_url || '');
+          var depthFull = safeUrl(it.depth_url || it.depth_thumbnail_url || '');
+          if (depthThumb || depthFull) DATA.hasDepth = true;
+          var obj = {
+            _idx: idx,
+            _kind: 'poses',
+            _key: 'poses:' + id,
+            id: id,
+            title: title,
+            system: system,
+            category: category,
+            angle: angle,
+            groupId: inferGroupId(it),
+            tags: tags,
+            thumb: thumb,
+            full: full,
+            depthThumb: depthThumb,
+            depthFull: depthFull,
+            _search: [id, title, system, category, angle, tags.join(' '), it.name || '', it.name_zh || ''].join(' ').toLowerCase(),
+            raw: it
+          };
+          DATA.byKey[obj._key] = obj;
+          return obj;
+        });
+
+        DATA.costumes = (raw.costumes || []).map(function (it, idx) {
+          var id = String(it.id || ('COSTUME-' + idx));
+          var title = String(it.name_en || it.title_en || it.name || id);
+          var system = String(it.system_en || it.style || it.source || '');
+          var category = String(it.category_en || it.category || '');
+          var tags = extractTags(it);
+          if (!tags.length) tags = inferCostumeTags(title);
+          var thumb = safeUrl(it.thumbnail_url || it.thumb_url || it.image_url);
+          var full = safeUrl(it.image_url || it.thumbnail_url || it.thumb_url);
+          var obj = {
+            _idx: idx,
+            _kind: 'costumes',
+            _key: 'costumes:' + id,
+            id: id,
+            title: title,
+            system: system,
+            category: category,
+            angle: '',
+            tags: tags,
+            thumb: thumb,
+            full: full,
+            _search: [id, title, system, category, tags.join(' '), it.name || ''].join(' ').toLowerCase(),
+            raw: it
+          };
+          DATA.byKey[obj._key] = obj;
+          return obj;
+        });
+
+        DATA.characters = (raw.characters || []).map(function (it, idx) {
+          var id = String(it.id || ('CHAR-' + idx));
+          var title = String(it.name_en || it.title_en || it.name || id);
+          var system = String(it.system_en || it.style || it.gender || '');
+          var category = String(it.category_en || it.category || '');
+          var tags = extractTags(it);
+          var thumb = safeUrl(it.thumbnail_url || it.thumb_url || it.image_url);
+          var full = safeUrl(it.image_url || it.thumbnail_url || it.thumb_url);
+          var obj = {
+            _idx: idx,
+            _kind: 'characters',
+            _key: 'characters:' + id,
+            id: id,
+            title: title,
+            system: system,
+            category: category,
+            angle: '',
+            tags: tags,
+            thumb: thumb,
+            full: full,
+            _search: [id, title, system, category, tags.join(' '), it.summary || '', it.name || ''].join(' ').toLowerCase(),
+            raw: it
+          };
+          DATA.byKey[obj._key] = obj;
+          return obj;
+        });
+
+        DATA.katalog = (raw.katalog || []).map(function (it, idx) {
+          var tema = String(it.tema || 'Umum').trim();
+          var nama = String(it.nama || '').trim();
+          var isi = String(it.isi || '').trim();
+          var sumber = String(it.sumber || '').trim();
+          var bucket = classifyKatalogBucket(tema);
+          var id = 'KAT-' + idx;
+          var obj = {
+            _idx: idx,
+            _kind: 'katalog',
+            _key: 'katalog:' + idx,
+            id: id,
+            bucket: bucket,
+            tema: tema,
+            nama: nama,
+            isi: isi,
+            sumber: sumber,
+            _search: [tema, nama, isi, sumber].join(' ').toLowerCase(),
+            raw: it
+          };
+          DATA.byKey[obj._key] = obj;
+          return obj;
+        });
+      }
+
+      function syncHash() {
+        var p = new URLSearchParams();
+        if (STATE.tab !== 'poses') p.set('tab', STATE.tab);
+        if (STATE.q) p.set('q', STATE.q);
+        if (STATE.system) p.set('sys', STATE.system);
+        if (STATE.category) p.set('cat', STATE.category);
+        if (STATE.angle) p.set('ang', STATE.angle);
+        if (STATE.tag) p.set('tag', STATE.tag);
+        if (STATE.subtema) p.set('tema', STATE.subtema);
+        if (STATE.sort !== 'default') p.set('sort', STATE.sort);
+        if (!STATE.poseGrouped) p.set('view', 'single');
+        var next = p.toString() ? '#' + p.toString() : '#';
+        if (location.hash !== next) history.replaceState(null, '', next);
+      }
+
+      function readHash() {
+        var h = location.hash.replace(/^#/, '');
+        if (!h) return;
+        var p = new URLSearchParams(h);
+        var t = p.get('tab');
+        if (t && VALID_TABS.indexOf(t) !== -1) STATE.tab = t;
+        STATE.q = p.get('q') || '';
+        STATE.system = p.get('sys') || '';
+        STATE.category = p.get('cat') || '';
+        STATE.angle = p.get('ang') || '';
+        STATE.tag = p.get('tag') || '';
+        STATE.subtema = p.get('tema') || '';
+        STATE.sort = p.get('sort') || 'default';
+        STATE.poseGrouped = p.get('view') !== 'single';
+        $('searchInput').value = STATE.q;
+        $('sortSelect').value = STATE.sort;
+      }
+
+      function resetFilters(clearSearch) {
+        STATE.system = '';
+        STATE.category = '';
+        STATE.angle = '';
+        STATE.tag = '';
+        STATE.subtema = '';
+        STATE.showAllCats = false;
+        STATE.showAllTags = false;
+        STATE.pageLimit = 48;
+        if (clearSearch) {
+          STATE.q = '';
+          $('searchInput').value = '';
+        }
+        render();
+      }
+
+      function countMap(list, extractor) {
+        var map = {};
+        for (var i = 0; i < list.length; i++) {
+          var val = extractor(list[i]);
+          if (Array.isArray(val)) {
+            for (var j = 0; j < val.length; j++) {
+              if (val[j]) map[val[j]] = (map[val[j]] || 0) + 1;
+            }
+          } else if (val) {
+            map[val] = (map[val] || 0) + 1;
+          }
+        }
+        return map;
+      }
+
+      function isVisualTab(tab) {
+        return tab === 'poses' || tab === 'costumes' || tab === 'characters';
+      }
+
+      function isKatalogTab(tab) {
+        return KATALOG_TABS.some(function (t) { return t.id === tab; });
+      }
+
+      function baseListForTab(tab) {
+        if (tab === 'poses') return DATA.poses;
+        if (tab === 'costumes') return DATA.costumes;
+        if (tab === 'characters') return DATA.characters;
+        if (tab === 'katalog') return DATA.katalog;
+        if (tab === 'favorites') {
+          var res = [];
+          FAVORITES.forEach(function (k) { if (DATA.byKey[k]) res.push(DATA.byKey[k]); });
+          return res;
+        }
+        return DATA.katalog.filter(function (it) { return it.bucket === tab; });
+      }
+
+      function applyQuery(list, q) {
+        var terms = q.toLowerCase().trim().split(/\s+/).filter(Boolean);
+        if (!terms.length) return list;
+        return list.filter(function (it) {
+          for (var i = 0; i < terms.length; i++) {
+            if (it._search.indexOf(terms[i]) === -1) return false;
+          }
+          return true;
+        });
+      }
+
+      function sortEntries(list) {
+        if (STATE.sort === 'default') return list;
+        var copy = list.slice();
+        if (STATE.sort === 'az') {
+          copy.sort(function (a, b) { return String(a.title || a.nama || a.id).localeCompare(String(b.title || b.nama || b.id)); });
+        } else if (STATE.sort === 'za') {
+          copy.sort(function (a, b) { return String(b.title || b.nama || b.id).localeCompare(String(a.title || a.nama || a.id)); });
+        } else if (STATE.sort === 'shuffle') {
+          var s = STATE.shuffleSeed;
+          copy.sort(function (a, b) {
+            var ha = Math.sin((a._idx + 1) * 12.9898 + s) * 43758.5453;
+            var hb = Math.sin((b._idx + 1) * 12.9898 + s) * 43758.5453;
+            return (ha - Math.floor(ha)) - (hb - Math.floor(hb));
+          });
+        }
+        return copy;
+      }
+
+      function buildDisplayEntries() {
+        var base = baseListForTab(STATE.tab);
+        var qFiltered = applyQuery(base, STATE.q);
+
+        if (isVisualTab(STATE.tab)) {
+          var afterSys = STATE.system ? qFiltered.filter(function (it) { return it.system === STATE.system; }) : qFiltered;
+          var afterCat = STATE.category ? afterSys.filter(function (it) { return it.category === STATE.category; }) : afterSys;
+          var afterAng = (STATE.tab === 'poses' && STATE.angle) ? afterCat.filter(function (it) { return it.angle === STATE.angle; }) : afterCat;
+          var afterTag = STATE.tag ? afterAng.filter(function (it) { return it.tags.indexOf(STATE.tag) !== -1; }) : afterAng;
+
+          var sorted = sortEntries(afterTag);
+
+          if (STATE.tab === 'poses' && STATE.poseGrouped) {
+            var groupMap = {};
+            var allByGroup = {};
+            for (var k = 0; k < DATA.poses.length; k++) {
+              var p = DATA.poses[k];
+              if (!allByGroup[p.groupId]) allByGroup[p.groupId] = [];
+              allByGroup[p.groupId].push(p);
+            }
+            var groups = [];
+            for (var i = 0; i < sorted.length; i++) {
+              var item = sorted[i];
+              if (!groupMap[item.groupId]) {
+                var siblings = (allByGroup[item.groupId] || [item]).slice().sort(function (a, b) {
+                  var ia = ANGLE_ORDER.indexOf(a.angle);
+                  var ib = ANGLE_ORDER.indexOf(b.angle);
+                  return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+                });
+                var chosen = ACTIVE_GROUP_VARIANT[item.groupId];
+                var activeItem = item;
+                if (chosen && !STATE.angle) {
+                  var found = siblings.find(function (s) { return s._key === chosen; });
+                  if (found) activeItem = found;
+                }
+                groupMap[item.groupId] = {
+                  _isGroup: true,
+                  groupId: item.groupId,
+                  variants: siblings,
+                  active: activeItem,
+                  _idx: activeItem._idx,
+                  id: activeItem.id,
+                  title: activeItem.title
+                };
+                groups.push(groupMap[item.groupId]);
+              }
+            }
+            return {
+              entries: groups,
+              totalRawCount: sorted.length,
+              facets: {
+                baseCount: qFiltered.length,
+                systems: countMap(qFiltered, function (x) { return x.system; }),
+                categories: countMap(afterSys, function (x) { return x.category; }),
+                angles: STATE.tab === 'poses' ? countMap(afterCat, function (x) { return x.angle; }) : {},
+                tags: countMap(afterAng, function (x) { return x.tags; })
+              }
+            };
+          }
+
+          return {
+            entries: sorted,
+            totalRawCount: sorted.length,
+            facets: {
+              baseCount: qFiltered.length,
+              systems: countMap(qFiltered, function (x) { return x.system; }),
+              categories: countMap(afterSys, function (x) { return x.category; }),
+              angles: STATE.tab === 'poses' ? countMap(afterCat, function (x) { return x.angle; }) : {},
+              tags: countMap(afterAng, function (x) { return x.tags; })
+            }
+          };
+        }
+
+        if (isKatalogTab(STATE.tab)) {
+          var afterTema = STATE.subtema ? qFiltered.filter(function (it) { return it.tema === STATE.subtema; }) : qFiltered;
+          var sortedKat = sortEntries(afterTema);
+          return {
+            entries: sortedKat,
+            totalRawCount: sortedKat.length,
+            facets: {
+              baseCount: qFiltered.length,
+              temas: countMap(qFiltered, function (x) { return x.tema; })
+            }
+          };
+        }
+
+        var favSorted = sortEntries(qFiltered);
+        return { entries: favSorted, totalRawCount: favSorted.length, facets: { baseCount: qFiltered.length } };
+      }
+
+      function renderSidebar() {
+        var libHtml = LIB_TABS.map(function (t) {
+          var count = DATA[t.id].length;
+          return '<button class="nav-item ' + (STATE.tab === t.id ? 'active' : '') + '" data-tab="' + t.id + '">' +
+            '<span class="nav-item-left"><span>' + t.icon + '</span><span>' + esc(t.label) + '</span></span>' +
+            '<span class="nav-count">' + count + '</span></button>';
+        }).join('');
+        $('navLibraries').innerHTML = libHtml;
+
+        var katHtml = KATALOG_TABS.map(function (t) {
+          var count = t.id === 'katalog'
+            ? DATA.katalog.length
+            : DATA.katalog.filter(function (k) { return k.bucket === t.id; }).length;
+          return '<button class="nav-item ' + (STATE.tab === t.id ? 'active' : '') + '" data-tab="' + t.id + '">' +
+            '<span class="nav-item-left"><span>' + t.icon + '</span><span>' + esc(t.label) + '</span></span>' +
+            '<span class="nav-count">' + count + '</span></button>';
+        }).join('');
+        $('navKatalog').innerHTML = katHtml;
+
+        $('navPersonal').innerHTML = '<button class="nav-item ' + (STATE.tab === 'favorites' ? 'active' : '') + '" data-tab="favorites">' +
+          '<span class="nav-item-left"><span>❤️</span><span>Saved / Favorites</span></span>' +
+          '<span class="nav-count">' + FAVORITES.size + '</span></button>';
+      }
+
+      function renderFacetChips(entriesMap, activeVal, filterKey, maxVisible, isExpanded, expandKey, orderList) {
+        var pairs = Object.entries(entriesMap);
+        if (!pairs.length) return '';
+        pairs.sort(function (a, b) {
+          if (orderList) {
+            var ia = orderList.indexOf(a[0]);
+            var ib = orderList.indexOf(b[0]);
+            if (ia !== -1 || ib !== -1) return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+          }
+          return b[1] - a[1];
+        });
+        var limit = isExpanded ? pairs.length : maxVisible;
+        var visible = pairs.slice(0, limit);
+        var html = '<button class="chip ' + (!activeVal ? 'active' : '') + '" data-filter="' + filterKey + '" data-val="">Semua</button>';
+        html += visible.map(function (p) {
+          return '<button class="chip ' + (activeVal === p[0] ? 'active' : '') + '" data-filter="' + filterKey + '" data-val="' + esc(p[0]) + '">' +
+            esc(p[0]) + ' <span class="chip-count">' + p[1] + '</span></button>';
+        }).join('');
+        if (pairs.length > maxVisible) {
+          html += '<button class="chip chip-more" data-expand="' + expandKey + '">' +
+            (isExpanded ? 'Tutup ▲' : '+' + (pairs.length - maxVisible) + ' lainnya ▼') + '</button>';
+        }
+        return html;
+      }
+
+      function renderFilterPanel(facets) {
+        var panel = $('filterPanel');
+        var rows = [];
+
+        if (isVisualTab(STATE.tab)) {
+          var sysChips = renderFacetChips(facets.systems || {}, STATE.system, 'system', 12, true, '');
+          if (sysChips) rows.push('<div class="filter-row"><div class="filter-row-label">System</div><div class="chip-wrap">' + sysChips + '</div></div>');
+
+          var catChips = renderFacetChips(facets.categories || {}, STATE.category, 'category', 14, STATE.showAllCats, 'cats');
+          if (catChips) rows.push('<div class="filter-row"><div class="filter-row-label">Category</div><div class="chip-wrap">' + catChips + '</div></div>');
+
+          if (STATE.tab === 'poses') {
+            var angChips = renderFacetChips(facets.angles || {}, STATE.angle, 'angle', 10, true, '', ANGLE_ORDER);
+            if (angChips) rows.push('<div class="filter-row"><div class="filter-row-label">Angle</div><div class="chip-wrap">' + angChips + '</div></div>');
+          }
+
+          var tagChips = renderFacetChips(facets.tags || {}, STATE.tag, 'tag', 16, STATE.showAllTags, 'tags');
+          if (tagChips) rows.push('<div class="filter-row"><div class="filter-row-label">Tags</div><div class="chip-wrap">' + tagChips + '</div></div>');
+        } else if (isKatalogTab(STATE.tab)) {
+          var temaChips = renderFacetChips(facets.temas || {}, STATE.subtema, 'subtema', 18, STATE.showAllCats, 'cats');
+          if (temaChips) rows.push('<div class="filter-row"><div class="filter-row-label">Sub-Tema</div><div class="chip-wrap">' + temaChips + '</div></div>');
+        }
+
+        panel.innerHTML = rows.join('');
+        panel.style.display = rows.length ? 'flex' : 'none';
+      }
+
+      function renderActiveBar() {
+        var bar = $('activeFiltersBar');
+        var pills = [];
+        if (STATE.q) pills.push({ key: 'q', label: 'Cari: "' + STATE.q + '"' });
+        if (STATE.system) pills.push({ key: 'system', label: 'System: ' + STATE.system });
+        if (STATE.category) pills.push({ key: 'category', label: 'Category: ' + STATE.category });
+        if (STATE.angle) pills.push({ key: 'angle', label: 'Angle: ' + STATE.angle });
+        if (STATE.tag) pills.push({ key: 'tag', label: 'Tag: ' + STATE.tag });
+        if (STATE.subtema) pills.push({ key: 'subtema', label: 'Tema: ' + STATE.subtema });
+
+        if (!pills.length) {
+          bar.classList.remove('show');
+          bar.innerHTML = '';
+          return;
+        }
+        bar.classList.add('show');
+        bar.innerHTML = '<span style="font-size:11px;color:var(--text-dim);font-weight:600">Filter Aktif:</span>' +
+          pills.map(function (p) {
+            return '<span class="active-pill">' + esc(p.label) + '<button data-clear-filter="' + p.key + '">✕</button></span>';
+          }).join('') +
+          '<button class="reset-link" id="resetAllBtn">Reset Semua</button>';
+      }
+
+      function isItemInKombo(item) {
+        var slots = KOMBO.slots;
+        for (var k in slots) {
+          if (slots[k] && slots[k]._key === item._key) return true;
+        }
+        return false;
+      }
+
+      function renderVisualCard(entry, entryIdx) {
+        var isGroup = !!entry._isGroup;
+        var item = isGroup ? entry.active : entry;
+        var imgUrl = (STATE.poseDepth && item.depthThumb) ? item.depthThumb : item.thumb;
+        var isFav = FAVORITES.has(item._key);
+        var inKombo = isItemInKombo(item);
+
+        var angleHtml = '';
+        if (isGroup && entry.variants.length > 1) {
+          angleHtml = '<div class="angle-strip">' + entry.variants.map(function (v) {
+            var lbl = v.angle || 'View';
+            return '<button class="angle-pill ' + (v._key === item._key ? 'active' : '') + '" data-group-id="' + esc(entry.groupId) + '" data-variant-key="' + esc(v._key) + '">' + esc(lbl) + '</button>';
+          }).join('') + '</div>';
+        }
+
+        var tagsPreview = item.tags.slice(0, 3).map(function (t) {
+          return '<span class="meta-tag">' + esc(t) + '</span>';
+        }).join('');
+
+        return '<article class="card ' + (inKombo ? 'in-kombo' : '') + '" data-entry-idx="' + entryIdx + '">' +
+          '<div class="card-media" data-open-lb="' + entryIdx + '">' +
+            (imgUrl ? '<img loading="lazy" src="' + esc(imgUrl) + '" alt="' + esc(item.title) + '"><div class="img-fallback" style="display:none">Gambar gagal dimuat</div>' : '<div class="img-fallback">Tidak ada pratinjau</div>') +
+            '<div class="card-overlay-top">' +
+              '<span class="id-badge">' + esc(item.id) + '</span>' +
+              '<button class="fav-btn ' + (isFav ? 'saved' : '') + '" data-fav-key="' + esc(item._key) + '" title="Simpan ke Favorites">' + (isFav ? '♥' : '♡') + '</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="card-body">' +
+            '<div class="card-title">' + esc(item.title) + '</div>' +
+            '<div class="card-meta">' +
+              (item.category ? '<span class="meta-tag">' + esc(item.category) + '</span>' : '') +
+              (item.angle && (!isGroup || entry.variants.length <= 1) ? '<span class="meta-tag">' + esc(item.angle) + '</span>' : '') +
+              tagsPreview +
+            '</div>' +
+            angleHtml +
+            '<div class="card-actions">' +
+              '<button class="card-btn ' + (inKombo ? 'added' : '') + '" data-add-kombo="' + esc(item._key) + '">' + (inKombo ? '✓ Di Kombo' : '+ Kombo') + '</button>' +
+              '<button class="card-btn" style="flex:0 0 36px" data-open-lb="' + entryIdx + '" title="Detail">🔍</button>' +
+            '</div>' +
+          '</div>' +
+        '</article>';
+      }
+
+      function renderKatalogCard(item) {
+        var isFav = FAVORITES.has(item._key);
+        var inKombo = isItemInKombo(item);
+        return '<article class="card kcard ' + (inKombo ? 'in-kombo' : '') + '">' +
+          '<div class="kcard-head">' +
+            '<span class="kcard-tema">' + esc(item.tema) + '</span>' +
+            '<button class="fav-btn ' + (isFav ? 'saved' : '') + '" data-fav-key="' + esc(item._key) + '">' + (isFav ? '♥' : '♡') + '</button>' +
+          '</div>' +
+          '<div class="kcard-title">' + esc(item.nama) + '</div>' +
+          '<div class="kcard-isi">' + esc(item.isi) + '</div>' +
+          (item.sumber ? '<div class="kcard-sumber">Sumber: ' + esc(item.sumber) + '</div>' : '') +
+          '<div class="card-actions">' +
+            '<button class="card-btn ' + (inKombo ? 'added' : '') + '" data-add-kombo="' + esc(item._key) + '">' + (inKombo ? '✓ Di Kombo' : '+ Set Slot') + '</button>' +
+            '<button class="card-btn" data-copy-kat="' + esc(item._key) + '">📋 Copy</button>' +
+          '</div>' +
+        '</article>';
+      }
+
+      function render() {
+        syncHash();
+        renderSidebar();
+
+        var allTabs = LIB_TABS.concat(KATALOG_TABS).concat([{ id: 'favorites', label: 'Saved / Favorites' }]);
+        var tabObj = allTabs.find(function (t) { return t.id === STATE.tab; }) || LIB_TABS[0];
+        $('viewTitle').textContent = tabObj.label;
+
+        $('clearSearchBtn').classList.toggle('show', !!STATE.q);
+        $('searchKbd').style.display = STATE.q ? 'none' : 'block';
+        $('poseViewToggle').style.display = STATE.tab === 'poses' ? 'inline-flex' : 'none';
+        $('poseMediaToggle').style.display = (STATE.tab === 'poses' && DATA.hasDepth) ? 'inline-flex' : 'none';
+
+        document.querySelectorAll('[data-pose-mode]').forEach(function (b) {
+          b.classList.toggle('active', b.dataset.poseMode === (STATE.poseGrouped ? 'grouped' : 'single'));
+        });
+        document.querySelectorAll('[data-pose-media]').forEach(function (b) {
+          b.classList.toggle('active', b.dataset.poseMedia === (STATE.poseDepth ? 'depth' : 'white'));
+        });
+
+        var built = buildDisplayEntries();
+        renderFilterPanel(built.facets);
+        renderActiveBar();
+
+        LAST_RENDERED_ENTRIES = built.entries;
+        var totalCount = built.entries.length;
+        var visible = built.entries.slice(0, STATE.pageLimit);
+
+        $('resultCount').textContent = totalCount + ' item' + (STATE.tab === 'poses' && STATE.poseGrouped && built.totalRawCount !== totalCount ? ' (' + built.totalRawCount + ' view)' : '');
+
+        var grid = $('galleryGrid');
+        grid.className = 'gallery-grid' + (STATE.compact ? ' compact' : '') + (STATE.tab === 'characters' ? ' wide-cards' : '') + (isKatalogTab(STATE.tab) ? ' katalog-cards' : '');
+
+        if (!visible.length) {
+          grid.innerHTML = '';
+          $('emptyState').classList.add('show');
+          $('loadMoreWrap').style.display = 'none';
+          return;
+        }
+
+        $('emptyState').classList.remove('show');
+        grid.innerHTML = visible.map(function (entry, idx) {
+          if (entry._isGroup || isVisualTab(entry._kind)) return renderVisualCard(entry, idx);
+          return renderKatalogCard(entry);
+        }).join('');
+
+        var remaining = totalCount - visible.length;
+        if (remaining > 0) {
+          $('loadMoreWrap').style.display = 'flex';
+          $('loadMoreBtn').textContent = 'Muat ' + Math.min(48, remaining) + ' lagi (' + remaining + ' tersisa)';
+        } else {
+          $('loadMoreWrap').style.display = 'none';
+        }
+      }
+
+      function getKomboSlotForItem(item) {
+        if (item._kind === 'poses') return 'pose';
+        if (item._kind === 'costumes') return 'costume';
+        if (item._kind === 'characters') return 'character';
+        return item.bucket || 'tema';
+      }
+
+      function buildKomboPrompt() {
+        var s = KOMBO.slots;
+        var fmt = $('wbPromptFormat').value;
+        if (fmt === 'structured') {
+          var lines = [];
+          if (s.character) lines.push('character_ref: ' + s.character.title + ' [' + s.character.id + ']');
+          if (s.pose) lines.push('pose_ref: ' + s.pose.title + (s.pose.angle ? ' (' + s.pose.angle + ')' : '') + ' [' + s.pose.id + ']');
+          if (s.costume) lines.push('outfit_ref: ' + s.costume.title + ' [' + s.costume.id + ']');
+          if (s.tema) lines.push('scene: ' + s.tema.nama + ' — ' + s.tema.isi);
+          if (s.body) lines.push('body: ' + s.body.nama + ' — ' + s.body.isi);
+          if (s.mimik) lines.push('expression: ' + s.mimik.nama + ' — ' + s.mimik.isi);
+          if (s.hair) lines.push('hairstyle: ' + s.hair.nama + ' — ' + s.hair.isi);
+          if (s.mood) lines.push('mood: ' + s.mood.nama + ' — ' + s.mood.isi);
+          if (s.angle) lines.push('camera: ' + s.angle.nama + ' — ' + s.angle.isi);
+          if (s.bumbu) lines.push('details: ' + s.bumbu.nama + ' — ' + s.bumbu.isi);
+          return lines.join('\n');
+        }
+
+        var parts = [];
+        if (s.character) parts.push('Subject: ' + s.character.title + ' (Ref ' + s.character.id + ')');
+        if (s.tema) parts.push('Scene: ' + s.tema.nama + ', ' + s.tema.isi);
+        if (s.pose) parts.push('Pose: ' + s.pose.title + (s.pose.angle ? ' from ' + s.pose.angle : '') + ' (Ref ' + s.pose.id + ')');
+        if (s.body) parts.push('Body detail: ' + s.body.isi);
+        if (s.costume) parts.push('Wearing: ' + s.costume.title + ' (Ref ' + s.costume.id + ')');
+        if (s.hair) parts.push('Hairstyle: ' + s.hair.isi);
+        if (s.mimik) parts.push('Expression: ' + s.mimik.isi);
+        if (s.mood) parts.push('Lighting & mood: ' + s.mood.isi);
+        if (s.angle) parts.push('Camera framing: ' + s.angle.isi);
+        if (s.bumbu) parts.push('Spicy details: ' + s.bumbu.isi);
+        return parts.join('. ') + (parts.length ? '.' : '');
+      }
+
+      function renderWorkbench() {
+        var summaryHtml = KOMBO_SLOTS.slice(0, 6).map(function (sl) {
+          var item = KOMBO.slots[sl.key];
+          var txt = item ? (item.title || item.nama) : '';
+          return '<span class="wb-chip ' + (item ? 'filled' : '') + '">' + esc(sl.label) + ': ' + esc(item ? txt : '—') + '</span>';
+        }).join('');
+        var extraFilled = KOMBO_SLOTS.slice(6).filter(function (sl) { return !!KOMBO.slots[sl.key]; }).length;
+        if (extraFilled) summaryHtml += '<span class="wb-chip filled">+' + extraFilled + ' slot lagi</span>';
+        $('wbSummary').innerHTML = summaryHtml;
+
+        $('toggleWorkbenchBtn').textContent = STATE.workbenchOpen ? 'Tutup Studio ▼' : 'Kombo Studio ▲';
+        $('workbenchCard').classList.toggle('open', STATE.workbenchOpen);
+
+        $('wbSlots').innerHTML = KOMBO_SLOTS.map(function (sl) {
+          var item = KOMBO.slots[sl.key];
+          var locked = KOMBO.locks[sl.key];
+          var thumb = item && item.thumb ? '<img class="slot-thumb" src="' + esc(item.thumb) + '" alt="">' : '';
+          var body = item
+            ? '<div class="slot-content">' + thumb + '<div class="slot-val">' + esc(item.title || item.nama) + '</div></div>'
+            : '<div class="slot-content"><span class="slot-empty">Belum dipilih</span></div>';
+          return '<div class="slot-box ' + (locked ? 'locked' : '') + '">' +
+            '<div class="slot-head"><span>' + esc(sl.label) + '</span><div class="slot-controls">' +
+              '<button class="slot-mini-btn" data-lock-slot="' + sl.key + '" title="Kunci/Buka">' + (locked ? '🔒' : '🔓') + '</button>' +
+              (item ? '<button class="slot-mini-btn" data-clear-slot="' + sl.key + '" title="Hapus">✕</button>' : '') +
+            '</div></div>' +
+            body +
+          '</div>';
+        }).join('');
+
+        $('wbPromptText').value = buildKomboPrompt();
+      }
+
+      function pickRandom(arr) {
+        if (!arr || !arr.length) return null;
+        return arr[Math.floor(Math.random() * arr.length)];
+      }
+
+      function findKatalogMatch(entry, bucket) {
+        if (!entry) return null;
+        var found = DATA.katalog.find(function (k) { return k.nama === entry.nama && k.tema === entry.tema; });
+        if (found) return found;
+        return {
+          _key: 'mcp:' + bucket + ':' + (entry.nama || ''),
+          _kind: 'katalog',
+          bucket: bucket,
+          tema: entry.tema || bucket,
+          nama: entry.nama || '',
+          isi: entry.isi || entry.nama || '',
+          sumber: entry.sumber || 'MCP'
+        };
+      }
+
+      async function rollRandomKombo(openDrawer) {
+        var btn = $('rollKomboBtn');
+        var btn2 = $('wbRollUnlockedBtn');
+        btn.disabled = true; btn2.disabled = true;
+        btn.textContent = '🎲 Meracik...';
+
+        var mcpData = null;
+        try {
+          var r = await fetch('/mcp', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'random_kombo', arguments: {} } })
+          });
+          if (r.ok) {
+            var j = await r.json();
+            if (j && j.result && j.result.structuredContent) mcpData = j.result.structuredContent;
+          }
+        } catch (err) {}
+
+        if (!KOMBO.locks.character) KOMBO.slots.character = pickRandom(DATA.characters);
+        if (!KOMBO.locks.pose) KOMBO.slots.pose = pickRandom(DATA.poses);
+        if (!KOMBO.locks.costume) {
+          var matchedCostume = mcpData && mcpData.costume && mcpData.costume.id
+            ? DATA.costumes.find(function (c) { return c.id === mcpData.costume.id; })
+            : null;
+          KOMBO.slots.costume = matchedCostume || pickRandom(DATA.costumes);
+        }
+
+        var katBuckets = ['tema', 'mimik', 'body', 'mood', 'hair', 'angle', 'bumbu'];
+        katBuckets.forEach(function (b) {
+          if (KOMBO.locks[b]) return;
+          if (mcpData && mcpData[b]) {
+            KOMBO.slots[b] = findKatalogMatch(mcpData[b], b);
+          } else {
+            var pool = DATA.katalog.filter(function (k) { return k.bucket === b; });
+            KOMBO.slots[b] = pickRandom(pool);
+          }
+        });
+
+        if (openDrawer) STATE.workbenchOpen = true;
+        renderWorkbench();
+        render();
+        btn.disabled = false; btn2.disabled = false;
+        btn.textContent = '🎲 Random Kombo';
+        toast('Kombo baru siap diracik!');
+      }
+
+      function openLightbox(entryIdx) {
+        if (entryIdx < 0 || entryIdx >= LAST_RENDERED_ENTRIES.length) return;
+        var entry = LAST_RENDERED_ENTRIES[entryIdx];
+        if (!entry) return;
+        if (!entry._isGroup && !isVisualTab(entry._kind)) return;
+        LB_INDEX = entryIdx;
+        var isGroup = !!entry._isGroup;
+        var item = isGroup ? entry.active : entry;
+        var imgUrl = (STATE.poseDepth && item.depthFull) ? item.depthFull : (item.full || item.thumb);
+
+        $('lbId').textContent = item.id;
+        $('lbTitle').textContent = item.title;
+        $('lbMeta').innerHTML = [
+          item.system ? '<div><strong>System:</strong> ' + esc(item.system) + '</div>' : '',
+          item.category ? '<div><strong>Category:</strong> ' + esc(item.category) + '</div>' : '',
+          item.angle ? '<div><strong>Angle:</strong> ' + esc(item.angle) + '</div>' : ''
+        ].join('');
+
+        $('lbImgWrap').innerHTML = imgUrl
+          ? '<img src="' + esc(imgUrl) + '" alt="' + esc(item.title) + '">'
+          : '<div class="img-fallback" style="position:static">Tidak ada gambar</div>';
+
+        if (isGroup && entry.variants.length > 1) {
+          $('lbAngles').style.display = 'block';
+          $('lbAnglesList').innerHTML = entry.variants.map(function (v) {
+            return '<button class="angle-pill ' + (v._key === item._key ? 'active' : '') + '" data-lb-variant="' + esc(v._key) + '" data-lb-group="' + esc(entry.groupId) + '">' + esc(v.angle || 'View') + '</button>';
+          }).join('');
+        } else {
+          $('lbAngles').style.display = 'none';
+        }
+
+        if (item.tags && item.tags.length) {
+          $('lbTagsWrap').style.display = 'block';
+          $('lbTags').innerHTML = item.tags.map(function (t) { return '<span class="meta-tag">' + esc(t) + '</span>'; }).join('');
+        } else {
+          $('lbTagsWrap').style.display = 'none';
+        }
+
+        var isFav = FAVORITES.has(item._key);
+        $('lbFavBtn').textContent = isFav ? '♥ Tersimpan' : '♡ Simpan';
+        $('lbFavBtn').dataset.key = item._key;
+
+        var inK = isItemInKombo(item);
+        $('lbAddKomboBtn').textContent = inK ? '✓ Sudah di Kombo' : '+ Masuk ke Kombo';
+        $('lbAddKomboBtn').dataset.key = item._key;
+
+        $('lbOrigLink').href = imgUrl || '#';
+        $('lbOrigLink').style.display = imgUrl ? 'inline-flex' : 'none';
+        $('lightboxModal').classList.add('open');
+      }
+
+      function closeLightbox() {
+        $('lightboxModal').classList.remove('open');
+        LB_INDEX = -1;
+      }
+
+      function toggleFavorite(key) {
+        if (FAVORITES.has(key)) { FAVORITES.delete(key); toast('Dihapus dari Favorites'); }
+        else { FAVORITES.add(key); toast('Disimpan ke Favorites'); }
+        localStorage.setItem('hpa_favorites_v1', JSON.stringify(Array.from(FAVORITES)));
+        render();
+        if (LB_INDEX !== -1) openLightbox(LB_INDEX);
+      }
+
+      function addToKomboByKey(key) {
+        var item = DATA.byKey[key];
+        if (!item) return;
+        var slot = getKomboSlotForItem(item);
+        KOMBO.slots[slot] = item;
+        renderWorkbench();
+        render();
+        toast('Masuk ke slot ' + slot.toUpperCase());
+      }
+
+      function bindEvents() {
+        $('galleryGrid').addEventListener('error', function (e) {
+          if (e.target && e.target.tagName === 'IMG') {
+            e.target.style.display = 'none';
+            if (e.target.nextElementSibling) e.target.nextElementSibling.style.display = 'grid';
+          }
+        }, true);
+
+        $('openSidebarBtn').onclick = function () {
+          if (window.innerWidth <= 960) {
+            $('sidebar').classList.add('mobile-open');
+            $('sidebarBackdrop').classList.add('show');
+          } else {
+            $('sidebar').classList.toggle('collapsed');
+            $('main').classList.toggle('expanded');
+            document.body.classList.toggle('sidebar-closed');
+          }
+        };
+        $('closeSidebarBtn').onclick = function () {
+          if (window.innerWidth <= 960) {
+            $('sidebar').classList.remove('mobile-open');
+            $('sidebarBackdrop').classList.remove('show');
+          } else {
+            $('sidebar').classList.add('collapsed');
+            $('main').classList.add('expanded');
+            document.body.classList.add('sidebar-closed');
+          }
+        };
+        $('sidebarBackdrop').onclick = function () {
+          $('sidebar').classList.remove('mobile-open');
+          $('sidebarBackdrop').classList.remove('show');
+        };
+
+        $('sidebar').addEventListener('click', function (e) {
+          var btn = e.target.closest('[data-tab]');
+          if (!btn) return;
+          STATE.tab = btn.dataset.tab;
+          resetFilters(false);
+          if (window.innerWidth <= 960) { $('sidebar').classList.remove('mobile-open'); $('sidebarBackdrop').classList.remove('show'); }
+        });
+
+        $('searchInput').addEventListener('input', function () {
+          clearTimeout(SEARCH_TIMER);
+          var val = this.value;
+          SEARCH_TIMER = setTimeout(function () {
+            STATE.q = val;
+            STATE.pageLimit = 48;
+            render();
+          }, 150);
+        });
+        $('clearSearchBtn').onclick = function () { STATE.q = ''; $('searchInput').value = ''; STATE.pageLimit = 48; render(); };
+
+        $('sortSelect').onchange = function () {
+          STATE.sort = this.value;
+          if (STATE.sort === 'shuffle') STATE.shuffleSeed = Math.random() * 1000;
+          render();
+        };
+
+        $('densityBtn').onclick = function () {
+          STATE.compact = !STATE.compact;
+          this.textContent = STATE.compact ? '⊞ Compact' : '⊞ Grid';
+          render();
+        };
+
+        document.querySelectorAll('[data-pose-mode]').forEach(function (b) {
+          b.onclick = function () { STATE.poseGrouped = this.dataset.poseMode === 'grouped'; STATE.pageLimit = 48; render(); };
+        });
+        document.querySelectorAll('[data-pose-media]').forEach(function (b) {
+          b.onclick = function () { STATE.poseDepth = this.dataset.poseMedia === 'depth'; render(); };
+        });
+
+        $('filterPanel').addEventListener('click', function (e) {
+          var chip = e.target.closest('[data-filter]');
+          if (chip) {
+            var fk = chip.dataset.filter;
+            var fv = chip.dataset.val;
+            STATE[fk] = (STATE[fk] === fv) ? '' : fv;
+            if (fk === 'system') { STATE.category = ''; STATE.angle = ''; STATE.tag = ''; }
+            if (fk === 'category') { STATE.angle = ''; STATE.tag = ''; }
+            STATE.pageLimit = 48;
+            render();
+            return;
+          }
+          var exp = e.target.closest('[data-expand]');
+          if (exp) {
+            if (exp.dataset.expand === 'cats') STATE.showAllCats = !STATE.showAllCats;
+            if (exp.dataset.expand === 'tags') STATE.showAllTags = !STATE.showAllTags;
+            render();
+          }
+        });
+
+        $('activeFiltersBar').addEventListener('click', function (e) {
+          var rm = e.target.closest('[data-clear-filter]');
+          if (rm) {
+            var k = rm.dataset.clearFilter;
+            if (k === 'q') { STATE.q = ''; $('searchInput').value = ''; }
+            else STATE[k] = '';
+            STATE.pageLimit = 48;
+            render();
+            return;
+          }
+          if (e.target.id === 'resetAllBtn') resetFilters(true);
+        });
+
+        $('emptyResetBtn').onclick = function () { resetFilters(true); };
+
+        $('galleryGrid').addEventListener('click', function (e) {
+          var angBtn = e.target.closest('[data-variant-key]');
+          if (angBtn) {
+            ACTIVE_GROUP_VARIANT[angBtn.dataset.groupId] = angBtn.dataset.variantKey;
+            render();
+            return;
+          }
+          var favBtn = e.target.closest('[data-fav-key]');
+          if (favBtn) { toggleFavorite(favBtn.dataset.favKey); return; }
+          var addBtn = e.target.closest('[data-add-kombo]');
+          if (addBtn) { addToKomboByKey(addBtn.dataset.addKombo); return; }
+          var copyKat = e.target.closest('[data-copy-kat]');
+          if (copyKat) {
+            var it = DATA.byKey[copyKat.dataset.copyKat];
+            if (it) copyText(it.nama + ': ' + it.isi, 'Teks katalog disalin!');
+            return;
+          }
+          var lbBtn = e.target.closest('[data-open-lb]');
+          if (lbBtn) openLightbox(Number(lbBtn.dataset.openLb));
+        });
+
+        $('loadMoreBtn').onclick = function () { STATE.pageLimit += 48; render(); };
+
+        var io = new IntersectionObserver(function (entries) {
+          if (entries[0] && entries[0].isIntersecting && $('loadMoreWrap').style.display !== 'none') {
+            STATE.pageLimit += 48;
+            render();
+          }
+        }, { rootMargin: '320px' });
+        io.observe($('sentinel'));
+
+        $('toggleWorkbenchBtn').onclick = function () { STATE.workbenchOpen = !STATE.workbenchOpen; renderWorkbench(); };
+        $('rollKomboBtn').onclick = function () { rollRandomKombo(true); };
+        $('wbRollUnlockedBtn').onclick = function () { rollRandomKombo(false); };
+        $('wbClearBtn').onclick = function () {
+          KOMBO_SLOTS.forEach(function (sl) {
+            if (!KOMBO.locks[sl.key]) KOMBO.slots[sl.key] = null;
+          });
+          renderWorkbench(); render();
+          toast('Slot tidak terkunci dibersihkan');
+        };
+        $('wbPromptFormat').onchange = function () { $('wbPromptText').value = buildKomboPrompt(); };
+        $('wbCopyPromptBtn').onclick = function () { copyText($('wbPromptText').value, 'Prompt disalin!'); };
+        $('wbCopyJsonBtn').onclick = function () {
+          var out = {};
+          KOMBO_SLOTS.forEach(function (sl) {
+            var it = KOMBO.slots[sl.key];
+            if (it) out[sl.key] = it.id ? { id: it.id, title: it.title || it.nama } : { tema: it.tema, nama: it.nama, isi: it.isi };
+          });
+          out.prompt = $('wbPromptText').value;
+          copyText(JSON.stringify(out, null, 2), 'JSON Kombo disalin!');
+        };
+
+        $('wbSlots').addEventListener('click', function (e) {
+          var lk = e.target.closest('[data-lock-slot]');
+          if (lk) { KOMBO.locks[lk.dataset.lockSlot] = !KOMBO.locks[lk.dataset.lockSlot]; renderWorkbench(); return; }
+          var cl = e.target.closest('[data-clear-slot]');
+          if (cl) { KOMBO.slots[cl.dataset.clearSlot] = null; renderWorkbench(); render(); }
+        });
+
+        $('lbCloseBtn').onclick = closeLightbox;
+        $('lightboxModal').addEventListener('click', function (e) { if (e.target === $('lightboxModal')) closeLightbox(); });
+        $('lbPrevBtn').onclick = function () { if (LB_INDEX > 0) openLightbox(LB_INDEX - 1); };
+        $('lbNextBtn').onclick = function () { if (LB_INDEX < LAST_RENDERED_ENTRIES.length - 1) openLightbox(LB_INDEX + 1); };
+        $('lbFavBtn').onclick = function () { if (this.dataset.key) toggleFavorite(this.dataset.key); };
+        $('lbAddKomboBtn').onclick = function () { if (this.dataset.key) { addToKomboByKey(this.dataset.key); openLightbox(LB_INDEX); } };
+        $('lbAnglesList').addEventListener('click', function (e) {
+          var b = e.target.closest('[data-lb-variant]');
+          if (!b) return;
+          ACTIVE_GROUP_VARIANT[b.dataset.lbGroup] = b.dataset.lbVariant;
+          render();
+          openLightbox(LB_INDEX);
+        });
+
+        $('mcpUrlCode').textContent = location.origin + '/mcp';
+        $('openMcpBtn').onclick = function () { $('mcpModal').classList.add('open'); };
+        $('closeMcpModal').onclick = function () { $('mcpModal').classList.remove('open'); };
+        $('mcpModal').addEventListener('click', function (e) { if (e.target === $('mcpModal')) $('mcpModal').classList.remove('open'); });
+        $('copyMcpBtn').onclick = function () { copyText($('mcpUrlCode').textContent, 'Endpoint MCP disalin!'); };
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === '/' && document.activeElement !== $('searchInput') && document.activeElement.tagName !== 'TEXTAREA') {
+            e.preventDefault(); $('searchInput').focus();
+          }
+          if ($('lightboxModal').classList.contains('open')) {
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft' && LB_INDEX > 0) openLightbox(LB_INDEX - 1);
+            if (e.key === 'ArrowRight' && LB_INDEX < LAST_RENDERED_ENTRIES.length - 1) openLightbox(LB_INDEX + 1);
+          }
+        });
+      }
+
+      function showSkeleton() {
+        $('galleryGrid').innerHTML = Array(12).fill('<div class="skeleton-card"></div>').join('');
+      }
+
+      readHash();
+      bindEvents();
+      renderWorkbench();
+      showSkeleton();
+
+      fetch('/api/data')
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function (raw) {
+          normalizeData(raw);
+          render();
+        })
+        .catch(function (err) {
+          $('galleryGrid').innerHTML = '<div class="empty-state show" style="grid-column:1/-1"><div>Gagal memuat /api/data: ' + esc(err.message) + '</div></div>';
+        });
+    })();
+  </script>
+</body>
+</html>
