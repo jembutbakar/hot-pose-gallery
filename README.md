@@ -1,7 +1,8 @@
-# HOT POSE GALLERY — 18+ only
+# Editorial Pose & Lookbook Studio
 
-Galeri + MCP remote berisi filter 18+ saja dari ai-pose-gallery: 674 pose panas, 661 outfit panas, 220 character card spicy.
-Metadata index saja, gambar hotlink ke sumber aslinya. Referensi pribadi, bukan redistribusi komersial.
+Curated AI fashion modeling reference gallery, lookbook composer workbench, and Streamable HTTP MCP server.
 
-MCP: POST /mcp (streamable HTTP, tanpa key)
-Tools: get_stats, search_poses, search_costumes, search_characters, random_combo
+- **Visual Libraries**: 674 multi-angle pose references (135 grouped pose sets with white-model & depth maps), 661 wardrobe ensembles, and 220 three-view character lookbook sheets.
+- **Modeling Prompt Catalog**: 792 cleaned editorial scene themes, pose mechanics, body-line adjustments, expressions, lighting atmosphere, hairstyles, and camera framing directives written in professional fashion-modeling language.
+- **Remote MCP**: `POST /mcp` (Streamable HTTP, no API key required)
+- **Tools**: `get_stats`, `search_poses`, `search_costumes`, `search_characters`, `search_katalog`, `list_tema`, `random_combo`, `random_kombo`

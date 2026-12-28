@@ -1,585 +1,649 @@
 <!DOCTYPE html>
-<html lang="zh-CN" class="dark">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>性感姿势图鉴 — 18+ 组合工作台</title>
+  <title>Pose &amp; Lookbook Studio — Editorial Reference Atlas</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    /* 暗房图鉴 — darkroom atlas. Ink, bone, vermilion seal. */
     :root {
-      --ink: #100e0b;
-      --ink-2: #161210;
-      --panel: #1a1511;
-      --plate: #1e1913;
-      --plate-2: #241d15;
-      --line: rgba(236, 226, 210, 0.13);
-      --line-strong: rgba(236, 226, 210, 0.28);
-      --bone: #ece1cd;
-      --bone-2: #cbbc9f;
-      --muted: #a08e72;
-      --dim: #6e6049;
-      --seal: #d23a26;
-      --seal-deep: #a92a1a;
-      --seal-soft: rgba(210, 58, 38, 0.14);
-      --gold: #c9a45c;
-      --sidebar-w: 252px;
-      --ease: cubic-bezier(0.32, 0.72, 0, 1);
-      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-      --serif: "Noto Serif SC", "Songti SC", "SimSun", serif;
-      --sans: "Noto Sans SC", -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+      --bg: #0b0d12;
+      --bg-elev: #12151d;
+      --bg-card: #171b25;
+      --bg-hover: #1e2330;
+      --bg-subtle: rgba(255, 255, 255, 0.045);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.2);
+      --text: #f4f2ed;
+      --text-2: #c4c9d4;
+      --muted: #8a92a4;
+      --accent: #e04538;
+      --accent-deep: #b82c20;
+      --accent-soft: rgba(224, 69, 56, 0.14);
+      --gold: #d6ab5e;
+      --gold-soft: rgba(214, 171, 94, 0.14);
+      --green: #46b87b;
+      --canvas-light: #f6f7f9;
+      --canvas-depth: #0c0e14;
+      --sidebar-w: 256px;
+      --topbar-h: 58px;
+      --sans: "Plus Jakarta Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+      --serif: "Instrument Serif", "Noto Serif SC", Georgia, serif;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.55);
     }
+
+    html { color-scheme: dark; }
+    html.light {
+      color-scheme: light;
+      --bg: #f4f3ee;
+      --bg-elev: #ffffff;
+      --bg-card: #ffffff;
+      --bg-hover: #eae8e1;
+      --bg-subtle: #eceae2;
+      --border: rgba(17, 19, 24, 0.13);
+      --border-strong: rgba(17, 19, 24, 0.26);
+      --text: #111318;
+      --text-2: #222733;
+      --muted: #565f73;
+      --accent: #cc3629;
+      --accent-deep: #9e2217;
+      --accent-soft: rgba(204, 54, 41, 0.11);
+      --gold: #9a6b17;
+      --gold-soft: rgba(154, 107, 23, 0.13);
+      --canvas-light: #f8f8fa;
+      --shadow-lg: 0 24px 60px rgba(20, 23, 31, 0.15);
+    }
+
     * { box-sizing: border-box; }
     html, body {
-      margin: 0; padding: 0; background: var(--ink); color: var(--bone);
+      margin: 0; padding: 0;
+      background: var(--bg); color: var(--text);
       font-family: var(--sans); -webkit-font-smoothing: antialiased;
-      background-image:
-        radial-gradient(1100px 520px at 85% -10%, rgba(210, 58, 38, 0.07), transparent 60%),
-        radial-gradient(900px 600px at -10% 110%, rgba(201, 164, 92, 0.05), transparent 60%);
-      background-attachment: fixed;
-    }
-    body::after {
-      content: ""; position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: 0.05;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+      min-height: 100%;
     }
     button, input, select, textarea { font-family: inherit; color: inherit; }
     button { cursor: pointer; border: none; background: none; padding: 0; }
     a { color: inherit; text-decoration: none; }
-    :focus-visible { outline: 2px solid var(--seal); outline-offset: 2px; }
-    ::selection { background: var(--seal); color: #fff; }
-    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    ::selection { background: var(--accent); color: #fff; }
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
     ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: rgba(236, 226, 210, 0.18); border-radius: 0; }
-    ::-webkit-scrollbar-thumb:hover { background: rgba(236, 226, 210, 0.32); }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
 
     .app-shell { display: flex; min-height: 100dvh; }
 
-    /* ---------- sidebar: the index ---------- */
+    /* ---------- Sidebar ---------- */
     .sidebar {
-      position: fixed; top: 0; left: 0; bottom: 0; width: var(--sidebar-w); z-index: 40;
-      background: linear-gradient(180deg, var(--ink-2), var(--ink));
-      border-right: 1px solid var(--line);
+      position: fixed; top: 0; left: 0; bottom: 0; width: var(--sidebar-w); z-index: 45;
+      background: var(--bg-elev); border-right: 1px solid var(--border);
       display: flex; flex-direction: column;
-      transition: transform 0.34s var(--ease);
+      transition: transform 0.28s var(--ease);
     }
-    .sidebar.collapsed { transform: translateX(-102%); }
+    .sidebar.collapsed { transform: translateX(-100%); }
     .sidebar-backdrop {
-      display: none; position: fixed; inset: 0; z-index: 35;
-      background: rgba(8, 6, 4, 0.72); backdrop-filter: blur(4px);
+      display: none; position: fixed; inset: 0; z-index: 40;
+      background: rgba(5, 6, 10, 0.65); backdrop-filter: blur(4px);
     }
     .sidebar-head {
-      padding: 22px 18px 18px; border-bottom: 1px solid var(--line);
-      display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+      padding: 16px 16px 14px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
-    .brand { display: flex; align-items: stretch; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .brand-mark {
-      writing-mode: vertical-rl; letter-spacing: 0.32em;
-      font-family: var(--serif); font-weight: 900; font-size: 15px; line-height: 1;
-      color: #fff; background: linear-gradient(180deg, var(--seal), var(--seal-deep));
-      padding: 10px 6px; border-radius: 3px;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), inset 0 -8px 14px rgba(0,0,0,0.28), 0 8px 20px rgba(210,58,38,0.28);
+      width: 34px; height: 34px; border-radius: 9px; flex-shrink: 0;
+      display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+      color: #fff; font-weight: 800; font-size: 14px; letter-spacing: -0.02em;
+      box-shadow: 0 6px 18px rgba(224, 69, 56, 0.35);
     }
-    .brand-title { font-family: var(--serif); font-size: 19px; font-weight: 900; letter-spacing: 0.06em; line-height: 1.25; }
-    .brand-sub { font-size: 11px; color: var(--muted); letter-spacing: 0.42em; margin-top: 5px; }
-    .brand-sub b { color: var(--seal); font-weight: 700; }
-    .icon-btn {
-      width: 34px; height: 34px; border-radius: 4px; display: inline-grid; place-items: center; flex-shrink: 0;
-      background: rgba(236,226,210,0.04); border: 1px solid var(--line); color: var(--muted);
-      font-size: 14px; transition: all 0.18s var(--ease);
-    }
-    .icon-btn:hover { background: rgba(236,226,210,0.1); color: var(--bone); border-color: var(--line-strong); }
-    .icon-btn:active { transform: scale(0.94); }
-
-    .sidebar-scroll { flex: 1; overflow-y: auto; padding: 18px 12px 12px; }
-    .nav-group { margin-bottom: 22px; }
+    .brand-title { font-size: 14px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-sub { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sidebar-scroll { flex: 1; overflow-y: auto; padding: 12px 10px 24px; }
+    .nav-group { margin-bottom: 16px; }
     .nav-label {
-      font-family: var(--serif); font-size: 12px; font-weight: 700; letter-spacing: 0.5em;
-      color: var(--dim); padding: 0 8px 9px; display: flex; align-items: center; gap: 10px;
+      font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--muted); padding: 0 10px 6px;
     }
-    .nav-label::after { content: ""; flex: 1; height: 1px; background: var(--line); }
     .nav-item {
-      position: relative; width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 7px 8px; border-radius: 4px; font-size: 13.5px; font-weight: 500; color: var(--bone-2);
-      transition: all 0.18s var(--ease); margin-bottom: 2px; text-align: left;
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 8px 10px; border-radius: 8px; font-size: 13px; font-weight: 500;
+      color: var(--text-2); transition: transform 0.15s var(--ease); margin-bottom: 2px; text-align: left;
     }
-    .nav-item::before {
-      content: ""; position: absolute; left: 0; top: 18%; bottom: 18%; width: 3px; border-radius: 2px;
-      background: var(--seal); transform: scaleY(0); transition: transform 0.22s var(--ease);
-    }
-    .nav-item:hover { background: rgba(236,226,210,0.05); color: var(--bone); }
-    .nav-item:hover::before { transform: scaleY(0.55); }
-    .nav-item.active { background: linear-gradient(90deg, var(--seal-soft), transparent 75%); color: #fff; }
-    .nav-item.active::before { transform: scaleY(1); }
-    .nav-item-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .nav-item:hover { background: var(--bg-subtle); color: var(--text); }
+    .nav-item.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+    html.light .nav-item.active { color: var(--accent-deep); }
+    .nav-item-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .nav-ico { width: 18px; text-align: center; font-size: 13px; opacity: 0.9; flex-shrink: 0; }
     .nav-item-left > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .nav-seal {
-      width: 24px; height: 24px; flex-shrink: 0; display: grid; place-items: center;
-      font-family: var(--serif); font-size: 12.5px; font-weight: 700; color: var(--muted);
-      border: 1px solid var(--line-strong); border-radius: 3px; background: rgba(236,226,210,0.03);
-      transition: all 0.18s var(--ease);
-    }
-    .nav-item:hover .nav-seal { color: var(--bone); border-color: var(--bone-2); }
-    .nav-item.active .nav-seal {
-      color: #fff; border-color: transparent;
-      background: linear-gradient(180deg, var(--seal), var(--seal-deep));
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 4px 12px rgba(210,58,38,0.35);
-    }
     .nav-count {
-      font-size: 11px; font-weight: 600; color: var(--dim); flex-shrink: 0;
-      font-variant-numeric: tabular-nums; letter-spacing: 0.04em;
+      font-family: var(--sans); font-variant-numeric: tabular-nums; font-size: 11px; font-weight: 700;
+      padding: 1px 7px; border-radius: 99px; background: var(--bg-subtle); color: var(--muted);
+      flex-shrink: 0;
     }
-    .nav-item.active .nav-count { color: var(--bone-2); }
+    .nav-item.active .nav-count { background: var(--accent); color: #fff; }
 
-    .sidebar-foot { padding: 12px; border-top: 1px solid var(--line); }
+    .sidebar-foot {
+      padding: 10px; border-top: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .studio-mini-card {
+      width: 100%; padding: 9px 11px; border-radius: 9px; text-align: left;
+      background: var(--bg-subtle); border: 1px solid var(--border); color: var(--text);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .studio-mini-card:hover { border-color: var(--border-strong); background: var(--bg-hover); }
     .mcp-pill {
-      width: 100%; padding: 10px 12px; border-radius: 4px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em;
-      background: rgba(236,226,210,0.04); border: 1px solid var(--line); color: var(--muted);
-      display: flex; align-items: center; justify-content: space-between; transition: all 0.18s var(--ease);
+      width: 100%; padding: 8px 11px; border-radius: 8px; font-size: 12px; font-weight: 600;
+      background: var(--bg-subtle); border: 1px solid var(--border); color: var(--text-2);
+      display: flex; align-items: center; justify-content: space-between;
     }
-    .mcp-pill:hover { background: rgba(236,226,210,0.09); color: var(--bone); border-color: var(--line-strong); }
-    .dot-live { width: 7px; height: 7px; border-radius: 50%; background: #7fb069; box-shadow: 0 0 8px rgba(127,176,105,0.8); animation: pulse 2.4s infinite; }
-    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.45; } }
+    .mcp-pill:hover { border-color: var(--border-strong); color: var(--text); }
+    .dot-live { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px rgba(70, 184, 123, 0.8); }
 
-    /* ---------- main ---------- */
+    /* ---------- Main Area ---------- */
     .main {
       flex: 1; margin-left: var(--sidebar-w); min-width: 0;
-      display: flex; flex-direction: column; padding-bottom: 108px;
-      transition: margin-left 0.34s var(--ease);
+      display: flex; flex-direction: column; padding-bottom: 104px;
+      transition: margin-left 0.28s var(--ease);
     }
     .main.expanded { margin-left: 0; }
 
     .topbar {
-      position: sticky; top: 0; z-index: 25;
-      background: rgba(16, 14, 11, 0.86); backdrop-filter: blur(16px) saturate(1.2);
-      border-bottom: 1px solid var(--line); padding: 16px 26px 14px;
+      position: sticky; top: 0; z-index: 30;
+      background: color-mix(in srgb, var(--bg) 90%, transparent);
+      backdrop-filter: blur(16px); border-bottom: 1px solid var(--border);
+      padding: 9px 18px;
     }
-    .topbar-row { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
-    .title-block { display: flex; align-items: baseline; gap: 12px; min-width: 170px; }
-    .title-block .icon-btn { align-self: center; }
-    .view-title { font-family: var(--serif); font-size: 25px; font-weight: 900; letter-spacing: 0.05em; margin: 0; line-height: 1.1; }
-    .result-badge { font-size: 12px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
-    .result-badge b { color: var(--seal); font-weight: 800; }
+    .topbar-row {
+      display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; min-height: 36px;
+    }
+    .icon-btn {
+      width: 34px; height: 34px; border-radius: 8px; display: inline-grid; place-items: center; flex-shrink: 0;
+      background: var(--bg-subtle); border: 1px solid var(--border); color: var(--text-2);
+      font-size: 14px;
+    }
+    .icon-btn:hover { background: var(--bg-hover); color: var(--text); border-color: var(--border-strong); }
 
-    .search-wrap { position: relative; flex: 1; min-width: 220px; max-width: 460px; }
+    .title-block { display: flex; align-items: baseline; gap: 8px; min-width: 0; flex-shrink: 0; }
+    .view-title { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; margin: 0; white-space: nowrap; }
+    .result-badge { font-size: 11.5px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .result-badge b { color: var(--accent); font-weight: 700; }
+
+    .search-wrap { position: relative; flex: 1 1 160px; min-width: 110px; max-width: 380px; }
     .search-icon {
-      position: absolute; left: 2px; top: 50%; transform: translateY(-50%);
-      color: var(--dim); pointer-events: none; display: grid; place-items: center;
+      position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
+      color: var(--muted); pointer-events: none; display: grid; place-items: center;
     }
     .search-input {
-      width: 100%; height: 40px; padding: 0 56px 0 28px; border-radius: 0;
-      background: transparent; border: none; border-bottom: 1px solid var(--line-strong);
-      font-size: 14px; outline: none; transition: border-color 0.2s var(--ease);
+      width: 100%; height: 34px; padding: 0 30px 0 30px; border-radius: 8px;
+      background: var(--bg-subtle); border: 1px solid var(--border); color: var(--text);
+      font-size: 12.5px; outline: none;
     }
-    .search-input::placeholder { color: var(--dim); }
-    .search-input:focus { border-bottom-color: var(--seal); }
+    .search-input::placeholder { color: var(--muted); }
+    .search-input:focus { border-color: var(--accent); background: var(--bg-elev); }
     .search-kbd {
-      position: absolute; right: 2px; top: 50%; transform: translateY(-50%);
-      font-size: 11px; color: var(--dim); border: 1px solid var(--line);
-      padding: 1px 7px; border-radius: 3px; pointer-events: none;
+      position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+      font-family: var(--sans); font-size: 10px; color: var(--muted);
+      border: 1px solid var(--border); padding: 1px 5px; border-radius: 4px; pointer-events: none;
     }
     .search-clear {
-      position: absolute; right: 0; top: 50%; transform: translateY(-50%);
-      width: 24px; height: 24px; border-radius: 3px; display: none; place-items: center;
-      background: rgba(236,226,210,0.1); color: var(--bone); font-size: 12px;
+      position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+      width: 20px; height: 20px; border-radius: 5px; display: none; place-items: center;
+      background: var(--bg-hover); color: var(--text); font-size: 11px;
     }
     .search-clear.show { display: grid; }
 
-    .toolbar-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-left: auto; }
+    .toolbar-actions { display: flex; align-items: center; gap: 6px; margin-left: auto; flex-shrink: 0; }
     .segmented {
-      display: inline-flex; padding: 3px; border-radius: 4px;
-      background: rgba(236,226,210,0.04); border: 1px solid var(--line);
+      display: inline-flex; align-items: center; height: 32px; padding: 3px; border-radius: 8px;
+      background: var(--bg-subtle); border: 1px solid var(--border);
     }
     .seg-btn {
-      padding: 5px 12px; border-radius: 3px; font-size: 12px; font-weight: 600;
-      color: var(--muted); transition: all 0.18s var(--ease); white-space: nowrap;
+      height: 24px; padding: 0 9px; border-radius: 5px; font-size: 11.5px; font-weight: 600;
+      color: var(--muted); display: inline-flex; align-items: center; gap: 4px;
+      white-space: nowrap;
     }
-    .seg-btn:hover { color: var(--bone); }
-    .seg-btn.active { background: var(--bone); color: var(--ink); }
+    .seg-btn:hover { color: var(--text); }
+    .seg-btn.active { background: var(--text); color: var(--bg); font-weight: 700; }
+
     .select-ctrl {
-      height: 38px; padding: 0 10px; border-radius: 4px; font-size: 12.5px; font-weight: 500;
-      background: rgba(236,226,210,0.04); border: 1px solid var(--line); outline: none; cursor: pointer;
+      height: 34px; padding: 0 8px; border-radius: 8px; font-size: 12px; font-weight: 600;
+      background: var(--bg-subtle); border: 1px solid var(--border); color: var(--text-2);
+      outline: none; cursor: pointer; display: inline-flex; align-items: center;
     }
-    .select-ctrl option { background: var(--panel); color: var(--bone); }
+    .select-ctrl option { background: var(--bg-elev); color: var(--text); }
 
-    /* tactile texture button */
     .btn-primary {
-      height: 40px; padding: 0 18px; border-radius: 4px; font-size: 13.5px; font-weight: 700; letter-spacing: 0.14em;
-      color: #fff; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
-      background: linear-gradient(180deg, #e04a33, var(--seal) 45%, var(--seal-deep));
-      border: 1px solid rgba(0,0,0,0.45);
-      box-shadow:
-        inset 0 1px 0 rgba(255,255,255,0.4),
-        inset 0 -10px 16px rgba(0,0,0,0.25),
-        0 2px 0 #5f1509,
-        0 12px 26px rgba(210,58,38,0.32);
-      transition: transform 0.14s var(--ease), box-shadow 0.14s var(--ease), filter 0.18s var(--ease);
+      height: 34px; padding: 0 12px; border-radius: 8px; font-size: 12px; font-weight: 700;
+      color: #fff; display: inline-flex; align-items: center; justify-content: center; gap: 5px; white-space: nowrap;
+      background: linear-gradient(180deg, #eb5244, var(--accent));
+      border: 1px solid rgba(0, 0, 0, 0.25);
+      box-shadow: 0 4px 12px rgba(224, 69, 56, 0.26);
+      transition: transform 0.14s var(--ease), filter 0.14s var(--ease);
     }
-    .btn-primary:hover { filter: brightness(1.07); transform: translateY(-1px); }
-    .btn-primary:active {
-      transform: translateY(2px);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.3), inset 0 -6px 12px rgba(0,0,0,0.3), 0 0 0 #5f1509, 0 5px 14px rgba(210,58,38,0.3);
-    }
-    .btn-primary .dice { display: inline-grid; place-items: center; transition: transform 0.5s var(--ease); }
-    .btn-primary:hover .dice { transform: rotate(180deg); }
-    .btn-ghost {
-      height: 40px; padding: 0 14px; border-radius: 4px; font-size: 12.5px; font-weight: 600; letter-spacing: 0.06em;
-      background: rgba(236,226,210,0.04); border: 1px solid var(--line); color: var(--bone-2);
-      display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 2px 0 rgba(0,0,0,0.35);
-      transition: all 0.16s var(--ease);
-    }
-    .btn-ghost:hover { border-color: var(--line-strong); background: rgba(236,226,210,0.09); color: var(--bone); }
-    .btn-ghost:active { transform: translateY(1px); box-shadow: inset 0 1px 0 rgba(255,255,255,0.04); }
+    .btn-primary:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .btn-primary:active { transform: translateY(0); }
+    .btn-primary:disabled { opacity: 0.6; cursor: wait; transform: none; }
 
-    /* ---------- filters: index rows, not chip soup ---------- */
+    .btn-ghost {
+      height: 34px; padding: 0 10px; border-radius: 8px; font-size: 12px; font-weight: 600;
+      background: var(--bg-subtle); border: 1px solid var(--border); color: var(--text-2);
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px; white-space: nowrap;
+    }
+    .btn-ghost:hover { border-color: var(--border-strong); background: var(--bg-hover); color: var(--text); }
+
+    .lang-group { display: inline-flex; align-items: center; height: 34px; padding: 3px; border-radius: 8px; background: var(--bg-subtle); border: 1px solid var(--border); }
+    .lang-btn { height: 26px; padding: 0 7px; border-radius: 5px; font-size: 11px; font-weight: 700; color: var(--muted); }
+    .lang-btn.active { background: var(--bg-card); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,0.18); }
+
+    .pose-subbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding: 8px 22px; background: var(--bg-elev); border-bottom: 1px solid var(--border);
+    }
+    .pose-subbar-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .mobile-filter-btn { display: none; }
+
+    /* ---------- Filters ---------- */
     .filter-panel {
-      padding: 14px 26px 12px; border-bottom: 1px solid var(--line);
-      display: flex; flex-direction: column; gap: 9px;
-      background: linear-gradient(180deg, rgba(236,226,210,0.025), transparent);
+      padding: 12px 22px; border-bottom: 1px solid var(--border);
+      background: var(--bg-elev);
+      display: flex; flex-direction: column; gap: 10px;
     }
-    .filter-row { display: flex; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+    .filter-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
     .filter-row-label {
-      font-family: var(--serif); font-size: 12.5px; font-weight: 700; letter-spacing: 0.34em;
-      color: var(--dim); min-width: 64px; padding-top: 5px; flex-shrink: 0;
+      font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--muted); min-width: 68px; flex-shrink: 0;
     }
-    .chip-wrap { display: flex; align-items: center; gap: 4px 14px; flex-wrap: wrap; flex: 1; }
+    .chip-wrap {
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap; flex: 1; min-width: 0;
+    }
     .chip {
-      position: relative; padding: 4px 2px; font-size: 13px; font-weight: 500; color: var(--muted);
-      display: inline-flex; align-items: baseline; gap: 5px; transition: color 0.16s var(--ease);
+      padding: 5px 11px; border-radius: 99px; font-size: 12px; font-weight: 600;
+      color: var(--text-2); background: var(--bg-subtle); border: 1px solid var(--border);
+      display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+      transition: all 0.14s var(--ease);
     }
-    .chip::after {
-      content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 2px;
-      background: var(--seal); transform: scaleX(0); transform-origin: left;
-      transition: transform 0.26s var(--ease);
-    }
-    .chip:hover { color: var(--bone); }
-    .chip:hover::after { transform: scaleX(0.45); }
-    .chip.active { color: #fff; font-weight: 700; }
-    .chip.active::after { transform: scaleX(1); }
-    .chip-count { font-size: 10.5px; color: var(--dim); font-variant-numeric: tabular-nums; }
-    .chip.active .chip-count { color: var(--seal); }
-    .chip-more { color: var(--gold); font-weight: 600; }
-    .chip-more::after { background: var(--gold); }
+    .chip:hover { border-color: var(--border-strong); color: var(--text); background: var(--bg-hover); }
+    .chip.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+    .chip-count { font-family: var(--mono); font-size: 10.5px; opacity: 0.72; }
+    .chip-more { background: var(--gold-soft); border-color: transparent; color: var(--gold); }
 
     .active-bar {
-      padding: 9px 26px; display: none; align-items: center; gap: 8px; flex-wrap: wrap;
-      background: var(--seal-soft); border-bottom: 1px solid var(--line);
+      padding: 8px 22px; display: none; align-items: center; gap: 8px; flex-wrap: wrap;
+      background: var(--accent-soft); border-bottom: 1px solid var(--border);
     }
     .active-bar.show { display: flex; }
     .active-pill {
-      font-size: 11.5px; font-weight: 600; padding: 4px 6px 4px 10px; border-radius: 3px;
-      background: rgba(16,14,11,0.55); border: 1px solid rgba(210,58,38,0.5); color: #f3c6bc;
-      display: inline-flex; align-items: center; gap: 7px;
+      font-size: 11.5px; font-weight: 600; padding: 3px 8px; border-radius: 99px;
+      background: var(--bg-elev); border: 1px solid var(--accent); color: var(--text);
+      display: inline-flex; align-items: center; gap: 6px;
     }
-    .active-pill button { font-size: 12px; line-height: 1; color: #fff; opacity: 0.75; }
-    .active-pill button:hover { opacity: 1; }
-    .reset-link { font-size: 12px; font-weight: 600; color: var(--muted); margin-left: auto; text-decoration: underline; text-underline-offset: 3px; }
-    .reset-link:hover { color: #fff; }
+    .active-pill button { font-size: 11px; color: var(--muted); }
+    .active-pill button:hover { color: var(--accent); }
+    .reset-link { font-size: 12px; font-weight: 700; color: var(--accent); margin-left: auto; }
 
-    /* ---------- gallery plates ---------- */
-    .content-area { padding: 24px 26px; }
-    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(218px, 1fr)); gap: 22px 18px; }
-    .gallery-grid.compact { grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 16px 12px; }
-    .gallery-grid.wide-cards { grid-template-columns: repeat(auto-fill, minmax(278px, 1fr)); }
-    .gallery-grid.katalog-cards { grid-template-columns: repeat(auto-fill, minmax(292px, 1fr)); gap: 18px; }
-
-    @keyframes plate-in {
-      from { opacity: 0; transform: translateY(18px); }
-      to { opacity: 1; transform: translateY(0); }
+    /* ---------- Content & Overview ---------- */
+    .content-area { padding: 20px 22px; }
+    .overview-wrap { display: flex; flex-direction: column; gap: 22px; }
+    .hero-banner {
+      padding: 22px 24px; border-radius: 14px;
+      background: linear-gradient(135deg, var(--bg-card), var(--bg-elev));
+      border: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
     }
+    .hero-title { font-family: var(--serif); font-size: 32px; line-height: 1.1; margin: 0 0 6px; letter-spacing: -0.01em; }
+    .hero-desc { font-size: 13.5px; color: var(--muted); max-width: 620px; line-height: 1.55; margin: 0; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .stat-card {
+      padding: 16px 18px; border-radius: 12px; background: var(--bg-card); border: 1px solid var(--border);
+      cursor: pointer; transition: transform 0.16s var(--ease), border-color 0.16s var(--ease);
+    }
+    .stat-card:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+    .stat-label { font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .stat-num { font-size: 28px; font-weight: 800; margin: 6px 0 4px; font-variant-numeric: tabular-nums; }
+    .stat-sub { font-size: 12px; color: var(--muted); }
+    .ov-section-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .ov-section-title { font-size: 15px; font-weight: 700; margin: 0; }
+    .ov-link { font-size: 12.5px; font-weight: 600; color: var(--accent); }
+
+    /* ---------- Gallery Grids & Cards ---------- */
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(222px, 1fr)); gap: 16px; }
+    .gallery-grid.compact { grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 12px; }
+    .gallery-grid.wide-cards { grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
+    .gallery-grid.compact.wide-cards { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+    .gallery-grid.katalog-cards { grid-template-columns: repeat(auto-fill, minmax(288px, 1fr)); gap: 14px; }
+
     .card {
-      background: var(--plate); border: 1px solid var(--line); border-radius: 5px;
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
       overflow: hidden; display: flex; flex-direction: column; position: relative;
-      box-shadow: inset 0 0 0 1px rgba(0,0,0,0.35), 0 14px 34px rgba(0,0,0,0.42);
-      transition: transform 0.3s var(--ease), border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
-      animation: plate-in 0.55s var(--ease-out) both;
+      transition: transform 0.2s var(--ease), border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
     }
-    .card:nth-child(2) { animation-delay: 0.03s; } .card:nth-child(3) { animation-delay: 0.06s; }
-    .card:nth-child(4) { animation-delay: 0.09s; } .card:nth-child(5) { animation-delay: 0.12s; }
-    .card:nth-child(6) { animation-delay: 0.15s; } .card:nth-child(7) { animation-delay: 0.18s; }
-    .card:nth-child(8) { animation-delay: 0.21s; } .card:nth-child(n+9) { animation-delay: 0.24s; }
-    .card:hover {
-      transform: translateY(-4px); border-color: var(--line-strong);
-      box-shadow: inset 0 0 0 1px rgba(0,0,0,0.35), 0 24px 48px rgba(0,0,0,0.55);
-    }
-    .card.in-kombo { border-color: rgba(210,58,38,0.65); box-shadow: 0 0 0 1px rgba(210,58,38,0.65), 0 18px 40px rgba(210,58,38,0.14); }
-    .card-stamp {
-      position: absolute; top: 38px; right: 10px; z-index: 3; pointer-events: none;
-      writing-mode: vertical-rl; font-family: var(--serif); font-weight: 900; font-size: 13px; letter-spacing: 0.3em;
-      color: #fff; background: linear-gradient(180deg, var(--seal), var(--seal-deep));
-      padding: 8px 5px; border-radius: 3px; transform: rotate(6deg);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 8px 18px rgba(0,0,0,0.45);
-      animation: stamp-in 0.34s var(--ease) both;
-    }
-    @keyframes stamp-in {
-      from { opacity: 0; transform: rotate(16deg) scale(1.7); }
-      to { opacity: 1; transform: rotate(6deg) scale(1); }
-    }
+    .card:hover { transform: translateY(-3px); border-color: var(--border-strong); box-shadow: 0 14px 32px rgba(0, 0, 0, 0.24); }
+    .card.in-kombo { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 
-    .card-media {
-      position: relative; aspect-ratio: 3 / 4; background: #0b0908; overflow: hidden; cursor: zoom-in;
-      border-bottom: 1px solid var(--line);
+    .card-head-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      padding: 8px 10px; border-bottom: 1px solid var(--border); background: var(--bg-elev);
     }
-    .gallery-grid.wide-cards .card-media { aspect-ratio: 3 / 2; }
-    .card-media::after {
-      content: ""; position: absolute; inset: 7px; border: 1px solid rgba(236,226,210,0.14);
-      pointer-events: none; transition: inset 0.35s var(--ease), border-color 0.35s var(--ease);
-    }
-    .card:hover .card-media::after { inset: 5px; border-color: rgba(236,226,210,0.3); }
-    .card-media img {
-      width: 100%; height: 100%; object-fit: cover; display: block;
-      transition: transform 0.7s var(--ease);
-    }
-    .card:hover .card-media img { transform: scale(1.055); }
-    .img-fallback {
-      position: absolute; inset: 0; display: grid; place-items: center; padding: 12px; text-align: center;
-      font-size: 11px; color: var(--dim); background: var(--ink-2); letter-spacing: 0.2em;
-    }
-    .card-overlay-top {
-      position: absolute; top: 10px; left: 10px; right: 10px; z-index: 2;
-      display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none;
-    }
+    .card-head-left { display: flex; align-items: center; gap: 6px; min-width: 0; }
     .id-badge {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.06em;
-      padding: 3px 7px; border-radius: 3px; background: rgba(10,8,6,0.78); backdrop-filter: blur(6px);
-      border: 1px solid rgba(236,226,210,0.2); color: var(--bone-2);
+      font-family: var(--sans); font-variant-numeric: tabular-nums; font-size: 10.5px; font-weight: 700;
+      padding: 2px 7px; border-radius: 5px; background: var(--bg-subtle); border: 1px solid var(--border);
+      color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .angle-chip-top {
+      font-size: 10.5px; font-weight: 600; color: var(--muted); white-space: nowrap;
     }
     .fav-btn {
-      pointer-events: auto; width: 30px; height: 30px; border-radius: 3px;
-      background: rgba(10,8,6,0.78); backdrop-filter: blur(6px); border: 1px solid rgba(236,226,210,0.2);
-      display: grid; place-items: center; font-size: 14px; color: var(--bone-2);
-      transition: all 0.18s var(--ease);
+      width: 26px; height: 26px; border-radius: 6px; flex-shrink: 0;
+      display: grid; place-items: center; font-size: 13px; color: var(--muted);
+      background: var(--bg-subtle); border: 1px solid var(--border);
     }
-    .fav-btn:hover { background: rgba(210,58,38,0.3); color: #fff; transform: scale(1.1); }
-    .fav-btn:active { transform: scale(0.92); }
-    .fav-btn.saved { color: #ff6a55; border-color: rgba(210,58,38,0.6); }
+    .fav-btn:hover { color: var(--accent); border-color: var(--accent); }
+    .fav-btn.saved { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
 
-    .card-body { padding: 13px 14px 14px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
-    .card-index {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; letter-spacing: 0.18em;
-      color: var(--dim); display: flex; align-items: center; gap: 8px;
+    .card-media {
+      position: relative; aspect-ratio: 3 / 4; padding: 8px;
+      background: var(--canvas-light); cursor: zoom-in; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
     }
-    .card-index::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+    .card-media.depth-bg { background: var(--canvas-depth); }
+    .gallery-grid.wide-cards .card-media { aspect-ratio: 16 / 10; padding: 6px; }
+    .card-media img {
+      width: 100%; height: 100%; object-fit: contain; display: block;
+      transition: transform 0.35s var(--ease);
+    }
+    .card:hover .card-media img { transform: scale(1.03); }
+    .img-fallback {
+      position: absolute; inset: 0; display: grid; place-items: center; padding: 12px; text-align: center;
+      font-size: 11px; color: var(--muted); background: var(--bg-elev);
+    }
+
+    .selected-pill {
+      position: absolute; bottom: 8px; left: 8px; z-index: 2;
+      font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 99px;
+      background: var(--accent); color: #fff; box-shadow: 0 4px 10px rgba(224,69,56,0.4);
+    }
+
+    .card-body { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
     .card-title {
-      font-family: var(--serif); font-size: 14.5px; font-weight: 700; line-height: 1.45; color: var(--bone);
+      font-size: 13px; font-weight: 700; line-height: 1.4; color: var(--text);
       display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
     }
-    .card-meta { font-size: 11.5px; color: var(--muted); line-height: 1.7; }
-    .meta-tag { color: var(--muted); }
-    .meta-tag + .meta-tag::before { content: "、"; color: var(--dim); }
-    .angle-strip { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 2px; }
-    .angle-pill {
-      font-size: 10.5px; font-weight: 600; padding: 3px 8px; border-radius: 3px;
-      background: transparent; border: 1px solid var(--line); color: var(--muted);
-      transition: all 0.16s var(--ease);
+    .card-subtitle {
+      font-size: 11.5px; color: var(--muted); line-height: 1.4;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
     }
-    .angle-pill:hover { color: #fff; border-color: var(--line-strong); }
-    .angle-pill.active { background: var(--bone); border-color: var(--bone); color: var(--ink); }
+    .card-meta { font-size: 11px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px; }
+    .meta-tag {
+      padding: 2px 7px; border-radius: 5px; background: var(--bg-subtle); border: 1px solid var(--border);
+      font-size: 10.5px; color: var(--text-2); white-space: nowrap;
+    }
 
-    .card-actions { margin-top: auto; padding-top: 8px; display: flex; gap: 7px; }
+    /* 5-angle mini thumbnail strip */
+    .variant-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-top: 2px; }
+    .variant-thumb-btn {
+      display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 2px;
+      border-radius: 6px; border: 1.5px solid var(--border); background: var(--bg-elev); color: var(--text);
+    }
+    .variant-thumb-btn:hover { border-color: var(--border-strong); }
+    .variant-thumb-btn.active { border-color: var(--accent); background: var(--accent-soft); }
+    .variant-thumb-img {
+      width: 100%; aspect-ratio: 3 / 4; border-radius: 4px; object-fit: contain;
+      background: var(--canvas-light); display: block;
+    }
+    .variant-thumb-img.depth-bg { background: var(--canvas-depth); }
+    .variant-thumb-lbl { font-size: 9.5px; font-weight: 600; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+    .variant-thumb-btn.active .variant-thumb-lbl { color: var(--accent); }
+
+    .card-actions { margin-top: auto; padding-top: 6px; display: flex; gap: 6px; }
     .card-btn {
-      flex: 1; height: 33px; border-radius: 3px; font-size: 12px; font-weight: 700; letter-spacing: 0.12em;
-      background: rgba(236,226,210,0.05); border: 1px solid var(--line); color: var(--bone-2);
-      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 2px 0 rgba(0,0,0,0.35);
-      transition: all 0.16s var(--ease);
+      flex: 1; height: 31px; border-radius: 7px; font-size: 11.5px; font-weight: 700;
+      background: var(--bg-subtle); border: 1px solid var(--border); color: var(--text-2);
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
     }
-    .card-btn:hover { background: rgba(236,226,210,0.11); color: #fff; border-color: var(--line-strong); }
-    .card-btn:active { transform: translateY(1px); }
-    .card-btn.added { background: var(--seal-soft); border-color: rgba(210,58,38,0.55); color: #f3c6bc; }
+    .card-btn:hover { background: var(--bg-hover); color: var(--text); border-color: var(--border-strong); }
+    .card-btn.added { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+    .gallery-grid.compact .card-body { padding: 8px 9px 9px; gap: 6px; }
+    .gallery-grid.compact .card-title { font-size: 12px; }
+    .gallery-grid.compact .variant-thumb-lbl { display: none; }
 
-    .kcard { padding: 16px; gap: 10px; background: linear-gradient(180deg, var(--plate-2), var(--plate)); }
+    /* Katalog card */
+    .kcard { padding: 14px; gap: 9px; }
     .kcard-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .kcard-tema {
-      font-family: var(--serif); font-size: 11px; font-weight: 700; letter-spacing: 0.22em;
-      padding: 3px 9px; border-radius: 3px; color: var(--gold);
-      border: 1px solid rgba(201,164,92,0.45); background: rgba(201,164,92,0.08);
+      font-size: 10.5px; font-weight: 700; padding: 3px 8px; border-radius: 99px;
+      color: var(--gold); background: var(--gold-soft); border: 1px solid rgba(214, 171, 94, 0.25);
     }
-    .kcard .fav-btn { background: transparent; backdrop-filter: none; }
-    .kcard-title { font-family: var(--serif); font-size: 16.5px; font-weight: 900; line-height: 1.4; letter-spacing: 0.02em; }
-    .kcard-isi { font-size: 12.5px; line-height: 1.75; color: var(--bone-2); }
-    .kcard-sumber { font-size: 11px; color: var(--dim); letter-spacing: 0.06em; }
+    .kcard-title { font-size: 14.5px; font-weight: 700; line-height: 1.35; }
+    .kcard-isi { font-size: 12.5px; line-height: 1.6; color: var(--text-2); flex: 1; }
+    .kcard-sumber { font-size: 11px; color: var(--muted); }
 
-    .load-more-wrap { padding: 30px 0 10px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .load-more-wrap { padding: 26px 0 8px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
     .empty-state {
-      padding: 70px 20px; text-align: center; display: none; flex-direction: column; align-items: center; gap: 14px;
-      border: 1px dashed var(--line-strong); border-radius: 5px; background: rgba(236,226,210,0.02);
+      padding: 64px 20px; text-align: center; display: none; flex-direction: column; align-items: center; gap: 12px;
+      border: 1px dashed var(--border-strong); border-radius: 12px; background: var(--bg-elev);
     }
     .empty-state.show { display: flex; }
-    .empty-seal {
-      width: 52px; height: 52px; display: grid; place-items: center; border-radius: 4px;
-      font-family: var(--serif); font-size: 24px; font-weight: 900; color: var(--dim);
-      border: 1px solid var(--line-strong); transform: rotate(-4deg);
-    }
 
-    /* ---------- workbench: the type-case tray ---------- */
+    /* ---------- Bottom Lookbook Workbench Dock ---------- */
     .workbench-dock {
-      position: fixed; bottom: 16px; right: 22px; left: calc(var(--sidebar-w) + 22px); z-index: 32;
+      position: fixed; bottom: 14px; right: 20px; left: calc(var(--sidebar-w) + 20px); z-index: 38;
       display: flex; justify-content: center; pointer-events: none;
-      transition: left 0.34s var(--ease);
+      transition: left 0.28s var(--ease);
     }
-    .main.expanded ~ .workbench-dock, body.sidebar-closed .workbench-dock { left: 22px; }
+    body.sidebar-closed .workbench-dock { left: 20px; }
     .workbench-card {
-      pointer-events: auto; width: 100%; max-width: 1120px;
-      background: rgba(24, 19, 14, 0.94); backdrop-filter: blur(20px) saturate(1.25);
-      border: 1px solid var(--line-strong); border-radius: 8px;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 30px 70px rgba(0,0,0,0.65);
-      overflow: hidden;
+      pointer-events: auto; width: 100%; max-width: 1160px;
+      background: color-mix(in srgb, var(--bg-elev) 96%, transparent);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border-strong); border-radius: 14px;
+      box-shadow: var(--shadow-lg); overflow: hidden;
     }
-    .wb-bar { padding: 11px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    .wb-summary { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; flex: 1; }
-    .wb-chip {
-      font-size: 11px; padding: 4px 9px; border-radius: 3px; background: rgba(236,226,210,0.04);
-      border: 1px dashed var(--line); color: var(--dim); max-width: 200px;
-      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    .wb-bar {
+      padding: 9px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
-    .wb-chip.filled { background: var(--bone); border: 1px solid var(--bone); color: var(--ink); font-weight: 700; }
+    .wb-summary {
+      display: flex; align-items: center; gap: 7px; flex: 1; min-width: 0;
+      overflow-x: auto; scrollbar-width: none;
+    }
+    .wb-summary::-webkit-scrollbar { display: none; }
+    .wb-visual-pill {
+      display: inline-flex; align-items: center; gap: 7px; padding: 4px 10px 4px 5px;
+      border-radius: 9px; background: var(--bg-subtle); border: 1px solid var(--border);
+      font-size: 12px; font-weight: 600; color: var(--text-2); white-space: nowrap; flex-shrink: 0;
+      max-width: 190px;
+    }
+    .wb-visual-pill.filled { background: var(--bg-card); border-color: var(--accent); color: var(--text); }
+    .wb-visual-pill img { width: 22px; height: 26px; border-radius: 4px; object-fit: cover; background: var(--canvas-light); flex-shrink: 0; }
+    .wb-visual-pill span { overflow: hidden; text-overflow: ellipsis; }
+    .wb-mod-pill {
+      padding: 5px 10px; border-radius: 9px; background: var(--gold-soft); border: 1px solid rgba(214,171,94,0.3);
+      font-size: 11.5px; font-weight: 700; color: var(--gold); white-space: nowrap; flex-shrink: 0;
+    }
+    .wb-bar-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+
     .wb-drawer {
-      display: none; border-top: 1px solid var(--line); padding: 16px;
-      max-height: 64vh; overflow-y: auto;
+      display: none; border-top: 1px solid var(--border); padding: 14px 16px 16px;
+      max-height: 70vh; overflow-y: auto;
     }
     .workbench-card.open .wb-drawer {
-      display: grid; grid-template-columns: 1.3fr 1fr; gap: 18px;
-      animation: drawer-in 0.4s var(--ease) both;
+      display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; align-items: start;
     }
-    @keyframes drawer-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
-    .wb-section-label {
-      font-family: var(--serif); font-size: 13px; font-weight: 700; letter-spacing: 0.3em; color: var(--bone-2);
-      display: flex; align-items: center; gap: 10px; margin-bottom: 10px;
+    .wb-section-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px;
     }
-    .wb-section-label::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+    .wb-section-label { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
     .wb-slots {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(178px, 1fr)); gap: 1px;
-      background: var(--line); border: 1px solid var(--line);
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px;
     }
     .slot-box {
-      padding: 10px 11px; background: var(--ink-2);
-      display: flex; flex-direction: column; gap: 7px; min-height: 78px;
-      transition: background 0.2s var(--ease);
+      padding: 9px; border-radius: 10px; background: var(--bg-card); border: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 7px; min-height: 82px;
     }
-    .slot-box:hover { background: var(--panel); }
-    .slot-box.locked { background: rgba(201,164,92,0.07); box-shadow: inset 0 0 0 1px rgba(201,164,92,0.4); }
-    .slot-head { display: flex; align-items: center; justify-content: space-between; }
-    .slot-head > span { font-family: var(--serif); font-size: 12px; font-weight: 700; letter-spacing: 0.34em; color: var(--muted); }
-    .slot-box.locked .slot-head > span { color: var(--gold); }
-    .slot-controls { display: flex; gap: 4px; }
+    .slot-box.filled { border-color: var(--border-strong); }
+    .slot-box.locked { border-color: var(--gold); background: var(--gold-soft); }
+    .slot-head { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+    .slot-title { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    .slot-box.locked .slot-title { color: var(--gold); }
+    .slot-controls { display: flex; gap: 3px; }
     .slot-mini-btn {
-      font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; padding: 3px 7px; border-radius: 3px;
-      background: rgba(236,226,210,0.06); border: 1px solid var(--line); color: var(--muted);
-      transition: all 0.15s var(--ease);
+      width: 21px; height: 21px; border-radius: 5px; display: grid; place-items: center;
+      font-size: 11px; background: var(--bg-subtle); border: 1px solid var(--border); color: var(--text-2);
     }
-    .slot-mini-btn:hover { color: #fff; border-color: var(--line-strong); }
-    .slot-box.locked .slot-mini-btn[data-lock-slot] { background: var(--gold); border-color: var(--gold); color: var(--ink); }
-    .slot-content { display: flex; align-items: center; gap: 9px; min-height: 36px; }
-    .slot-thumb { width: 34px; height: 44px; border-radius: 3px; object-fit: cover; flex-shrink: 0; background: var(--ink); border: 1px solid var(--line); }
-    .slot-val { font-size: 12.5px; font-weight: 600; color: var(--bone); line-height: 1.4; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
-    .slot-empty { font-size: 11.5px; color: var(--dim); letter-spacing: 0.24em; }
-    .wb-prompt-box { display: flex; flex-direction: column; gap: 9px; }
-    .wb-textarea {
-      width: 100%; min-height: 168px; padding: 12px 13px; border-radius: 4px; resize: vertical;
-      background: #0c0a08; border: 1px solid var(--line); font-size: 12.5px; line-height: 1.75; outline: none;
-      font-family: var(--sans); color: var(--bone-2);
-      box-shadow: inset 0 2px 10px rgba(0,0,0,0.5);
-      transition: border-color 0.2s var(--ease);
-    }
-    .wb-textarea:focus { border-color: rgba(210,58,38,0.6); }
+    .slot-mini-btn:hover { border-color: var(--border-strong); color: var(--text); }
+    .slot-box.locked .slot-mini-btn[data-lock-slot] { background: var(--gold); color: #111; border-color: var(--gold); }
+    .slot-content { display: flex; align-items: center; gap: 7px; min-height: 34px; }
+    .slot-thumb { width: 28px; height: 36px; border-radius: 4px; object-fit: contain; background: var(--canvas-light); flex-shrink: 0; border: 1px solid var(--border); }
+    .slot-val { font-size: 11.5px; font-weight: 600; color: var(--text); line-height: 1.3; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+    .slot-empty { font-size: 11px; color: var(--muted); }
 
-    /* ---------- lightbox & modal ---------- */
+    .wb-prompt-box { display: flex; flex-direction: column; gap: 9px; }
+    .wb-prompt-head { display: flex; flex-direction: column; gap: 7px; }
+    .wb-prompt-controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .wb-prompt-controls .select-ctrl { width: 100%; height: 30px; font-size: 11px; padding: 0 7px; }
+    .wb-ref-strip { display: flex; gap: 8px; flex-wrap: wrap; }
+    .wb-ref-chip {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; border-radius: 7px;
+      background: var(--bg-card); border: 1px solid var(--border); font-size: 11px; font-weight: 600;
+    }
+    .wb-ref-chip img { width: 20px; height: 26px; border-radius: 3px; object-fit: contain; background: var(--canvas-light); }
+    .wb-textarea {
+      width: 100%; min-height: 185px; padding: 11px 12px; border-radius: 10px; resize: vertical;
+      background: var(--bg); border: 1px solid var(--border); font-size: 12.5px; line-height: 1.6;
+      outline: none; color: var(--text);
+    }
+    .wb-textarea:focus { border-color: var(--accent); }
+
+    /* ---------- Detail Lightbox Modal (Zero Clipping + Zoom/Pan) ---------- */
     .modal {
-      position: fixed; inset: 0; z-index: 60; display: none; align-items: center; justify-content: center;
-      padding: 18px; background: rgba(6, 4, 3, 0.86); backdrop-filter: blur(10px);
+      position: fixed; inset: 0; z-index: 70; display: none; align-items: center; justify-content: center;
+      padding: 16px; background: rgba(5, 6, 10, 0.84); backdrop-filter: blur(10px);
     }
-    .modal.open { display: flex; animation: fade-in 0.25s var(--ease) both; }
-    @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+    .modal.open { display: flex; }
     .modal-box {
-      width: 100%; max-width: 1000px; max-height: 92vh; background: var(--ink-2);
-      border: 1px solid var(--line-strong); border-radius: 8px; overflow: hidden;
-      display: grid; grid-template-columns: 1.2fr 0.9fr;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.07), 0 40px 90px rgba(0,0,0,0.7);
-      animation: modal-in 0.38s var(--ease) both;
+      width: min(1080px, 96vw); height: min(86vh, 760px);
+      background: var(--bg-elev); border: 1px solid var(--border-strong); border-radius: 16px;
+      overflow: hidden; display: grid; grid-template-columns: 1.3fr 0.9fr;
+      box-shadow: var(--shadow-lg);
     }
-    @keyframes modal-in { from { opacity: 0; transform: translateY(22px) scale(0.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
     .modal-media {
-      position: relative; background: #070605; display: flex; align-items: center; justify-content: center;
-      min-height: 380px; max-height: 90vh; overflow: hidden;
+      position: relative; min-height: 0; min-width: 0; height: 100%;
+      background: var(--canvas-light); overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
     }
-    .modal-media img { max-width: 100%; max-height: 88vh; object-fit: contain; }
+    .modal-media.depth-bg { background: var(--canvas-depth); }
+    #lbImgWrap {
+      width: 100%; height: 100%; min-height: 0;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden; cursor: grab; user-select: none;
+    }
+    #lbImgWrap.dragging { cursor: grabbing; }
+    #lbImgWrap img {
+      max-width: 96%; max-height: 94%; width: auto; height: auto; object-fit: contain;
+      transform-origin: center center; transition: transform 0.08s ease-out; pointer-events: none;
+    }
+    .lb-zoom-bar {
+      position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); z-index: 3;
+      display: inline-flex; align-items: center; gap: 4px; padding: 4px 6px; border-radius: 99px;
+      background: rgba(15, 17, 24, 0.86); border: 1px solid rgba(255,255,255,0.18); color: #fff;
+      backdrop-filter: blur(8px);
+    }
+    .lb-zoom-btn {
+      padding: 4px 9px; border-radius: 99px; font-size: 11.5px; font-weight: 700; color: #e5e7eb;
+    }
+    .lb-zoom-btn:hover { background: rgba(255,255,255,0.14); color: #fff; }
     .lb-nav {
-      position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; z-index: 2;
-      border-radius: 50%; background: rgba(10,8,6,0.8); border: 1px solid var(--line-strong);
-      color: var(--bone); font-size: 18px; display: grid; place-items: center;
-      transition: all 0.18s var(--ease);
+      position: absolute; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; z-index: 3;
+      border-radius: 50%; background: rgba(15, 17, 24, 0.82); border: 1px solid rgba(255,255,255,0.2);
+      color: #fff; font-size: 20px; display: grid; place-items: center;
     }
-    .lb-nav:hover { background: var(--seal); border-color: var(--seal); color: #fff; }
-    .lb-nav.prev { left: 14px; }
-    .lb-nav.next { right: 14px; }
-    .modal-info { padding: 22px; display: flex; flex-direction: column; gap: 15px; overflow-y: auto; }
+    .lb-nav:hover { background: var(--accent); border-color: var(--accent); }
+    .lb-nav.prev { left: 12px; }
+    .lb-nav.next { right: 12px; }
+
+    .modal-info {
+      padding: 18px 20px; display: flex; flex-direction: column; gap: 14px;
+      overflow-y: auto; min-height: 0; border-left: 1px solid var(--border);
+    }
     .modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
-    .modal-title { font-family: var(--serif); font-size: 20px; font-weight: 900; line-height: 1.4; margin: 0; }
-    .modal-meta { font-size: 12.5px; color: var(--muted); line-height: 1.85; }
-    .modal-label { font-family: var(--serif); font-size: 11.5px; font-weight: 700; letter-spacing: 0.4em; color: var(--dim); margin-bottom: 8px; }
+    .modal-title { font-size: 18px; font-weight: 800; line-height: 1.35; margin: 6px 0 0; }
+    .modal-meta { font-size: 12.5px; color: var(--text-2); line-height: 1.7; display: flex; flex-direction: column; gap: 3px; }
+    .modal-label { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 7px; }
+    .lb-variant-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
     .tag-cloud { display: flex; flex-wrap: wrap; gap: 6px; }
-    .tag-cloud .meta-tag {
-      padding: 3px 9px; border: 1px solid var(--line); border-radius: 3px; font-size: 11.5px;
-    }
-    .tag-cloud .meta-tag + .meta-tag::before { content: none; }
 
     .mcp-box {
-      width: 100%; max-width: 580px; background: var(--ink-2); border: 1px solid var(--line-strong);
-      border-radius: 8px; padding: 24px; display: flex; flex-direction: column; gap: 14px;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.07), 0 40px 90px rgba(0,0,0,0.7);
-      animation: modal-in 0.38s var(--ease) both;
+      width: min(600px, 94vw); background: var(--bg-elev); border: 1px solid var(--border-strong);
+      border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 14px;
+      box-shadow: var(--shadow-lg);
     }
-    .mcp-title { font-family: var(--serif); font-size: 19px; font-weight: 900; letter-spacing: 0.08em; margin: 0; }
     .code-line {
-      padding: 11px 13px; border-radius: 4px; background: #0c0a08; border: 1px solid var(--line);
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: var(--bone-2);
+      padding: 10px 12px; border-radius: 9px; background: var(--bg); border: 1px solid var(--border);
+      font-family: var(--mono); font-size: 12px; color: var(--text-2);
       display: flex; align-items: center; justify-content: space-between; gap: 10px; word-break: break-all;
     }
 
     .toast {
-      position: fixed; top: 20px; right: 22px; z-index: 95; padding: 11px 16px 11px 13px; border-radius: 4px;
-      background: var(--bone); color: var(--ink); font-size: 13px; font-weight: 700; letter-spacing: 0.06em;
-      display: flex; align-items: center; gap: 9px;
-      box-shadow: 0 18px 44px rgba(0,0,0,0.55);
-      transform: translateY(-18px); opacity: 0; pointer-events: none;
-      transition: all 0.32s var(--ease);
+      position: fixed; top: 18px; right: 20px; z-index: 95; padding: 10px 15px; border-radius: 9px;
+      background: var(--text); color: var(--bg); font-size: 12.5px; font-weight: 700;
+      display: flex; align-items: center; gap: 8px; box-shadow: var(--shadow-lg);
+      transform: translateY(-16px); opacity: 0; pointer-events: none; transition: all 0.24s var(--ease);
     }
-    .toast::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--seal); flex-shrink: 0; }
+    .toast::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
     .toast.show { transform: translateY(0); opacity: 1; }
 
-    .skeleton-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(218px, 1fr)); gap: 22px 18px; }
+    .skeleton-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(222px, 1fr)); gap: 16px; }
     .skeleton-card {
-      aspect-ratio: 3 / 4; border-radius: 5px; border: 1px solid var(--line);
-      background: linear-gradient(100deg, #171310 30%, #221b14 50%, #171310 70%);
-      background-size: 220% 100%; animation: shimmer 1.3s infinite;
+      aspect-ratio: 3 / 4; border-radius: 12px; border: 1px solid var(--border);
+      background: linear-gradient(100deg, var(--bg-card) 30%, var(--bg-hover) 50%, var(--bg-card) 70%);
+      background-size: 220% 100%; animation: shimmer 1.2s infinite;
     }
     @keyframes shimmer { 0% { background-position: 120% 0; } 100% { background-position: -120% 0; } }
 
+    @media (max-width: 1120px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .wb-slots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .workbench-card.open .wb-drawer { grid-template-columns: 1fr; }
+    }
     @media (max-width: 960px) {
-      .sidebar { transform: translateX(-102%); box-shadow: 30px 0 70px rgba(0,0,0,0.6); }
+      .sidebar { transform: translateX(-100%); box-shadow: var(--shadow-lg); }
       .sidebar.mobile-open { transform: translateX(0); }
       .sidebar-backdrop.show { display: block; }
       .main { margin-left: 0 !important; }
-      .topbar { padding: 14px 16px 12px; }
-      .filter-panel, .active-bar { padding-left: 16px; padding-right: 16px; }
-      .content-area { padding: 18px 16px; }
-      .view-title { font-size: 21px; }
       .workbench-dock { left: 10px !important; right: 10px; bottom: 10px; }
-      .wb-bar { flex-wrap: nowrap; padding: 9px 10px; gap: 8px; }
-      .wb-summary { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
-      .wb-summary::-webkit-scrollbar { display: none; }
-      .wb-chip { flex-shrink: 0; }
-      .wb-bar .btn-primary, .wb-bar .btn-ghost { height: 34px !important; padding: 0 10px; font-size: 11.5px !important; }
-      .workbench-card.open .wb-drawer { grid-template-columns: 1fr; }
-      .modal-box { grid-template-columns: 1fr; max-height: 94vh; }
-      .modal-media { max-height: 48vh; min-height: 240px; }
-      .gallery-grid { grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); gap: 16px 12px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+      .topbar { padding: 8px 12px; }
+      .topbar-row { flex-wrap: wrap; gap: 7px; }
+      .title-block { order: 1; flex: 1 1 auto; min-width: 0; }
+      .view-title { font-size: 15.5px; overflow: hidden; text-overflow: ellipsis; }
+      .toolbar-actions { order: 2; margin-left: auto; gap: 5px; display: contents; }
+      .lang-group { order: 2; margin-left: auto; flex-shrink: 0; }
+      #themeBtn { order: 2; flex-shrink: 0; }
+      .search-wrap { order: 3; flex: 1 1 120px; max-width: none; min-width: 0; }
+      .mobile-filter-btn { order: 4; display: inline-flex; flex-shrink: 0; padding: 0 9px; }
+      #rollKomboBtn { order: 5; flex-shrink: 0; padding: 0 10px; font-size: 11.5px; }
+      .desktop-only-btn { display: none; }
+      .lang-btn { padding: 0 6px; font-size: 10.5px; }
+      .pose-subbar { padding: 7px 12px; }
+      .filter-panel { display: none; padding: 10px 12px; }
+      .filter-panel.mobile-open { display: flex; }
+      .filter-row { flex-direction: column; align-items: stretch; gap: 6px; }
+      .chip-wrap { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+      .chip-wrap::-webkit-scrollbar { display: none; }
+      .content-area { padding: 14px 12px; }
+      .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .gallery-grid.compact { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+      .gallery-grid.wide-cards, .gallery-grid.katalog-cards { grid-template-columns: 1fr; }
+      .modal-box { grid-template-columns: 1fr; grid-template-rows: 44vh 1fr; height: 92vh; }
+      .modal-info { border-left: none; border-top: 1px solid var(--border); padding: 14px; }
+      .wb-bar { flex-direction: column; align-items: stretch; padding: 8px 10px; gap: 7px; }
+      .wb-bar-actions { display: grid; grid-template-columns: 1.2fr 0.8fr 1fr; gap: 6px; }
+      .wb-bar .btn-primary, .wb-bar .btn-ghost { height: 32px; padding: 0 8px; font-size: 11.5px; width: 100%; }
+      .wb-prompt-controls { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -588,31 +652,38 @@
     <aside id="sidebar" class="sidebar">
       <div class="sidebar-head">
         <div class="brand">
-          <div class="brand-mark">性感图鉴</div>
-          <div>
-            <div class="brand-title">性感姿势图鉴</div>
-            <div class="brand-sub"><b>18+</b> 组合工作台</div>
+          <div class="brand-mark">PA</div>
+          <div style="min-width:0">
+            <div id="brandTitle" class="brand-title">Pose Atlas</div>
+            <div id="brandSub" class="brand-sub">Editorial Lookbook Studio</div>
           </div>
         </div>
-        <button id="closeSidebarBtn" class="icon-btn" title="收起索引">✕</button>
+        <button id="closeSidebarBtn" class="icon-btn" title="Toggle Sidebar">✕</button>
       </div>
       <div class="sidebar-scroll">
         <div class="nav-group">
-          <div class="nav-label">视觉图库</div>
+          <div class="nav-label" data-i18n="nav_workspace">Workspace</div>
+          <div id="navWorkspace"></div>
+        </div>
+        <div class="nav-group">
+          <div class="nav-label" data-i18n="nav_libraries">Reference Libraries</div>
           <div id="navLibraries"></div>
         </div>
         <div class="nav-group">
-          <div class="nav-label">组合目录</div>
+          <div class="nav-label" data-i18n="nav_catalog">Modeling Catalog</div>
           <div id="navKatalog"></div>
-        </div>
-        <div class="nav-group">
-          <div class="nav-label">收藏</div>
-          <div id="navPersonal"></div>
         </div>
       </div>
       <div class="sidebar-foot">
+        <button id="sidebarStudioBtn" class="studio-mini-card">
+          <div>
+            <div style="font-size:12px;font-weight:700" data-i18n="studio_title">Lookbook Studio</div>
+            <div id="sidebarStudioCount" style="font-size:11px;color:var(--muted)">0 / 10 slots active</div>
+          </div>
+          <span style="font-size:13px;color:var(--accent)">▲</span>
+        </button>
         <button id="openMcpBtn" class="mcp-pill">
-          <span style="display:flex;align-items:center;gap:8px"><span class="dot-live"></span> 远程 MCP 接口</span>
+          <span style="display:flex;align-items:center;gap:8px"><span class="dot-live"></span><span data-i18n="mcp_endpoint">Remote MCP API</span></span>
           <span>↗</span>
         </button>
       </div>
@@ -624,48 +695,59 @@
         <div class="topbar-row">
           <div class="title-block">
             <button id="openSidebarBtn" class="icon-btn" title="Menu">☰</button>
-            <h1 id="viewTitle" class="view-title">姿势</h1>
-            <span id="resultCount" class="result-badge">加载中…</span>
+            <h1 id="viewTitle" class="view-title">Poses</h1>
+            <span id="resultCount" class="result-badge">Loading…</span>
           </div>
 
           <div class="search-wrap">
-            <span class="search-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></span>
-            <input id="searchInput" class="search-input" type="text" placeholder="搜索姿势、服装、标签、主题或编号…" autocomplete="off">
+            <span class="search-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></span>
+            <input id="searchInput" class="search-input" type="text" autocomplete="off">
             <span id="searchKbd" class="search-kbd">/</span>
-            <button id="clearSearchBtn" class="search-clear" title="清除搜索">✕</button>
+            <button id="clearSearchBtn" class="search-clear" title="Clear">✕</button>
           </div>
 
+          <button id="mobileFilterBtn" class="btn-ghost mobile-filter-btn">
+            <span data-i18n="filters_btn">Filters</span> <span id="mobileFilterBadge" class="chip-count"></span>
+          </button>
+
           <div class="toolbar-actions">
-            <div id="poseViewToggle" class="segmented" style="display:none">
-              <button class="seg-btn active" data-pose-mode="grouped">分组</button>
-              <button class="seg-btn" data-pose-mode="single">单个</button>
+            <select id="sortSelect" class="select-ctrl desktop-only-btn" aria-label="Sort"></select>
+            <button id="densityBtn" class="btn-ghost desktop-only-btn"></button>
+            <div class="lang-group">
+              <button class="lang-btn" data-lang="en">EN</button>
+              <button class="lang-btn" data-lang="id">ID</button>
+              <button class="lang-btn" data-lang="zh">中文</button>
             </div>
-            <div id="poseMediaToggle" class="segmented" style="display:none">
-              <button class="seg-btn active" data-pose-media="white">人台图</button>
-              <button class="seg-btn" data-pose-media="depth">深度图</button>
-            </div>
-            <select id="sortSelect" class="select-ctrl" title="排序方式">
-              <option value="default">默认排序</option>
-              <option value="az">编号升序</option>
-              <option value="za">编号降序</option>
-              <option value="shuffle">随机排序</option>
-            </select>
-            <button id="densityBtn" class="btn-ghost" title="切换网格密度">⊞ 网格</button>
-            <button id="rollKomboBtn" class="btn-primary"><span class="dice"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.6" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.6" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1.6" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="1.6" fill="currentColor" stroke="none"/></svg></span>随机组合</button>
+            <button id="themeBtn" class="icon-btn" title="Toggle Theme">☾</button>
+            <button id="rollKomboBtn" class="btn-primary"></button>
           </div>
         </div>
       </header>
+
+      <section id="poseSubbar" class="pose-subbar" style="display:none">
+        <div class="pose-subbar-group">
+          <div id="poseViewToggle" class="segmented">
+            <button class="seg-btn active" data-pose-mode="grouped" data-i18n="mode_grouped">Grouped</button>
+            <button class="seg-btn" data-pose-mode="single" data-i18n="mode_single">Single</button>
+          </div>
+          <div id="poseMediaToggle" class="segmented">
+            <button class="seg-btn active" data-pose-media="white" data-i18n="media_white">Mannequin</button>
+            <button class="seg-btn" data-pose-media="depth" data-i18n="media_depth">Depth</button>
+          </div>
+        </div>
+      </section>
 
       <section id="filterPanel" class="filter-panel"></section>
       <section id="activeFiltersBar" class="active-bar"></section>
 
       <section class="content-area">
+        <div id="overviewSection" style="display:none"></div>
         <div id="galleryGrid" class="gallery-grid"></div>
         <div id="emptyState" class="empty-state">
-          <div class="empty-seal">空</div>
-          <div style="font-weight:700;font-size:15px">没有符合筛选的项目</div>
-          <div style="font-size:12px;color:var(--text-muted)">请减少筛选条件或重置搜索。</div>
-          <button id="emptyResetBtn" class="btn-primary">重置全部筛选</button>
+          <div style="font-size:28px;opacity:0.45">∅</div>
+          <div style="font-weight:700;font-size:15px" data-i18n="empty_title">No matching items found</div>
+          <div style="font-size:12.5px;color:var(--muted)" data-i18n="empty_desc">Try clearing a filter or adjusting your search query.</div>
+          <button id="emptyResetBtn" class="btn-primary" data-i18n="reset_all">Reset All Filters</button>
         </div>
         <div id="loadMoreWrap" class="load-more-wrap" style="display:none">
           <button id="loadMoreBtn" class="btn-ghost"></button>
@@ -679,29 +761,36 @@
     <div id="workbenchCard" class="workbench-card">
       <div class="wb-bar">
         <div id="wbSummary" class="wb-summary"></div>
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-          <button id="wbRollUnlockedBtn" class="btn-primary" style="height:34px;font-size:12px">随机未锁定</button>
-          <button id="wbClearBtn" class="btn-ghost" style="height:34px;font-size:12px">清除</button>
-          <button id="toggleWorkbenchBtn" class="btn-ghost" style="height:34px;font-size:12px">组合工作室 ▲</button>
+        <div class="wb-bar-actions">
+          <button id="wbRollUnlockedBtn" class="btn-primary"></button>
+          <button id="wbClearBtn" class="btn-ghost" data-i18n="clear_btn">Clear</button>
+          <button id="toggleWorkbenchBtn" class="btn-ghost"></button>
         </div>
       </div>
       <div class="wb-drawer">
         <div>
-<div class="wb-section-label">组合槽位 · 锁定后随机不更换</div>
+          <div class="wb-section-head">
+            <span class="wb-section-label" data-i18n="wb_slots_title">Lookbook Slots (10) · Lock to Preserve</span>
+          </div>
           <div id="wbSlots" class="wb-slots"></div>
         </div>
         <div class="wb-prompt-box">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-            <span class="wb-section-label" style="margin-bottom:0">组合提示词</span>
-            <select id="wbPromptFormat" class="select-ctrl" style="height:28px;font-size:11px">
-              <option value="natural">自然格式</option>
-              <option value="structured">结构化格式</option>
-            </select>
+          <div class="wb-prompt-head">
+            <span class="wb-section-label" data-i18n="wb_prompt_title">Modeling Prompt</span>
+            <div class="wb-prompt-controls">
+              <select id="wbIdentityMode" class="select-ctrl"></select>
+              <select id="wbPromptLang" class="select-ctrl">
+                <option value="en">EN Prompt</option>
+                <option value="zh">中文提示词</option>
+              </select>
+              <select id="wbPromptFormat" class="select-ctrl"></select>
+            </div>
           </div>
-          <textarea id="wbPromptText" class="wb-textarea" placeholder="选择项目或点击随机组合…"></textarea>
+          <div id="wbRefStrip" class="wb-ref-strip"></div>
+          <textarea id="wbPromptText" class="wb-textarea" spellcheck="false"></textarea>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <button id="wbCopyPromptBtn" class="btn-primary" style="flex:1;justify-content:center">复制提示词</button>
-            <button id="wbCopyJsonBtn" class="btn-ghost" style="flex:1;justify-content:center">复制组合数据</button>
+            <button id="wbCopyPromptBtn" class="btn-primary" style="flex:1" data-i18n="copy_prompt">Copy Prompt</button>
+            <button id="wbCopyJsonBtn" class="btn-ghost" style="flex:1" data-i18n="copy_json">Copy JSON</button>
           </div>
         </div>
       </div>
@@ -710,34 +799,47 @@
 
   <div id="lightboxModal" class="modal">
     <div class="modal-box">
-      <div class="modal-media">
-        <button id="lbPrevBtn" class="lb-nav prev" title="上一张">‹</button>
-        <div id="lbImgWrap" style="display:grid;place-items:center;width:100%;height:100%"></div>
-        <button id="lbNextBtn" class="lb-nav next" title="下一张">›</button>
+      <div id="lbMediaBox" class="modal-media">
+        <button id="lbPrevBtn" class="lb-nav prev" title="Previous">‹</button>
+        <div id="lbImgWrap"></div>
+        <button id="lbNextBtn" class="lb-nav next" title="Next">›</button>
+        <div class="lb-zoom-bar">
+          <button class="lb-zoom-btn" id="lbZoomOut">−</button>
+          <button class="lb-zoom-btn" id="lbZoomReset">100%</button>
+          <button class="lb-zoom-btn" id="lbZoomIn">+</button>
+          <button class="lb-zoom-btn" id="lbZoomFit" data-i18n="zoom_fit">Fit</button>
+        </div>
       </div>
       <div class="modal-info">
         <div class="modal-head">
-          <div>
-            <div id="lbId" class="id-badge" style="display:inline-block;margin-bottom:6px"></div>
+          <div style="min-width:0">
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+              <button id="lbId" class="id-badge" title="Copy ID"></button>
+              <div id="lbMediaSwitch" class="segmented" style="height:28px;display:none">
+                <button class="seg-btn active" style="height:20px;font-size:11px;padding:0 8px" data-lb-media="white" data-i18n="media_white">Mannequin</button>
+                <button class="seg-btn" style="height:20px;font-size:11px;padding:0 8px" data-lb-media="depth" data-i18n="media_depth">Depth</button>
+              </div>
+            </div>
             <h2 id="lbTitle" class="modal-title"></h2>
+            <div id="lbSubtitle" style="font-size:12.5px;color:var(--muted);margin-top:4px"></div>
           </div>
-          <button id="lbCloseBtn" class="icon-btn">✕</button>
+          <button id="lbCloseBtn" class="icon-btn" title="Close">✕</button>
         </div>
         <div id="lbMeta" class="modal-meta"></div>
         <div id="lbAngles" style="display:none">
-          <div class="modal-label">镜头角度</div>
-          <div id="lbAnglesList" class="angle-strip"></div>
+          <div class="modal-label" data-i18n="camera_angles">Camera Angles</div>
+          <div id="lbAnglesList" class="lb-variant-grid"></div>
         </div>
         <div id="lbTagsWrap" style="display:none">
-          <div class="modal-label">标签</div>
+          <div class="modal-label" data-i18n="tags_label">Tags</div>
           <div id="lbTags" class="tag-cloud"></div>
         </div>
-        <div style="margin-top:auto;display:flex;flex-direction:column;gap:8px;padding-top:10px;border-top:1px solid var(--border)">
+        <div style="margin-top:auto;display:flex;flex-direction:column;gap:8px;padding-top:12px;border-top:1px solid var(--border)">
           <div style="display:flex;gap:8px">
-            <button id="lbAddKomboBtn" class="btn-primary" style="flex:1;justify-content:center">加入组合</button>
-            <button id="lbFavBtn" class="btn-ghost" style="justify-content:center">♡ 收藏</button>
+            <button id="lbAddKomboBtn" class="btn-primary" style="flex:1"></button>
+            <button id="lbFavBtn" class="btn-ghost"></button>
           </div>
-          <a id="lbOrigLink" class="btn-ghost" target="_blank" rel="noopener noreferrer" style="justify-content:center">打开源图 ↗</a>
+          <a id="lbOrigLink" class="btn-ghost" target="_blank" rel="noopener noreferrer"></a>
         </div>
       </div>
     </div>
@@ -746,18 +848,18 @@
   <div id="mcpModal" class="modal">
     <div class="mcp-box">
       <div style="display:flex;justify-content:space-between;align-items:center">
-        <h3 class="mcp-title">远程 MCP 服务</h3>
+        <h3 style="margin:0;font-size:17px;font-weight:800" data-i18n="mcp_title">Remote MCP Server</h3>
         <button id="closeMcpModal" class="icon-btn">✕</button>
       </div>
-      <div style="font-size:12px;color:var(--text-muted);line-height:1.5">
-        将智能体（Claude、Cursor、Codex 等）连接到以下接口，无需密钥：
+      <div style="font-size:12.5px;color:var(--text-2);line-height:1.55" data-i18n="mcp_desc">
+        Connect your AI agent (Claude, Cursor, Codex, Antigravity) to this Streamable HTTP endpoint — no API key required:
       </div>
       <div class="code-line">
         <code id="mcpUrlCode"></code>
-        <button id="copyMcpBtn" class="btn-ghost" style="height:28px;font-size:11px">复制</button>
+        <button id="copyMcpBtn" class="btn-ghost" style="height:28px;font-size:11px" data-i18n="copy_btn">Copy</button>
       </div>
-      <div style="font-size:11px;color:var(--text-dim);line-height:1.6">
-        可用工具：search_poses、search_costumes、search_characters、search_katalog、list_tema、random_combo、random_kombo、get_stats。
+      <div style="font-size:11.5px;color:var(--muted);line-height:1.6">
+        Tools: <code>search_poses</code>, <code>search_costumes</code>, <code>search_characters</code>, <code>search_katalog</code>, <code>list_tema</code>, <code>random_combo</code>, <code>random_kombo</code>, <code>get_stats</code>.
       </div>
     </div>
   </div>
@@ -768,49 +870,414 @@
     (function () {
       'use strict';
 
+      var I18N = {
+        en: {
+          brandTitle: 'Pose Atlas',
+          brandSub: 'Editorial Lookbook Studio',
+          nav_workspace: 'Workspace',
+          nav_libraries: 'Reference Libraries',
+          nav_catalog: 'Modeling Catalog',
+          tab_overview: 'Overview',
+          tab_favorites: 'Saved Favorites',
+          tab_poses: 'Pose Library',
+          tab_costumes: 'Wardrobe Sets',
+          tab_characters: 'Lookbook Sheets',
+          tab_tema: 'Scene Themes',
+          tab_mimik: 'Expressions & Gaze',
+          tab_body: 'Body Mechanics',
+          tab_mood: 'Atmosphere & Rules',
+          tab_hair: 'Hair Styling',
+          tab_angle: 'Camera Framing',
+          tab_bumbu: 'Pose Directions',
+          tab_katalog: 'Full Catalog',
+          studio_title: 'Lookbook Studio',
+          mcp_endpoint: 'Remote MCP API',
+          search_ph: 'Search poses, wardrobe, ID (P001), tags, or modeling cues…',
+          filters_btn: 'Filters',
+          mode_grouped: 'Grouped',
+          mode_single: 'Single',
+          media_white: 'Mannequin',
+          media_depth: 'Depth Map',
+          sort_default: 'Default Order',
+          sort_az: 'ID / Name A–Z',
+          sort_za: 'ID / Name Z–A',
+          sort_shuffle: 'Shuffle',
+          density_grid: '⊞ Grid',
+          density_compact: '⊞ Compact',
+          roll_random: '🎲 Randomize',
+          roll_unlocked: '🎲 Roll Unlocked',
+          clear_btn: 'Clear',
+          studio_open: 'Studio ▲',
+          studio_close: 'Studio ▼',
+          wb_slots_title: 'Lookbook Slots (10) · Lock to Preserve',
+          wb_prompt_title: 'Modeling Prompt',
+          copy_prompt: 'Copy Prompt',
+          copy_json: 'Copy JSON',
+          id_keep: 'Preserve Subject Face',
+          id_display: 'Mannequin Display',
+          fmt_natural: 'Editorial Natural',
+          fmt_structured: 'Structured Brief',
+          fmt_json: 'JSON Spec',
+          empty_title: 'No matching items found',
+          empty_desc: 'Try clearing a filter or adjusting your search query.',
+          reset_all: 'Reset All',
+          all_label: 'All',
+          show_more: 'more',
+          show_less: 'Show less',
+          sys_label: 'System',
+          cat_label: 'Category',
+          ang_label: 'Angle',
+          tag_label: 'Tags',
+          subtema_label: 'Sub-theme',
+          active_filters: 'Active Filters',
+          add_studio: '+ Studio',
+          in_studio: '✓ In Studio',
+          inspect: 'Inspect',
+          copy_directive: 'Copy Cue',
+          save_fav: '♡ Save',
+          saved_fav: '♥ Saved',
+          open_orig: 'Open Full Image ↗',
+          camera_angles: 'Camera Angles',
+          tags_label: 'Tags',
+          zoom_fit: 'Fit',
+          mcp_title: 'Remote MCP Server',
+          mcp_desc: 'Connect your AI agent (Claude, Cursor, Codex, Antigravity) to this Streamable HTTP endpoint — no API key required:',
+          copy_btn: 'Copy',
+          slot_empty: 'Empty',
+          slots_active: '{n} / 10 active',
+          mods_active: 'Modifiers: {n}/7',
+          total_items: '{n} items',
+          total_views: '{n} poses ({v} views)',
+          load_more: 'Load {n} more ({r} left)',
+          hero_title: 'Editorial Pose & Lookbook Reference Studio',
+          hero_desc: 'Multi-angle pose mannequins, studio wardrobe sets, three-view lookbook sheets, and clean fashion-modeling prompt directives engineered for high-consistency AI photography.',
+          hero_cta: 'Open Lookbook Studio',
+          feat_poses: 'Featured Multi-Angle Poses',
+          feat_wardrobe: 'Featured Wardrobe Sets',
+          feat_sheets: 'Featured Lookbook Sheets',
+          view_all: 'View all →',
+          toast_copied: 'Copied to clipboard',
+          toast_added: 'Added to {slot}',
+          toast_rolled: 'New lookbook combo ready!',
+          toast_fav_add: 'Saved to Favorites',
+          toast_fav_del: 'Removed from Favorites',
+          toast_cleared: 'Cleared unlocked slots',
+          slot_labels: { character: 'Lookbook', costume: 'Wardrobe', pose: 'Pose', tema: 'Scene', mimik: 'Expression', body: 'Body Line', mood: 'Atmosphere', hair: 'Hair', angle: 'Camera', bumbu: 'Mechanics' }
+        },
+        id: {
+          brandTitle: 'Pose Atlas',
+          brandSub: 'Studio Referensi Modeling',
+          nav_workspace: 'Ruang Kerja',
+          nav_libraries: 'Pustaka Visual',
+          nav_catalog: 'Katalog Modeling',
+          tab_overview: 'Ringkasan',
+          tab_favorites: 'Favorit Tersimpan',
+          tab_poses: 'Pustaka Pose',
+          tab_costumes: 'Set Busana',
+          tab_characters: 'Kartu Karakter',
+          tab_tema: 'Tema & Adegan',
+          tab_mimik: 'Ekspresi & Tatapan',
+          tab_body: 'Garis Tubuh',
+          tab_mood: 'Atmosfer & Panduan',
+          tab_hair: 'Gaya Rambut',
+          tab_angle: 'Sudut Kamera',
+          tab_bumbu: 'Mekanika Pose',
+          tab_katalog: 'Semua Katalog',
+          studio_title: 'Studio Kombo',
+          mcp_endpoint: 'Endpoint MCP',
+          search_ph: 'Cari pose, busana, kode (P001), tag, atau arahan modeling…',
+          filters_btn: 'Filter',
+          mode_grouped: 'Grup 5 Sudut',
+          mode_single: 'Satuan',
+          media_white: 'Manekin',
+          media_depth: 'Depth Map',
+          sort_default: 'Urutan Bawaan',
+          sort_az: 'Kode / Nama A–Z',
+          sort_za: 'Kode / Nama Z–A',
+          sort_shuffle: 'Acak Urutan',
+          density_grid: '⊞ Normal',
+          density_compact: '⊞ Rapat',
+          roll_random: '🎲 Acak Kombo',
+          roll_unlocked: '🎲 Acak Terbuka',
+          clear_btn: 'Bersihkan',
+          studio_open: 'Studio ▲',
+          studio_close: 'Studio ▼',
+          wb_slots_title: '10 Slot Kombo · Kunci untuk Pertahankan',
+          wb_prompt_title: 'Prompt Modeling',
+          copy_prompt: 'Salin Prompt',
+          copy_json: 'Salin JSON',
+          id_keep: 'Pertahankan Wajah Referensi',
+          id_display: 'Display Manekin Studio',
+          fmt_natural: 'Editorial Natural',
+          fmt_structured: 'Brief Terstruktur',
+          fmt_json: 'Spesifikasi JSON',
+          empty_title: 'Tidak ada item yang cocok',
+          empty_desc: 'Kurangi filter atau ubah kata kunci pencarian.',
+          reset_all: 'Reset Filter',
+          all_label: 'Semua',
+          show_more: 'lainnya',
+          show_less: 'Ringkas',
+          sys_label: 'Sistem',
+          cat_label: 'Kategori',
+          ang_label: 'Sudut',
+          tag_label: 'Tag',
+          subtema_label: 'Sub-tema',
+          active_filters: 'Filter Aktif',
+          add_studio: '+ Kombo',
+          in_studio: '✓ Terpilih',
+          inspect: 'Detail',
+          copy_directive: 'Salin Teks',
+          save_fav: '♡ Simpan',
+          saved_fav: '♥ Tersimpan',
+          open_orig: 'Buka Gambar Penuh ↗',
+          camera_angles: 'Pilihan Sudut Kamera',
+          tags_label: 'Tag',
+          zoom_fit: 'Pas',
+          mcp_title: 'Server MCP Remote',
+          mcp_desc: 'Hubungkan agent AI (Claude, Cursor, Codex, Antigravity) ke endpoint Streamable HTTP berikut tanpa API key:',
+          copy_btn: 'Salin',
+          slot_empty: 'Kosong',
+          slots_active: '{n} / 10 terisi',
+          mods_active: 'Pengarah: {n}/7',
+          total_items: '{n} item',
+          total_views: '{n} pose ({v} sudut)',
+          load_more: 'Muat {n} lagi (sisa {r})',
+          hero_title: 'Studio Referensi Pose & Lookbook Editorial',
+          hero_desc: 'Referensi manekin multi-sudut, koleksi busana studio, kartu tampilan 3-sisi, dan direktori prompt bahasa modeling profesional yang bersih dan siap pakai.',
+          hero_cta: 'Buka Studio Kombo',
+          feat_poses: 'Sorotan Pose Multi-Sudut',
+          feat_wardrobe: 'Sorotan Set Busana',
+          feat_sheets: 'Sorotan Kartu Karakter',
+          view_all: 'Lihat semua →',
+          toast_copied: 'Berhasil disalin',
+          toast_added: 'Masuk ke slot {slot}',
+          toast_rolled: 'Kombo modeling baru siap!',
+          toast_fav_add: 'Disimpan ke Favorit',
+          toast_fav_del: 'Dihapus dari Favorit',
+          toast_cleared: 'Slot terbuka dibersihkan',
+          slot_labels: { character: 'Karakter', costume: 'Busana', pose: 'Pose', tema: 'Tema', mimik: 'Ekspresi', body: 'Postur', mood: 'Atmosfer', hair: 'Rambut', angle: 'Kamera', bumbu: 'Mekanika' }
+        },
+        zh: {
+          brandTitle: '造型图鉴',
+          brandSub: '时尚摄影组合工作台',
+          nav_workspace: '工作台',
+          nav_libraries: '视觉图库',
+          nav_catalog: '造型提示词库',
+          tab_overview: '图库总览',
+          tab_favorites: '已收藏',
+          tab_poses: '动作姿势库',
+          tab_costumes: '服装造型库',
+          tab_characters: '三视图角色卡',
+          tab_tema: '主题与场景',
+          tab_mimik: '表情与眼神',
+          tab_body: '体态微调',
+          tab_mood: '氛围与守则',
+          tab_hair: '发型设计',
+          tab_angle: '镜头构图',
+          tab_bumbu: '姿态力学',
+          tab_katalog: '全部目录',
+          studio_title: '组合工作台',
+          mcp_endpoint: '远程 MCP 接口',
+          search_ph: '搜索姿势、服装、编号 (P001)、标签或造型词…',
+          filters_btn: '筛选',
+          mode_grouped: '分组',
+          mode_single: '单张',
+          media_white: '素体白模',
+          media_depth: '深度图',
+          sort_default: '默认排序',
+          sort_az: '编号升序',
+          sort_za: '编号降序',
+          sort_shuffle: '随机排序',
+          density_grid: '⊞ 标准',
+          density_compact: '⊞ 紧凑',
+          roll_random: '🎲 随机组合',
+          roll_unlocked: '🎲 随机未锁',
+          clear_btn: '清空',
+          studio_open: '工作台 ▲',
+          studio_close: '工作台 ▼',
+          wb_slots_title: '10 格造型槽位 · 锁定后随机不更换',
+          wb_prompt_title: '生成提示词',
+          copy_prompt: '复制提示词',
+          copy_json: '复制 JSON',
+          id_keep: '保持参考人脸',
+          id_display: '无脸模特展示',
+          fmt_natural: '自然画报格式',
+          fmt_structured: '结构化清单',
+          fmt_json: 'JSON 规格',
+          empty_title: '没有符合条件的条目',
+          empty_desc: '请尝试减少筛选条件或更改搜索词。',
+          reset_all: '重置筛选',
+          all_label: '全部',
+          show_more: '展开更多',
+          show_less: '收起',
+          sys_label: '系统',
+          cat_label: '分类',
+          ang_label: '视角',
+          tag_label: '标签',
+          subtema_label: '子主题',
+          active_filters: '当前筛选',
+          add_studio: '+ 加入组合',
+          in_studio: '✓ 已选',
+          inspect: '详情',
+          copy_directive: '复制条目',
+          save_fav: '♡ 收藏',
+          saved_fav: '♥ 已收藏',
+          open_orig: '打开原图 ↗',
+          camera_angles: '多视角切换',
+          tags_label: '标签',
+          zoom_fit: '适应',
+          mcp_title: '远程 MCP 服务',
+          mcp_desc: '无需密钥，将智能体（Claude、Cursor、Codex、Antigravity）连接至以下接口：',
+          copy_btn: '复制',
+          slot_empty: '未选',
+          slots_active: '已选 {n} / 10 项',
+          mods_active: '造型词: {n}/7',
+          total_items: '共 {n} 项',
+          total_views: '共 {n} 组 ({v} 个视角)',
+          load_more: '再加载 {n} 项（剩 {r} 项）',
+          hero_title: '时尚造型与多视角动作参考工作台',
+          hero_desc: '集成多视角素体白模与深度图、精编服装穿搭库、三视图角色造型卡与专业时装摄影提示词目录。',
+          hero_cta: '打开组合工作台',
+          feat_poses: '精选多视角动作',
+          feat_wardrobe: '精选服装造型',
+          feat_sheets: '精选三视图角色卡',
+          view_all: '查看全部 →',
+          toast_copied: '已复制到剪贴板',
+          toast_added: '已放入 {slot}',
+          toast_rolled: '新造型组合已生成！',
+          toast_fav_add: '已加入收藏',
+          toast_fav_del: '已移出收藏',
+          toast_cleared: '已清除未锁定槽位',
+          slot_labels: { character: '角色卡', costume: '服装', pose: '姿势', tema: '场景', mimik: '表情', body: '体态', mood: '氛围', hair: '发型', angle: '镜头', bumbu: '力学' }
+        }
+      };
+
+      var MODELING_MAP = [
+        [/\(standing rear-entry ready\)/gi, '(standing wall-brace profile)'],
+        [/\bbreasts pressed together\b/gi, 'upper torso angled forward, arms drawn inward'],
+        [/\bRiding-style,\s*knees apart,\s*hands forward,\s*hips lowered\b/gi, 'Seated-kneel stance, knees wide, palms grounded forward, lowered center of gravity'],
+        [/\bRiding-style,\s*knees apart,\s*hips lowered,\s*hair swept back\b/gi, 'Seated-kneel stance, knees wide, lowered hips, hair swept gracefully back'],
+        [/\bRiding-style\b/gi, 'Seated-kneel editorial stance'],
+        [/\bKneeling astride over face\b/gi, 'Dynamic overhead kneeling duo framing'],
+        [/\bLeaning over,\s*kissing chest\b/gi, 'Leaning forward in close editorial duo framing'],
+        [/\bsnuggling\b/gi, 'resting closely'],
+        [/\bFull body\s*\(solo\)\s*[·•\-]\s*Sexy\b/gi, 'Full-Body Solo · Editorial'],
+        [/\bIntimate couple\b/gi, 'Editorial Duo'],
+        [/\bSexy outfits\b/gi, 'Statement Wardrobe'],
+        [/\bLingerie\s*[·•\-]\s*sleepwear\b/gi, 'Silk & Lounge Sets'],
+        [/\bMissionary\b/gi, 'Reclined Duo Framing'],
+        [/\bRear entry\b/gi, 'Profile Duo Composition'],
+        [/\bCowgirl position\b/gi, 'Seated Elevation Duo'],
+        [/\bReverse seated\b/gi, 'Counter-Seated Duo'],
+        [/\bbra and briefs set\b/gi, 'coordinated studio two-piece set'],
+        [/\bbra and briefs\b/gi, 'coordinated two-piece set'],
+        [/\bbikini\b/gi, 'resort two-piece swimwear'],
+        [/\blingerie\b/gi, 'silk loungewear'],
+        [/\bunderwire bra\b/gi, 'structured bodice top'],
+        [/\bbra\b/gi, 'fitted top'],
+        [/\bpanties\b/gi, 'tailored bottoms'],
+        [/\bbriefs\b/gi, 'tailored bottoms'],
+        [/\bsexy\b/gi, 'editorial'],
+        [/\bhot\b/gi, 'striking'],
+        [/\bspicy\b/gi, 'expressive'],
+        [/\bsultry\b/gi, 'poised'],
+        [/\bseductive\b/gi, 'captivating'],
+        [/\bflirty\b/gi, 'playful'],
+        [/\berotic\b/gi, 'artistic'],
+        [/\bexplicit\b/gi, 'detailed'],
+        [/\bnaked\b/gi, 'open-shouldered'],
+        [/\bnudes?\b/gi, 'natural-toned'],
+        [/\bintimate\b/gi, 'quiet studio'],
+        [/\b18\+\b/gi, 'editorial'],
+        [/\bnsfw\b/gi, 'editorial'],
+        [/内衣套装/g, '丝绸家居两件套'],
+        [/文胸/g, '修身上衣'],
+        [/内裤/g, '高腰下装'],
+        [/内衣/g, '丝绸居家服'],
+        [/比基尼/g, '两件式度假泳装'],
+        [/性感/g, '时尚造型'],
+        [/纯欲辣妹/g, '现代摩登造型'],
+        [/泳装度假/g, '度假泳装系列'],
+        [/双人缠绵/g, '双人互动造型'],
+        [/挤胸/g, '前倾轮廓'],
+        [/后入位/g, '背影双人构图'],
+        [/正常位/g, '卧姿双人构图'],
+        [/女上位/g, '高低错位坐姿']
+      ];
+
+      function sanitizeModelingText(raw) {
+        var s = String(raw || '').trim();
+        for (var i = 0; i < MODELING_MAP.length; i++) {
+          s = s.replace(MODELING_MAP[i][0], MODELING_MAP[i][1]);
+        }
+        return s.replace(/\s{2,}/g, ' ').trim();
+      }
+
+      var ANGLE_LABELS = {
+        'Front': { en: 'Front', id: 'Depan', zh: '正面' },
+        '3/4 view': { en: '3/4', id: '3/4', zh: '斜侧' },
+        'Side': { en: 'Side', id: 'Samping', zh: '侧面' },
+        'High angle': { en: 'High', id: 'Atas', zh: '俯视' },
+        'Low angle': { en: 'Low', id: 'Bawah', zh: '仰视' },
+        'Back': { en: 'Back', id: 'Belakang', zh: '背面' }
+      };
+
+      var CAT_ZH = {
+        'Standing': '站姿', 'Sitting': '坐姿', 'Kneeling · on all fours': '跪姿与四肢支撑',
+        'Lying down': '卧姿', 'Special': '特殊造型', 'Standing position': '站立双人',
+        'Faces close': '近景对视', 'Missionary': '卧姿双人构图', 'Rear entry': '背影双人构图',
+        'Seated position': '坐姿双人', 'Reverse seated': '背向坐姿双人', 'Cowgirl position': '高低错位坐姿',
+        'Side-lying position': '侧卧双人', 'Face-to-face seated': '面对面坐姿',
+        'Standing, close embrace': '站立相拥', 'Seated, close embrace': '坐姿相拥', 'Close embrace': '近景相拥',
+        'Lingerie · sleepwear': '丝绸家居造型', 'Spring/summer casual': '春夏休闲', 'Swimwear': '度假泳装',
+        'Festive & seasonal': '节日限定', 'Uniform & school style': '学院制服', 'Sport': '运动活力',
+        'Formal dress & party': '晚宴礼服', 'Sexy outfits': '精选时尚套装',
+        '纯欲辣妹': '现代摩登造型', '泳装度假': '度假泳装系列'
+      };
+
+      var CAT_EN = {
+        '纯欲辣妹': 'Modern Chic',
+        '泳装度假': 'Resort Swimwear'
+      };
+
+      var WORKSPACE_TABS = [
+        { id: 'overview', i18n: 'tab_overview', icon: '◈' },
+        { id: 'favorites', i18n: 'tab_favorites', icon: '♥' }
+      ];
       var LIB_TABS = [
-        { id: 'poses', label: '姿势', icon: '姿' },
-        { id: 'costumes', label: '服装', icon: '服' },
-        { id: 'characters', label: '角色卡', icon: '角' }
+        { id: 'poses', i18n: 'tab_poses', icon: '✦' },
+        { id: 'costumes', i18n: 'tab_costumes', icon: '❖' },
+        { id: 'characters', i18n: 'tab_characters', icon: '▣' }
       ];
-
       var KATALOG_TABS = [
-        { id: 'tema', label: '主题与场景', icon: '景' },
-        { id: 'mimik', label: '面部表情', icon: '颜' },
-        { id: 'body', label: '身体与姿态', icon: '体' },
-        { id: 'mood', label: '氛围与光线', icon: '氛' },
-        { id: 'hair', label: '发型', icon: '发' },
-        { id: 'angle', label: '镜头角度', icon: '镜' },
-        { id: 'bumbu', label: '造型细节', icon: '饰' },
-        { id: 'katalog', label: '全部目录', icon: '全' }
+        { id: 'tema', i18n: 'tab_tema', icon: '◫' },
+        { id: 'mimik', i18n: 'tab_mimik', icon: '◉' },
+        { id: 'body', i18n: 'tab_body', icon: '⌖' },
+        { id: 'mood', i18n: 'tab_mood', icon: '☀' },
+        { id: 'hair', i18n: 'tab_hair', icon: '〰' },
+        { id: 'angle', i18n: 'tab_angle', icon: '◰' },
+        { id: 'bumbu', i18n: 'tab_bumbu', icon: '⚡' },
+        { id: 'katalog', i18n: 'tab_katalog', icon: '▤' }
       ];
-
-      var VALID_TABS = ['poses', 'costumes', 'characters', 'tema', 'mimik', 'body', 'mood', 'hair', 'angle', 'bumbu', 'katalog', 'favorites'];
-
+      var VALID_TABS = ['overview', 'favorites', 'poses', 'costumes', 'characters', 'tema', 'mimik', 'body', 'mood', 'hair', 'angle', 'bumbu', 'katalog'];
       var KOMBO_SLOTS = [
-        { key: 'character', label: '角色卡', kind: 'visual' },
-        { key: 'costume', label: '服装', kind: 'visual' },
-        { key: 'pose', label: '姿势', kind: 'visual' },
-        { key: 'tema', label: '主题', kind: 'katalog' },
-        { key: 'mimik', label: '表情', kind: 'katalog' },
-        { key: 'body', label: '身体', kind: 'katalog' },
-        { key: 'mood', label: '氛围', kind: 'katalog' },
-        { key: 'hair', label: '发型', kind: 'katalog' },
-        { key: 'angle', label: '角度', kind: 'katalog' },
-        { key: 'bumbu', label: '细节', kind: 'katalog' }
+        { key: 'character', kind: 'visual' },
+        { key: 'costume', kind: 'visual' },
+        { key: 'pose', kind: 'visual' },
+        { key: 'tema', kind: 'katalog' },
+        { key: 'mimik', kind: 'katalog' },
+        { key: 'body', kind: 'katalog' },
+        { key: 'mood', kind: 'katalog' },
+        { key: 'hair', kind: 'katalog' },
+        { key: 'angle', kind: 'katalog' },
+        { key: 'bumbu', kind: 'katalog' }
       ];
-
       var ANGLE_ORDER = ['Front', '3/4 view', 'Side', 'High angle', 'Low angle', 'Back'];
-
-      var COSTUME_KEYWORDS = [
-        'Black', 'White', 'Red', 'Pink', 'Blue', 'Purple', 'Green', 'Gold', 'Silver',
-        'Sheer', 'Transparent', 'Lace', 'Silk', 'Satin', 'Leather', 'Latex', 'Mesh', 'Fishnet',
-        'Stockings', 'Thigh-high', 'Lingerie', 'Bodysuit', 'Bikini', 'Swimsuit', 'Bra', 'Panties',
-        'Corset', 'Kimono', 'Maid', 'Bunny', 'Nurse', 'Uniform', 'Dress', 'Skirt', 'Choker',
-        'Ribbon', 'Straps', 'Open', 'Backless', 'Micro', 'Mini', 'Hoodie', 'Garter'
-      ];
+      var COSTUME_KW = ['Black', 'White', 'Red', 'Pink', 'Blue', 'Purple', 'Green', 'Gold', 'Silver', 'Silk', 'Satin', 'Lace', 'Mesh', 'Stockings', 'Heels', 'Corset', 'Kimono', 'Maid', 'Dress', 'Skirt', 'Choker', 'Ribbon', 'Resort', 'Swimwear'];
 
       var STATE = {
+        lang: localStorage.getItem('pa_lang') || 'en',
+        theme: localStorage.getItem('pa_theme') || 'dark',
         tab: 'poses',
         q: '',
         system: '',
@@ -819,17 +1286,18 @@
         tag: '',
         subtema: '',
         sort: 'default',
-        pose分组: true,
-        pose深度图: false,
+        poseGrouped: true,
+        poseDepth: false,
         compact: false,
         pageLimit: 48,
         shuffleSeed: 1,
         showAllCats: false,
-        showAll标签: false,
-        workbenchOpen: false
+        showAllTags: false,
+        workbenchOpen: false,
+        mobileFiltersOpen: false
       };
 
-      var DATA = { poses: [], costumes: [], characters: [], katalog: [], byKey: {}, has深度图: false };
+      var DATA = { poses: [], costumes: [], characters: [], katalog: [], byKey: {}, hasDepth: false };
       var FAVORITES = new Set(JSON.parse(localStorage.getItem('hpa_favorites_v1') || '[]'));
       var KOMBO = {
         slots: { character: null, costume: null, pose: null, tema: null, mimik: null, body: null, mood: null, hair: null, angle: null, bumbu: null },
@@ -838,67 +1306,84 @@
       var ACTIVE_GROUP_VARIANT = {};
       var LAST_RENDERED_ENTRIES = [];
       var LB_INDEX = -1;
+      var LB_ZOOM = 1;
+      var LB_PAN = { x: 0, y: 0 };
       var SEARCH_TIMER = null;
 
       var $ = function (id) { return document.getElementById(id); };
 
-      var LABEL_ZH = {
-        'Full body (solo) · Sexy': '全身单人 · 性感', 'Intimate couple': '亲密双人',
-        'Standing': '站姿', 'Sitting': '坐姿', 'Kneeling · on all fours': '跪姿与四肢着地',
-        'Lying down': '躺姿', 'Special': '特殊姿势', 'Standing position': '站立体位',
-        'Faces close': '面部贴近', 'Missionary': '正常位', 'Rear entry': '后入位',
-        'Seated position': '坐位', 'Reverse seated': '反坐位', 'Cowgirl position': '女上位',
-        'Side-lying position': '侧卧位', 'Face-to-face seated': '面对面坐位',
-        'Standing, close embrace': '站立相拥', 'Seated, close embrace': '坐位相拥', 'Close embrace': '紧紧相拥',
-        'Lingerie · sleepwear': '内衣 · 睡衣', 'Spring/summer casual': '春夏日常', 'Swimwear': '泳装',
-        'Festive & seasonal': '节日限定', 'Uniform & school style': '制服学院', 'Sport': '运动',
-        'Formal dress & party': '礼服派对', 'Sexy outfits': '性感套装',
-        'Lying': '躺姿', 'Backview': '背影', 'Boudoir and intim': '闺房亲密',
-        'Hot and menggoda': '性感挑逗', 'Pool and beach': '泳池海滩', 'Body close-ups': '身体特写',
-        'Facial expressions': '面部表情', 'Selfie and flirty': '自拍调情', 'Sweaty hot': '汗湿性感',
-        'Sweaty natural': '汗湿自然', 'Mirror': '镜前', 'After shower': '沐浴之后',
-        'Manja and cute and coquette': '撒娇可爱', 'Photoshoot': '写真拍摄',
-        'Close-up and portrait': '特写肖像', 'Intimate': '亲密时刻', 'Wet rain': '雨中湿身',
-        'Dramatic and wah': '戏剧张力', 'Props': '道具互动', 'Action and candid': '动态抓拍',
-        'Braids': '编发', 'Oversized shirt': '宽松衬衫', 'Golden hour': '黄昏光影',
-        'Hair play': '玩发', 'Morning bed': '清晨床畔', 'Candlelight night': '烛光之夜',
-        'Window and light': '窗边光影', 'Baddie and percaya diri': '自信辣妹', 'Wet dress': '湿身裙装',
-        'Camera Angles': '镜头角度', 'Ponytails': '马尾', 'Buns': '丸子头', 'Half-up': '半扎发',
-        'Wet hair': '湿发', 'Accessories': '配饰',
-        'Front': '正面', '3/4 view': '三分之四', 'Side': '侧面',
-        'High angle': '俯拍', 'Low angle': '仰拍', 'Back': '背面'
-,
-        "Bumbu Spicy — arah bumbu tebal baru (riset 27 Nov 2026)": '造型细节 · 新方向',
-        "Bumbu Spicy — main tubuh (brief user 27 Nov 2026)": '造型细节 · 身体',
-        "Bumbu Spicy — ekspresi (ditambah 28 Nov 2026 atas perintah user)": '造型细节 · 表情',
-        "Badan / pose micro-adjust (body) — OC-B1..B10": '身体微调',
-        "Sentuh / detail kulit (contact & texture) — OC-S1..S9": '触感细节',
-        "Mood booster (energy frasa, selip di akhir pose) — OC-E1..E5": '氛围加成',
-        "HASIL TES — ringkas (detail: `references/oc-notes.md` + bagian 37–56 `~/workspace/your_files/space-12-tema-briefs-retry.md`)": '测试结论',
-        "ATURAN KOMBINASI OC + POSE + BUMBU (28 Nov 2026, terbukti 4/4 di eksplorasi bagian 57 `~/workspace/your_files/space-12-tema-briefs-retry.md`)": '组合规则',
-        "Universal / cross-scene (jawaban OpenClaw, 28 Nov 2026 — dicatat atas kiriman user)": '通用跨场景',
-        "Loose / bangs / cuts (face-framing)": '散发与刘海',
-        "Bumbu Mesum Brutal — riset 17 Dec 2026": '造型细节 · 浓烈',
-        "Referensi eksternal — library pose/wardrobe MCP (28 Dec 2026, dari user)": '外部参考',
-        "Filter HOT saja dari library itu (28 Dec 2026, order user: khusus mesum/hot/panas/nakal, jangan all)": '精选性感',
-        "Hukum gate bigcaiyu (28 Dec 2026, artikel X 2137233924355170376)": '造型守则'
-      };
-      function labelZh(v) { return LABEL_ZH[v] || v; }
+      function t(key, vars) {
+        var pack = I18N[STATE.lang] || I18N.en;
+        var val = pack[key] != null ? pack[key] : (I18N.en[key] != null ? I18N.en[key] : key);
+        if (vars && typeof val === 'string') {
+          for (var k in vars) val = val.replace('{' + k + '}', String(vars[k]));
+        }
+        return val;
+      }
 
-      function esc(val) {
-        return String(val == null ? '' : val)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
+      function esc(v) {
+        return String(v == null ? '' : v)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
       }
 
       function safeUrl(u) {
         var s = String(u || '').trim();
-        if (!s) return '';
-        if (s.indexOf('https://') === 0 || s.indexOf('http://') === 0 || s.indexOf('/') === 0) return s;
-        return '';
+        return (s.indexOf('https://') === 0 || s.indexOf('http://') === 0 || s.indexOf('/') === 0) ? s : '';
+      }
+
+      function shortPoseId(id) {
+        var s = String(id || '');
+        var m = s.match(/^(?:full_sexy|pair\d+|upper\w*)_(P\d+)/i);
+        if (m) return (s.indexOf('pair') === 0 ? 'Duo ' : '') + m[1];
+        return s.replace(/_(front|34|diag|three_quarter|diagonal|side|high|high_angle|low|low_angle|back)$/i, '');
+      }
+
+      function angleLabel(ang) {
+        var a = ANGLE_LABELS[ang];
+        if (!a) return ang || '';
+        return a[STATE.lang] || a.en;
+      }
+
+      function displaySystem(sys) {
+        if (!sys) return '';
+        var clean = sanitizeModelingText(sys);
+        if (STATE.lang === 'zh') {
+          if (clean.indexOf('Full-Body Solo') !== -1) return '全身单人 · 时尚造型';
+          if (clean.indexOf('Editorial Duo') !== -1) return '双人互动造型';
+        }
+        return clean;
+      }
+
+      function displayCat(cat) {
+        if (!cat) return '';
+        if (STATE.lang === 'zh') return CAT_ZH[cat] || sanitizeModelingText(cat);
+        if (CAT_EN[cat]) return CAT_EN[cat];
+        return sanitizeModelingText(cat);
+      }
+
+      function itemTitle(it) {
+        if (!it) return '';
+        if (it._kind === 'katalog') return it.nama;
+        if (STATE.lang === 'zh') return sanitizeModelingText(it.raw.name || it.raw.name_en || it.id);
+        return sanitizeModelingText(it.raw.name_en || it.raw.name || it.id);
+      }
+
+      function itemSubtitle(it) {
+        if (!it || it._kind !== 'characters') return '';
+        if (STATE.lang === 'zh') return sanitizeModelingText(it.raw.title || it.raw.title_en || '');
+        return sanitizeModelingText(it.raw.title_en || it.raw.title || '');
+      }
+
+      function itemTags(it) {
+        if (!it || !it.raw) return [];
+        if (STATE.lang !== 'zh' && it.raw.english_keywords) {
+          return String(it.raw.english_keywords).split(/[,]+/).map(function (x) { return sanitizeModelingText(x); }).filter(Boolean).slice(0, 6);
+        }
+        if (Array.isArray(it.raw.tags) && it.raw.tags.length) {
+          return it.raw.tags.map(function (x) { return sanitizeModelingText(x); }).filter(Boolean);
+        }
+        return it.tags || [];
       }
 
       function toast(msg) {
@@ -912,28 +1397,24 @@
       function copyText(text, label) {
         if (!text) return;
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(function () { toast(label || '已复制'); });
+          navigator.clipboard.writeText(text).then(function () { toast(label || t('toast_copied')); });
         } else {
           var ta = document.createElement('textarea');
-          ta.value = text;
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand('copy');
-          ta.remove();
-          toast(label || '已复制');
+          ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+          toast(label || t('toast_copied'));
         }
       }
 
-      function normalize角度(raw, id) {
+      function normalizeAngle(raw, id) {
         var s = String(raw || '').trim();
         if (!s && id) {
-          var m = String(id).match(/_(front|34|three_quarter|diagonal|side|high|high_angle|low|low_angle|back)$/i);
+          var m = String(id).match(/_(front|34|diag|three_quarter|diagonal|side|high|high_angle|low|low_angle|back)$/i);
           if (m) s = m[1];
         }
         var low = s.toLowerCase();
         if (!low) return '';
         if (low === 'front' || low.indexOf('front') !== -1) return 'Front';
-        if (low === '34' || low.indexOf('3/4') !== -1 || low.indexOf('three') !== -1 || low.indexOf('diagonal') !== -1) return '3/4 view';
+        if (low === '34' || low === 'diag' || low.indexOf('3/4') !== -1 || low.indexOf('three') !== -1 || low.indexOf('diagonal') !== -1) return '3/4 view';
         if (low.indexOf('high') !== -1) return 'High angle';
         if (low.indexOf('low') !== -1) return 'Low angle';
         if (low.indexOf('side') !== -1) return 'Side';
@@ -943,76 +1424,29 @@
 
       function inferGroupId(it) {
         if (it.group_id) return String(it.group_id);
-        if (it.pose_group) return String(it.pose_group);
         var id = String(it.id || '');
-        var stripped = id.replace(/_(front|34|three_quarter|diagonal|side|high|high_angle|low|low_angle|back)$/i, '');
-        return stripped || id;
-      }
-
-      function extract标签(it) {
-        var raw = it.tags_en || it.tags || it.keywords || it.项s_en || [];
-        var arr = [];
-        if (Array.isArray(raw)) {
-          arr = raw;
-        } else if (typeof raw === 'string') {
-          arr = raw.split(/[,・|/]+/);
-        }
-        return arr.map(function (t) { return String(t).trim(); }).filter(function (t) { return t && t.length <= 36; });
-      }
-
-      function inferCostume标签(title) {
-        var low = String(title || '').toLowerCase();
-        var found = [];
-        for (var i = 0; i < COSTUME_KEYWORDS.length; i++) {
-          var kw = COSTUME_KEYWORDS[i];
-          if (low.indexOf(kw.toLowerCase()) !== -1) found.push(kw);
-        }
-        return found;
-      }
-
-      function classify目录Bucket(tema) {
-        var t = String(tema || '').trim();
-        if (/mimik|ekspresi|facial|expression/i.test(t)) return 'mimik';
-        if (/badan|body|postur|figur|anatomy/i.test(t)) return 'body';
-        if (/mood|suasana|atmosfer|lighting|cahaya/i.test(t)) return 'mood';
-        if (/camera|angle|sudut|framing|shot/i.test(t)) return 'angle';
-        if (/bumbu|spicy|efek|effect|detail/i.test(t)) return 'bumbu';
-        if (/^(hair|rambut)|hairstyle|braid|ponytail|bun|half-up|loose|bangs|twintail/i.test(t)) return 'hair';
-        return 'tema';
+        return id.replace(/_(front|34|diag|three_quarter|diagonal|side|high|high_angle|low|low_angle|back)$/i, '') || id;
       }
 
       function normalizeData(raw) {
         DATA.byKey = {};
-        DATA.has深度图 = false;
+        DATA.hasDepth = false;
 
         DATA.poses = (raw.poses || []).map(function (it, idx) {
           var id = String(it.id || ('POSE-' + idx));
-          var title = String(it.name || it.name_zh || it.name_en || it.title_en || id);
-          var system = String(it.system_en || it.system || '');
-          var category = String(it.category_en || it.category || '');
-          var angle = normalize角度(it.angle_en || it.angle, id);
-          var tags = extract标签(it);
+          var angle = normalizeAngle(it.angle_en || it.angle, id);
           var thumb = safeUrl(it.thumbnail_url || it.thumb_url || it.image_url);
           var full = safeUrl(it.image_url || it.thumbnail_url || it.thumb_url);
-          var depthThumb = safeUrl(it.depth_thumbnail_url || it.depth_url || '');
+          var depthThumb = safeUrl(it.depth_url || it.depth_thumbnail_url || '');
           var depthFull = safeUrl(it.depth_url || it.depth_thumbnail_url || '');
-          if (depthThumb || depthFull) DATA.has深度图 = true;
+          if (depthThumb || depthFull) DATA.hasDepth = true;
           var obj = {
-            _idx: idx,
-            _kind: 'poses',
-            _key: 'poses:' + id,
-            id: id,
-            title: title,
-            system: system,
-            category: category,
-            angle: angle,
-            groupId: inferGroupId(it),
-            tags: tags,
-            thumb: thumb,
-            full: full,
-            depthThumb: depthThumb,
-            depthFull: depthFull,
-            _search: [id, title, system, category, angle, tags.join(' '), it.name || '', it.name_zh || ''].join(' ').toLowerCase(),
+            _idx: idx, _kind: 'poses', _key: 'poses:' + id, id: id, shortId: shortPoseId(id),
+            system: String(it.system_en || it.system || ''),
+            category: String(it.category_en || it.category || ''),
+            angle: angle, groupId: inferGroupId(it), tags: [],
+            thumb: thumb, full: full, depthThumb: depthThumb, depthFull: depthFull,
+            _search: [id, shortPoseId(id), it.name || '', it.name_en || '', it.system_en || '', it.category_en || '', angle].join(' ').toLowerCase(),
             raw: it
           };
           DATA.byKey[obj._key] = obj;
@@ -1021,26 +1455,18 @@
 
         DATA.costumes = (raw.costumes || []).map(function (it, idx) {
           var id = String(it.id || ('COSTUME-' + idx));
-          var title = String(it.name || it.name_zh || it.name_en || it.title_en || id);
-          var system = String(it.system_en || it.style || it.source || '');
-          var category = String(it.category_en || it.category || '');
-          var tags = extract标签(it);
-          if (!tags.length) tags = inferCostume标签(title);
-          var thumb = safeUrl(it.thumbnail_url || it.thumb_url || it.image_url);
-          var full = safeUrl(it.image_url || it.thumbnail_url || it.thumb_url);
+          var titleEn = String(it.name_en || it.name || id);
+          var inferredTags = [];
+          for (var i = 0; i < COSTUME_KW.length; i++) {
+            if (titleEn.toLowerCase().indexOf(COSTUME_KW[i].toLowerCase()) !== -1) inferredTags.push(COSTUME_KW[i]);
+          }
           var obj = {
-            _idx: idx,
-            _kind: 'costumes',
-            _key: 'costumes:' + id,
-            id: id,
-            title: title,
-            system: system,
-            category: category,
-            angle: '',
-            tags: tags,
-            thumb: thumb,
-            full: full,
-            _search: [id, title, system, category, tags.join(' '), it.name || ''].join(' ').toLowerCase(),
+            _idx: idx, _kind: 'costumes', _key: 'costumes:' + id, id: id, shortId: id,
+            system: '', category: String(it.category_en || it.category || ''),
+            angle: '', tags: inferredTags,
+            thumb: safeUrl(it.thumbnail_url || it.image_url),
+            full: safeUrl(it.image_url || it.thumbnail_url),
+            _search: [id, it.name || '', it.name_en || '', it.category_en || '', it.english_keywords || '', (it.tags || []).join(' ')].join(' ').toLowerCase(),
             raw: it
           };
           DATA.byKey[obj._key] = obj;
@@ -1049,25 +1475,13 @@
 
         DATA.characters = (raw.characters || []).map(function (it, idx) {
           var id = String(it.id || ('CHAR-' + idx));
-          var title = String(it.name || it.name_zh || it.name_en || it.title_en || id);
-          var system = String(it.system_en || it.style || it.gender || '');
-          var category = String(it.category_en || it.category || '');
-          var tags = extract标签(it);
-          var thumb = safeUrl(it.thumbnail_url || it.thumb_url || it.image_url);
-          var full = safeUrl(it.image_url || it.thumbnail_url || it.thumb_url);
           var obj = {
-            _idx: idx,
-            _kind: 'characters',
-            _key: 'characters:' + id,
-            id: id,
-            title: title,
-            system: system,
-            category: category,
-            angle: '',
-            tags: tags,
-            thumb: thumb,
-            full: full,
-            _search: [id, title, system, category, tags.join(' '), it.summary || '', it.name || ''].join(' ').toLowerCase(),
+            _idx: idx, _kind: 'characters', _key: 'characters:' + id, id: id, shortId: id,
+            system: '', category: String(it.category || it.category_en || ''),
+            angle: '', tags: Array.isArray(it.tags) ? it.tags : [],
+            thumb: safeUrl(it.thumbnail_url || it.image_url),
+            full: safeUrl(it.image_url || it.thumbnail_url),
+            _search: [id, it.name || '', it.name_en || '', it.title || '', it.title_en || '', it.category || '', (it.tags || []).join(' ')].join(' ').toLowerCase(),
             raw: it
           };
           DATA.byKey[obj._key] = obj;
@@ -1075,28 +1489,56 @@
         });
 
         DATA.katalog = (raw.katalog || []).map(function (it, idx) {
-          var tema = String(it.tema || 'Umum').trim();
-          var nama = String(it.nama || '').trim();
-          var isi = String(it.isi || '').trim();
-          var sumber = String(it.sumber || '').trim();
-          var bucket = classify目录Bucket(tema);
-          var id = 'KAT-' + idx;
+          var id = String(it.id || ('KAT-' + idx));
           var obj = {
-            _idx: idx,
-            _kind: 'katalog',
-            _key: 'katalog:' + idx,
-            id: id,
-            bucket: bucket,
-            tema: tema,
-            nama: nama,
-            isi: isi,
-            sumber: sumber,
-            _search: [tema, nama, isi, sumber].join(' ').toLowerCase(),
+            _idx: idx, _kind: 'katalog', _key: 'katalog:' + idx, id: id, shortId: id,
+            bucket: it.bucket || 'tema',
+            tema: String(it.tema || 'General').trim(),
+            nama: String(it.nama || '').trim(),
+            isi: String(it.isi || '').trim(),
+            sumber: String(it.sumber || '').trim(),
+            _search: [id, it.tema, it.nama, it.isi, it.sumber].join(' ').toLowerCase(),
             raw: it
           };
           DATA.byKey[obj._key] = obj;
           return obj;
         });
+      }
+
+      function applyThemeAndLang() {
+        document.documentElement.className = STATE.theme;
+        document.documentElement.lang = STATE.lang === 'zh' ? 'zh-CN' : (STATE.lang === 'id' ? 'id' : 'en');
+        $('themeBtn').textContent = STATE.theme === 'dark' ? '☾' : '☀';
+        document.querySelectorAll('[data-lang]').forEach(function (b) {
+          b.classList.toggle('active', b.dataset.lang === STATE.lang);
+        });
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          el.textContent = t(el.dataset.i18n);
+        });
+        $('brandTitle').textContent = t('brandTitle');
+        $('brandSub').textContent = t('brandSub');
+        $('searchInput').placeholder = t('search_ph');
+        $('rollKomboBtn').textContent = t('roll_random');
+        $('wbRollUnlockedBtn').textContent = t('roll_unlocked');
+        $('densityBtn').textContent = STATE.compact ? t('density_compact') : t('density_grid');
+
+        var curSort = STATE.sort;
+        $('sortSelect').innerHTML =
+          '<option value="default">' + esc(t('sort_default')) + '</option>' +
+          '<option value="az">' + esc(t('sort_az')) + '</option>' +
+          '<option value="za">' + esc(t('sort_za')) + '</option>' +
+          '<option value="shuffle">' + esc(t('sort_shuffle')) + '</option>';
+        $('sortSelect').value = curSort;
+
+        var idEl = $('wbIdentityMode');
+        var curId = idEl.value || 'keep';
+        idEl.innerHTML = '<option value="keep">' + esc(t('id_keep')) + '</option><option value="display">' + esc(t('id_display')) + '</option>';
+        idEl.value = curId;
+
+        var fmtEl = $('wbPromptFormat');
+        var curFmt = fmtEl.value || 'natural';
+        fmtEl.innerHTML = '<option value="natural">' + esc(t('fmt_natural')) + '</option><option value="structured">' + esc(t('fmt_structured')) + '</option><option value="json">' + esc(t('fmt_json')) + '</option>';
+        fmtEl.value = curFmt;
       }
 
       function syncHash() {
@@ -1109,7 +1551,7 @@
         if (STATE.tag) p.set('tag', STATE.tag);
         if (STATE.subtema) p.set('tema', STATE.subtema);
         if (STATE.sort !== 'default') p.set('sort', STATE.sort);
-        if (!STATE.pose分组) p.set('view', 'single');
+        if (!STATE.poseGrouped) p.set('view', 'single');
         var next = p.toString() ? '#' + p.toString() : '#';
         if (location.hash !== next) history.replaceState(null, '', next);
       }
@@ -1118,8 +1560,8 @@
         var h = location.hash.replace(/^#/, '');
         if (!h) return;
         var p = new URLSearchParams(h);
-        var t = p.get('tab');
-        if (t && VALID_TABS.indexOf(t) !== -1) STATE.tab = t;
+        var tab = p.get('tab');
+        if (tab && VALID_TABS.indexOf(tab) !== -1) STATE.tab = tab;
         STATE.q = p.get('q') || '';
         STATE.system = p.get('sys') || '';
         STATE.category = p.get('cat') || '';
@@ -1127,48 +1569,31 @@
         STATE.tag = p.get('tag') || '';
         STATE.subtema = p.get('tema') || '';
         STATE.sort = p.get('sort') || 'default';
-        STATE.pose分组 = p.get('view') !== 'single';
+        STATE.poseGrouped = p.get('view') !== 'single';
         $('searchInput').value = STATE.q;
-        $('sortSelect').value = STATE.sort;
       }
 
       function resetFilters(clearSearch) {
-        STATE.system = '';
-        STATE.category = '';
-        STATE.angle = '';
-        STATE.tag = '';
-        STATE.subtema = '';
-        STATE.showAllCats = false;
-        STATE.showAll标签 = false;
-        STATE.pageLimit = 48;
-        if (clearSearch) {
-          STATE.q = '';
-          $('searchInput').value = '';
-        }
+        STATE.system = ''; STATE.category = ''; STATE.angle = ''; STATE.tag = ''; STATE.subtema = '';
+        STATE.showAllCats = false; STATE.showAllTags = false; STATE.pageLimit = 48;
+        if (clearSearch) { STATE.q = ''; $('searchInput').value = ''; }
         render();
       }
+
+      function isVisualTab(tab) { return tab === 'poses' || tab === 'costumes' || tab === 'characters'; }
+      function isCatalogTab(tab) { return KATALOG_TABS.some(function (x) { return x.id === tab; }); }
 
       function countMap(list, extractor) {
         var map = {};
         for (var i = 0; i < list.length; i++) {
-          var val = extractor(list[i]);
-          if (Array.isArray(val)) {
-            for (var j = 0; j < val.length; j++) {
-              if (val[j]) map[val[j]] = (map[val[j]] || 0) + 1;
-            }
-          } else if (val) {
-            map[val] = (map[val] || 0) + 1;
+          var v = extractor(list[i]);
+          if (Array.isArray(v)) {
+            for (var j = 0; j < v.length; j++) if (v[j]) map[v[j]] = (map[v[j]] || 0) + 1;
+          } else if (v) {
+            map[v] = (map[v] || 0) + 1;
           }
         }
         return map;
-      }
-
-      function isVisualTab(tab) {
-        return tab === 'poses' || tab === 'costumes' || tab === 'characters';
-      }
-
-      function is目录Tab(tab) {
-        return KATALOG_TABS.some(function (t) { return t.id === tab; });
       }
 
       function baseListForTab(tab) {
@@ -1188,9 +1613,7 @@
         var terms = q.toLowerCase().trim().split(/\s+/).filter(Boolean);
         if (!terms.length) return list;
         return list.filter(function (it) {
-          for (var i = 0; i < terms.length; i++) {
-            if (it._search.indexOf(terms[i]) === -1) return false;
-          }
+          for (var i = 0; i < terms.length; i++) if (it._search.indexOf(terms[i]) === -1) return false;
           return true;
         });
       }
@@ -1198,11 +1621,9 @@
       function sortEntries(list) {
         if (STATE.sort === 'default') return list;
         var copy = list.slice();
-        if (STATE.sort === 'az') {
-          copy.sort(function (a, b) { return String(a.title || a.nama || a.id).localeCompare(String(b.title || b.nama || b.id)); });
-        } else if (STATE.sort === 'za') {
-          copy.sort(function (a, b) { return String(b.title || b.nama || b.id).localeCompare(String(a.title || a.nama || a.id)); });
-        } else if (STATE.sort === 'shuffle') {
+        if (STATE.sort === 'az') copy.sort(function (a, b) { return String(a.id || a.nama).localeCompare(String(b.id || b.nama)); });
+        else if (STATE.sort === 'za') copy.sort(function (a, b) { return String(b.id || b.nama).localeCompare(String(a.id || a.nama)); });
+        else if (STATE.sort === 'shuffle') {
           var s = STATE.shuffleSeed;
           copy.sort(function (a, b) {
             var ha = Math.sin((a._idx + 1) * 12.9898 + s) * 43758.5453;
@@ -1221,133 +1642,119 @@
           var afterSys = STATE.system ? qFiltered.filter(function (it) { return it.system === STATE.system; }) : qFiltered;
           var afterCat = STATE.category ? afterSys.filter(function (it) { return it.category === STATE.category; }) : afterSys;
           var afterAng = (STATE.tab === 'poses' && STATE.angle) ? afterCat.filter(function (it) { return it.angle === STATE.angle; }) : afterCat;
-          var afterTag = STATE.tag ? afterAng.filter(function (it) { return it.tags.indexOf(STATE.tag) !== -1; }) : afterAng;
-
+          var afterTag = STATE.tag ? afterAng.filter(function (it) { return itemTags(it).indexOf(STATE.tag) !== -1; }) : afterAng;
           var sorted = sortEntries(afterTag);
 
-          if (STATE.tab === 'poses' && STATE.pose分组) {
-            var groupMap = {};
+          if (STATE.tab === 'poses' && STATE.poseGrouped) {
             var allByGroup = {};
             for (var k = 0; k < DATA.poses.length; k++) {
               var p = DATA.poses[k];
               if (!allByGroup[p.groupId]) allByGroup[p.groupId] = [];
               allByGroup[p.groupId].push(p);
             }
+            var groupMap = {};
             var groups = [];
             for (var i = 0; i < sorted.length; i++) {
-              var 项 = sorted[i];
-              if (!groupMap[项.groupId]) {
-                var siblings = (allByGroup[项.groupId] || [项]).slice().sort(function (a, b) {
-                  var ia = ANGLE_ORDER.indexOf(a.angle);
-                  var ib = ANGLE_ORDER.indexOf(b.angle);
+              var item = sorted[i];
+              if (!groupMap[item.groupId]) {
+                var siblings = (allByGroup[item.groupId] || [item]).slice().sort(function (a, b) {
+                  var ia = ANGLE_ORDER.indexOf(a.angle), ib = ANGLE_ORDER.indexOf(b.angle);
                   return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
                 });
-                var chosen = ACTIVE_GROUP_VARIANT[项.groupId];
-                var activeItem = 项;
-                if (chosen && !STATE.angle) {
-                  var found = siblings.find(function (s) { return s._key === chosen; });
+                var chosenKey = ACTIVE_GROUP_VARIANT[item.groupId];
+                var activeItem = item;
+                if (chosenKey && !STATE.angle) {
+                  var found = siblings.find(function (s) { return s._key === chosenKey; });
                   if (found) activeItem = found;
                 }
-                groupMap[项.groupId] = {
-                  _isGroup: true,
-                  groupId: 项.groupId,
-                  variants: siblings,
-                  active: activeItem,
-                  _idx: activeItem._idx,
-                  id: activeItem.id,
-                  title: activeItem.title
+                groupMap[item.groupId] = {
+                  _isGroup: true, groupId: item.groupId, variants: siblings,
+                  active: activeItem, _idx: activeItem._idx, id: activeItem.id
                 };
-                groups.push(groupMap[项.groupId]);
+                groups.push(groupMap[item.groupId]);
               }
             }
             return {
-              entries: groups,
-              totalRawCount: sorted.length,
+              entries: groups, totalRawCount: sorted.length,
               facets: {
-                baseCount: qFiltered.length,
                 systems: countMap(qFiltered, function (x) { return x.system; }),
                 categories: countMap(afterSys, function (x) { return x.category; }),
-                angles: STATE.tab === 'poses' ? countMap(afterCat, function (x) { return x.angle; }) : {},
-                tags: countMap(afterAng, function (x) { return x.tags; })
+                angles: countMap(afterCat, function (x) { return x.angle; }),
+                tags: {}
               }
             };
           }
 
           return {
-            entries: sorted,
-            totalRawCount: sorted.length,
+            entries: sorted, totalRawCount: sorted.length,
             facets: {
-              baseCount: qFiltered.length,
               systems: countMap(qFiltered, function (x) { return x.system; }),
               categories: countMap(afterSys, function (x) { return x.category; }),
               angles: STATE.tab === 'poses' ? countMap(afterCat, function (x) { return x.angle; }) : {},
-              tags: countMap(afterAng, function (x) { return x.tags; })
+              tags: STATE.tab !== 'poses' ? countMap(afterAng, function (x) { return itemTags(x); }) : {}
             }
           };
         }
 
-        if (is目录Tab(STATE.tab)) {
-          var after主题 = STATE.subtema ? qFiltered.filter(function (it) { return it.tema === STATE.subtema; }) : qFiltered;
-          var sortedKat = sortEntries(after主题);
+        if (isCatalogTab(STATE.tab)) {
+          var afterTema = STATE.subtema ? qFiltered.filter(function (it) { return it.tema === STATE.subtema; }) : qFiltered;
+          var sortedKat = sortEntries(afterTema);
           return {
-            entries: sortedKat,
-            totalRawCount: sortedKat.length,
-            facets: {
-              baseCount: qFiltered.length,
-              temas: countMap(qFiltered, function (x) { return x.tema; })
-            }
+            entries: sortedKat, totalRawCount: sortedKat.length,
+            facets: { temas: countMap(qFiltered, function (x) { return x.tema; }) }
           };
         }
 
         var favSorted = sortEntries(qFiltered);
-        return { entries: favSorted, totalRawCount: favSorted.length, facets: { baseCount: qFiltered.length } };
+        return { entries: favSorted, totalRawCount: favSorted.length, facets: {} };
       }
 
       function renderSidebar() {
-        var libHtml = LIB_TABS.map(function (t) {
-          var count = DATA[t.id].length;
-          return '<button class="nav-item ' + (STATE.tab === t.id ? 'active' : '') + '" data-tab="' + t.id + '">' +
-            '<span class="nav-item-left"><span class="nav-seal">' + t.icon + '</span><span>' + esc(t.label) + '</span></span>' +
-            '<span class="nav-count">' + count + '</span></button>';
+        $('navWorkspace').innerHTML = WORKSPACE_TABS.map(function (tb) {
+          var cnt = tb.id === 'favorites' ? FAVORITES.size : '';
+          return '<button class="nav-item ' + (STATE.tab === tb.id ? 'active' : '') + '" data-tab="' + tb.id + '">' +
+            '<span class="nav-item-left"><span class="nav-ico">' + tb.icon + '</span><span>' + esc(t(tb.i18n)) + '</span></span>' +
+            (cnt !== '' ? '<span class="nav-count">' + cnt + '</span>' : '') + '</button>';
         }).join('');
-        $('navLibraries').innerHTML = libHtml;
 
-        var katHtml = KATALOG_TABS.map(function (t) {
-          var count = t.id === 'katalog'
+        $('navLibraries').innerHTML = LIB_TABS.map(function (tb) {
+          var cnt = tb.id === 'poses' ? (STATE.poseGrouped ? '135' : DATA.poses.length) : DATA[tb.id].length;
+          return '<button class="nav-item ' + (STATE.tab === tb.id ? 'active' : '') + '" data-tab="' + tb.id + '">' +
+            '<span class="nav-item-left"><span class="nav-ico">' + tb.icon + '</span><span>' + esc(t(tb.i18n)) + '</span></span>' +
+            '<span class="nav-count">' + cnt + '</span></button>';
+        }).join('');
+
+        $('navKatalog').innerHTML = KATALOG_TABS.map(function (tb) {
+          var cnt = tb.id === 'katalog'
             ? DATA.katalog.length
-            : DATA.katalog.filter(function (k) { return k.bucket === t.id; }).length;
-          return '<button class="nav-item ' + (STATE.tab === t.id ? 'active' : '') + '" data-tab="' + t.id + '">' +
-            '<span class="nav-item-left"><span class="nav-seal">' + t.icon + '</span><span>' + esc(t.label) + '</span></span>' +
-            '<span class="nav-count">' + count + '</span></button>';
+            : DATA.katalog.filter(function (k) { return k.bucket === tb.id; }).length;
+          return '<button class="nav-item ' + (STATE.tab === tb.id ? 'active' : '') + '" data-tab="' + tb.id + '">' +
+            '<span class="nav-item-left"><span class="nav-ico">' + tb.icon + '</span><span>' + esc(t(tb.i18n)) + '</span></span>' +
+            '<span class="nav-count">' + cnt + '</span></button>';
         }).join('');
-        $('navKatalog').innerHTML = katHtml;
-
-        $('navPersonal').innerHTML = '<button class="nav-item ' + (STATE.tab === 'favorites' ? 'active' : '') + '" data-tab="favorites">' +
-          '<span class="nav-item-left"><span class="nav-seal">藏</span><span>已收藏</span></span>' +
-          '<span class="nav-count">' + FAVORITES.size + '</span></button>';
       }
 
-      function renderFacetChips(entriesMap, activeVal, filterKey, maxVisible, isExpanded, expandKey, orderList) {
+      function renderFacetChips(entriesMap, activeVal, filterKey, maxVisible, isExpanded, expandKey, orderList, labelFn) {
         var pairs = Object.entries(entriesMap);
         if (!pairs.length) return '';
         pairs.sort(function (a, b) {
           if (orderList) {
-            var ia = orderList.indexOf(a[0]);
-            var ib = orderList.indexOf(b[0]);
+            var ia = orderList.indexOf(a[0]), ib = orderList.indexOf(b[0]);
             if (ia !== -1 || ib !== -1) return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
           }
           return b[1] - a[1];
         });
         var limit = isExpanded ? pairs.length : maxVisible;
         var visible = pairs.slice(0, limit);
-        var html = '<button class="chip ' + (!activeVal ? 'active' : '') + '" data-filter="' + filterKey + '" data-val="">全部</button>';
+        var html = '<button class="chip ' + (!activeVal ? 'active' : '') + '" data-filter="' + filterKey + '" data-val="">' + esc(t('all_label')) + '</button>';
         html += visible.map(function (p) {
+          var lbl = labelFn ? labelFn(p[0]) : p[0];
           return '<button class="chip ' + (activeVal === p[0] ? 'active' : '') + '" data-filter="' + filterKey + '" data-val="' + esc(p[0]) + '">' +
-            esc(labelZh(p[0])) + ' <span class="chip-count">' + p[1] + '</span></button>';
+            esc(lbl) + ' <span class="chip-count">' + p[1] + '</span></button>';
         }).join('');
         if (pairs.length > maxVisible) {
           html += '<button class="chip chip-more" data-expand="' + expandKey + '">' +
-            (isExpanded ? '收起 ▲' : '展开其余 ' + (pairs.length - maxVisible) + ' 项 ▼') + '</button>';
+            (isExpanded ? esc(t('show_less')) + ' ▲' : '+' + (pairs.length - maxVisible) + ' ' + esc(t('show_more')) + ' ▼') + '</button>';
         }
         return html;
       }
@@ -1355,143 +1762,211 @@
       function renderFilterPanel(facets) {
         var panel = $('filterPanel');
         var rows = [];
-
         if (isVisualTab(STATE.tab)) {
-          var sysChips = renderFacetChips(facets.systems || {}, STATE.system, 'system', 12, true, '');
-          if (sysChips) rows.push('<div class="filter-row"><div class="filter-row-label">系统</div><div class="chip-wrap">' + sysChips + '</div></div>');
+          var sysChips = renderFacetChips(facets.systems || {}, STATE.system, 'system', 10, true, '', null, displaySystem);
+          if (sysChips) rows.push('<div class="filter-row"><div class="filter-row-label">' + esc(t('sys_label')) + '</div><div class="chip-wrap">' + sysChips + '</div></div>');
 
-          var catChips = renderFacetChips(facets.categories || {}, STATE.category, 'category', 14, STATE.showAllCats, 'cats');
-          if (catChips) rows.push('<div class="filter-row"><div class="filter-row-label">类别</div><div class="chip-wrap">' + catChips + '</div></div>');
+          var catChips = renderFacetChips(facets.categories || {}, STATE.category, 'category', 10, STATE.showAllCats, 'cats', null, displayCat);
+          if (catChips) rows.push('<div class="filter-row"><div class="filter-row-label">' + esc(t('cat_label')) + '</div><div class="chip-wrap">' + catChips + '</div></div>');
 
           if (STATE.tab === 'poses') {
-            var angChips = renderFacetChips(facets.angles || {}, STATE.angle, 'angle', 10, true, '', ANGLE_ORDER);
-            if (angChips) rows.push('<div class="filter-row"><div class="filter-row-label">角度</div><div class="chip-wrap">' + angChips + '</div></div>');
+            var angChips = renderFacetChips(facets.angles || {}, STATE.angle, 'angle', 10, true, '', ANGLE_ORDER, angleLabel);
+            if (angChips) rows.push('<div class="filter-row"><div class="filter-row-label">' + esc(t('ang_label')) + '</div><div class="chip-wrap">' + angChips + '</div></div>');
+          } else {
+            var tagChips = renderFacetChips(facets.tags || {}, STATE.tag, 'tag', 14, STATE.showAllTags, 'tags');
+            if (tagChips) rows.push('<div class="filter-row"><div class="filter-row-label">' + esc(t('tag_label')) + '</div><div class="chip-wrap">' + tagChips + '</div></div>');
           }
-
-          var tagChips = renderFacetChips(facets.tags || {}, STATE.tag, 'tag', 16, STATE.showAll标签, 'tags');
-          if (tagChips) rows.push('<div class="filter-row"><div class="filter-row-label">标签</div><div class="chip-wrap">' + tagChips + '</div></div>');
-        } else if (is目录Tab(STATE.tab)) {
-          var temaChips = renderFacetChips(facets.temas || {}, STATE.subtema, 'subtema', 18, STATE.showAllCats, 'cats');
-          if (temaChips) rows.push('<div class="filter-row"><div class="filter-row-label">子主题</div><div class="chip-wrap">' + temaChips + '</div></div>');
+        } else if (isCatalogTab(STATE.tab)) {
+          var temaChips = renderFacetChips(facets.temas || {}, STATE.subtema, 'subtema', 14, STATE.showAllCats, 'cats');
+          if (temaChips) rows.push('<div class="filter-row"><div class="filter-row-label">' + esc(t('subtema_label')) + '</div><div class="chip-wrap">' + temaChips + '</div></div>');
         }
-
         panel.innerHTML = rows.join('');
-        panel.style.display = rows.length ? 'flex' : 'none';
+        panel.style.display = rows.length ? '' : 'none';
+        panel.classList.toggle('mobile-open', STATE.mobileFiltersOpen && rows.length > 0);
       }
 
       function renderActiveBar() {
         var bar = $('activeFiltersBar');
         var pills = [];
-        if (STATE.q) pills.push({ key: 'q', label: '搜索：「' + STATE.q + '」' });
-        if (STATE.system) pills.push({ key: 'system', label: '系统：' + labelZh(STATE.system) });
-        if (STATE.category) pills.push({ key: 'category', label: '类别：' + labelZh(STATE.category) });
-        if (STATE.angle) pills.push({ key: 'angle', label: '角度：' + labelZh(STATE.angle) });
-        if (STATE.tag) pills.push({ key: 'tag', label: '标签：' + STATE.tag });
-        if (STATE.subtema) pills.push({ key: 'subtema', label: '主题：' + labelZh(STATE.subtema) });
+        if (STATE.q) pills.push({ key: 'q', label: '“' + STATE.q + '”' });
+        if (STATE.system) pills.push({ key: 'system', label: displaySystem(STATE.system) });
+        if (STATE.category) pills.push({ key: 'category', label: displayCat(STATE.category) });
+        if (STATE.angle) pills.push({ key: 'angle', label: angleLabel(STATE.angle) });
+        if (STATE.tag) pills.push({ key: 'tag', label: STATE.tag });
+        if (STATE.subtema) pills.push({ key: 'subtema', label: STATE.subtema });
 
-        if (!pills.length) {
-          bar.classList.remove('show');
-          bar.innerHTML = '';
-          return;
-        }
+        $('mobileFilterBadge').textContent = pills.length ? String(pills.length) : '';
+        if (!pills.length) { bar.classList.remove('show'); bar.innerHTML = ''; return; }
         bar.classList.add('show');
-        bar.innerHTML = '<span style="font-size:11.5px;color:var(--muted);font-weight:700;letter-spacing:0.2em">当前筛选</span>' +
+        bar.innerHTML = '<span style="font-size:11.5px;color:var(--muted);font-weight:700">' + esc(t('active_filters')) + ':</span>' +
           pills.map(function (p) {
             return '<span class="active-pill">' + esc(p.label) + '<button data-clear-filter="' + p.key + '">✕</button></span>';
           }).join('') +
-          '<button class="reset-link" id="resetAllBtn">全部重置</button>';
+          '<button class="reset-link" id="resetAllBtn">' + esc(t('reset_all')) + '</button>';
       }
 
-      function isItemInKombo(项) {
-        var slots = KOMBO.slots;
-        for (var k in slots) {
-          if (slots[k] && slots[k]._key === 项._key) return true;
-        }
+      function isItemInKombo(item) {
+        for (var k in KOMBO.slots) if (KOMBO.slots[k] && KOMBO.slots[k]._key === item._key) return true;
         return false;
       }
 
       function renderVisualCard(entry, entryIdx) {
         var isGroup = !!entry._isGroup;
-        var 项 = isGroup ? entry.active : entry;
-        var imgUrl = (STATE.pose深度图 && 项.depthThumb) ? 项.depthThumb : 项.thumb;
-        var isFav = FAVORITES.has(项._key);
-        var inKombo = isItemInKombo(项);
+        var item = isGroup ? entry.active : entry;
+        var useDepth = STATE.poseDepth && item.depthThumb;
+        var imgUrl = useDepth ? item.depthThumb : item.thumb;
+        var isFav = FAVORITES.has(item._key);
+        var inKombo = isItemInKombo(item);
+        var title = itemTitle(item);
+        var sub = itemSubtitle(item);
+        var tags = itemTags(item);
 
-        var angleHtml = '';
+        var variantHtml = '';
         if (isGroup && entry.variants.length > 1) {
-          angleHtml = '<div class="angle-strip">' + entry.variants.map(function (v) {
-            var lbl = v.angle ? labelZh(v.angle) : '视角';
-            return '<button class="angle-pill ' + (v._key === 项._key ? 'active' : '') + '" data-group-id="' + esc(entry.groupId) + '" data-variant-key="' + esc(v._key) + '">' + esc(lbl) + '</button>';
+          variantHtml = '<div class="variant-strip">' + entry.variants.map(function (v) {
+            var vImg = (STATE.poseDepth && v.depthThumb) ? v.depthThumb : v.thumb;
+            return '<button class="variant-thumb-btn ' + (v._key === item._key ? 'active' : '') + '" data-group-id="' + esc(entry.groupId) + '" data-variant-key="' + esc(v._key) + '" title="' + esc(angleLabel(v.angle)) + '">' +
+              '<img class="variant-thumb-img ' + (useDepth ? 'depth-bg' : '') + '" loading="lazy" referrerpolicy="no-referrer" src="' + esc(vImg) + '" alt="">' +
+              '<span class="variant-thumb-lbl">' + esc(angleLabel(v.angle)) + '</span>' +
+            '</button>';
           }).join('') + '</div>';
         }
 
-        var tagsPreview = 项.tags.slice(0, 3).map(function (t) {
-          return '<span class="meta-tag">' + esc(t) + '</span>';
-        }).join('');
-
         return '<article class="card ' + (inKombo ? 'in-kombo' : '') + '" data-entry-idx="' + entryIdx + '">' +
-          (inKombo ? '<span class="card-stamp">已选</span>' : '') +
-          '<div class="card-media" data-open-lb="' + entryIdx + '">' +
-            (imgUrl ? '<img loading="lazy" src="' + esc(imgUrl) + '" alt="' + esc(项.title) + '"><div class="img-fallback" style="display:none">图片加载失败</div>' : '<div class="img-fallback">无预览</div>') +
-            '<div class="card-overlay-top">' +
-              '<span class="id-badge">' + esc(项.id) + '</span>' +
-              '<button class="fav-btn ' + (isFav ? 'saved' : '') + '" data-fav-key="' + esc(项._key) + '" title="收藏">' + (isFav ? '♥' : '♡') + '</button>' +
+          '<div class="card-head-bar">' +
+            '<div class="card-head-left">' +
+              '<span class="id-badge">' + esc(item.shortId) + '</span>' +
+              (item.angle ? '<span class="angle-chip-top">' + esc(angleLabel(item.angle)) + '</span>' : '') +
             '</div>' +
+            '<button class="fav-btn ' + (isFav ? 'saved' : '') + '" data-fav-key="' + esc(item._key) + '" title="' + esc(t('save_fav')) + '">' + (isFav ? '♥' : '♡') + '</button>' +
+          '</div>' +
+          '<div class="card-media ' + (useDepth ? 'depth-bg' : '') + '" data-open-lb="' + entryIdx + '">' +
+            (inKombo ? '<span class="selected-pill">' + esc(t('in_studio')) + '</span>' : '') +
+            (imgUrl ? '<img loading="lazy" referrerpolicy="no-referrer" src="' + esc(imgUrl) + '" alt="' + esc(title) + '"><div class="img-fallback" style="display:none">Image unavailable</div>' : '<div class="img-fallback">No preview</div>') +
           '</div>' +
           '<div class="card-body">' +
-            '<div class="card-index">图版 ' + String(entryIdx + 1).padStart(3, '0') + '</div>' +
-            '<div class="card-title">' + esc(项.title) + '</div>' +
+            '<div class="card-title">' + esc(title) + '</div>' +
+            (sub ? '<div class="card-subtitle">' + esc(sub) + '</div>' : '') +
             '<div class="card-meta">' +
-              (项.category ? '<span class="meta-tag">' + esc(labelZh(项.category)) + '</span>' : '') +
-              (项.angle && (!isGroup || entry.variants.length <= 1) ? '<span class="meta-tag">' + esc(labelZh(项.angle)) + '</span>' : '') +
-              tagsPreview +
+              (item.category ? '<span class="meta-tag">' + esc(displayCat(item.category)) + '</span>' : '') +
+              tags.slice(0, 2).map(function (tg) { return '<span class="meta-tag">' + esc(tg) + '</span>'; }).join('') +
             '</div>' +
-            angleHtml +
+            variantHtml +
             '<div class="card-actions">' +
-              '<button class="card-btn ' + (inKombo ? 'added' : '') + '" data-add-kombo="' + esc(项._key) + '">' + (inKombo ? '已在组合中' : '加入组合') + '</button>' +
-              '<button class="card-btn" style="flex:0 0 44px" data-open-lb="' + entryIdx + '" title="查看详情">详情</button>' +
+              '<button class="card-btn ' + (inKombo ? 'added' : '') + '" data-add-kombo="' + esc(item._key) + '">' + esc(inKombo ? t('in_studio') : t('add_studio')) + '</button>' +
+              '<button class="card-btn" style="flex:0 0 64px" data-open-lb="' + entryIdx + '">' + esc(t('inspect')) + '</button>' +
             '</div>' +
           '</div>' +
         '</article>';
       }
 
-      function render目录Card(项) {
-        var isFav = FAVORITES.has(项._key);
-        var inKombo = isItemInKombo(项);
+      function renderCatalogCard(item) {
+        var isFav = FAVORITES.has(item._key);
+        var inKombo = isItemInKombo(item);
         return '<article class="card kcard ' + (inKombo ? 'in-kombo' : '') + '">' +
           '<div class="kcard-head">' +
-            '<span class="kcard-tema">' + esc(labelZh(项.tema)) + '</span>' +
-            '<button class="fav-btn ' + (isFav ? 'saved' : '') + '" data-fav-key="' + esc(项._key) + '">' + (isFav ? '♥' : '♡') + '</button>' +
+            '<span class="kcard-tema">' + esc(item.tema) + '</span>' +
+            '<button class="fav-btn ' + (isFav ? 'saved' : '') + '" data-fav-key="' + esc(item._key) + '">' + (isFav ? '♥' : '♡') + '</button>' +
           '</div>' +
-          '<div class="kcard-title">' + esc(项.nama) + '</div>' +
-          '<div class="kcard-isi">' + esc(项.isi) + '</div>' +
-          (项.sumber ? '<div class="kcard-sumber">来源 · ' + esc(项.sumber) + '</div>' : '') +
+          '<div class="kcard-title">' + esc(item.nama) + '</div>' +
+          '<div class="kcard-isi">' + esc(item.isi) + '</div>' +
+          (item.sumber ? '<div class="kcard-sumber">' + esc(item.id) + ' · ' + esc(item.sumber) + '</div>' : '') +
           '<div class="card-actions">' +
-            '<button class="card-btn ' + (inKombo ? 'added' : '') + '" data-add-kombo="' + esc(项._key) + '">' + (inKombo ? '已在组合中' : '放入槽位') + '</button>' +
-            '<button class="card-btn" data-copy-kat="' + esc(项._key) + '">复制条目</button>' +
+            '<button class="card-btn ' + (inKombo ? 'added' : '') + '" data-add-kombo="' + esc(item._key) + '">' + esc(inKombo ? t('in_studio') : t('add_studio')) + '</button>' +
+            '<button class="card-btn" data-copy-kat="' + esc(item._key) + '">' + esc(t('copy_directive')) + '</button>' +
+          '</div>' +
+        '</article>';
+      }
+
+      function renderOverview() {
+        var poseGroups = new Set(DATA.poses.map(function (p) { return p.groupId; })).size;
+        var featPoses = DATA.poses.filter(function (p) { return p.angle === 'Front'; }).slice(0, 4);
+        var featCostumes = DATA.costumes.slice(0, 4);
+        var featChars = DATA.characters.slice(0, 3);
+
+        $('overviewSection').innerHTML =
+          '<div class="overview-wrap">' +
+            '<div class="hero-banner">' +
+              '<div>' +
+                '<h2 class="hero-title">' + esc(t('hero_title')) + '</h2>' +
+                '<p class="hero-desc">' + esc(t('hero_desc')) + '</p>' +
+              '</div>' +
+              '<div style="display:flex;gap:10px;flex-wrap:wrap">' +
+                '<button class="btn-primary" id="ovOpenStudioBtn">' + esc(t('hero_cta')) + '</button>' +
+                '<button class="btn-ghost" id="ovRandomBtn">' + esc(t('roll_random')) + '</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="stats-grid">' +
+              '<div class="stat-card" data-jump-tab="poses"><div class="stat-label">' + esc(t('tab_poses')) + '</div><div class="stat-num">' + poseGroups + '</div><div class="stat-sub">' + DATA.poses.length + ' multi-angle refs</div></div>' +
+              '<div class="stat-card" data-jump-tab="costumes"><div class="stat-label">' + esc(t('tab_costumes')) + '</div><div class="stat-num">' + DATA.costumes.length + '</div><div class="stat-sub">Studio &amp; resort ensembles</div></div>' +
+              '<div class="stat-card" data-jump-tab="characters"><div class="stat-label">' + esc(t('tab_characters')) + '</div><div class="stat-num">' + DATA.characters.length + '</div><div class="stat-sub">Three-view character sheets</div></div>' +
+              '<div class="stat-card" data-jump-tab="katalog"><div class="stat-label">' + esc(t('tab_katalog')) + '</div><div class="stat-num">' + DATA.katalog.length + '</div><div class="stat-sub">Curated modeling cues</div></div>' +
+            '</div>' +
+            '<div>' +
+              '<div class="ov-section-head"><h3 class="ov-section-title">' + esc(t('feat_poses')) + '</h3><button class="ov-link" data-jump-tab="poses">' + esc(t('view_all')) + '</button></div>' +
+              '<div class="gallery-grid">' + featPoses.map(function (p, i) { return renderOverviewThumbCard(p, 'poses', i); }).join('') + '</div>' +
+            '</div>' +
+            '<div>' +
+              '<div class="ov-section-head"><h3 class="ov-section-title">' + esc(t('feat_wardrobe')) + '</h3><button class="ov-link" data-jump-tab="costumes">' + esc(t('view_all')) + '</button></div>' +
+              '<div class="gallery-grid">' + featCostumes.map(function (c, i) { return renderOverviewThumbCard(c, 'costumes', i); }).join('') + '</div>' +
+            '</div>' +
+            '<div>' +
+              '<div class="ov-section-head"><h3 class="ov-section-title">' + esc(t('feat_sheets')) + '</h3><button class="ov-link" data-jump-tab="characters">' + esc(t('view_all')) + '</button></div>' +
+              '<div class="gallery-grid wide-cards">' + featChars.map(function (ch, i) { return renderOverviewThumbCard(ch, 'characters', i); }).join('') + '</div>' +
+            '</div>' +
+          '</div>';
+      }
+
+      function renderOverviewThumbCard(item, targetTab) {
+        return '<article class="card">' +
+          '<div class="card-head-bar"><span class="id-badge">' + esc(item.shortId) + '</span><span class="angle-chip-top">' + esc(displayCat(item.category)) + '</span></div>' +
+          '<div class="card-media" data-jump-tab="' + targetTab + '" style="cursor:pointer">' +
+            '<img loading="lazy" referrerpolicy="no-referrer" src="' + esc(item.thumb) + '" alt="' + esc(itemTitle(item)) + '">' +
+          '</div>' +
+          '<div class="card-body">' +
+            '<div class="card-title">' + esc(itemTitle(item)) + '</div>' +
+            (itemSubtitle(item) ? '<div class="card-subtitle">' + esc(itemSubtitle(item)) + '</div>' : '') +
+            '<div class="card-actions"><button class="card-btn" data-add-kombo="' + esc(item._key) + '">' + esc(t('add_studio')) + '</button></div>' +
           '</div>' +
         '</article>';
       }
 
       function render() {
+        applyThemeAndLang();
         syncHash();
         renderSidebar();
 
-        var allTabs = LIB_TABS.concat(KATALOG_TABS).concat([{ id: 'favorites', label: '已收藏' }]);
-        var tabObj = allTabs.find(function (t) { return t.id === STATE.tab; }) || LIB_TABS[0];
-        $('viewTitle').textContent = tabObj.label;
+        var allTabs = WORKSPACE_TABS.concat(LIB_TABS).concat(KATALOG_TABS);
+        var tabObj = allTabs.find(function (x) { return x.id === STATE.tab; }) || LIB_TABS[0];
+        $('viewTitle').textContent = t(tabObj.i18n);
 
         $('clearSearchBtn').classList.toggle('show', !!STATE.q);
         $('searchKbd').style.display = STATE.q ? 'none' : 'block';
-        $('poseViewToggle').style.display = STATE.tab === 'poses' ? 'inline-flex' : 'none';
-        $('poseMediaToggle').style.display = (STATE.tab === 'poses' && DATA.has深度图) ? 'inline-flex' : 'none';
+        $('poseSubbar').style.display = STATE.tab === 'poses' ? 'flex' : 'none';
+        $('poseMediaToggle').style.display = (STATE.tab === 'poses' && DATA.hasDepth) ? 'inline-flex' : 'none';
+        $('mobileFilterBtn').style.display = (STATE.tab === 'overview' || STATE.tab === 'favorites') ? 'none' : '';
 
         document.querySelectorAll('[data-pose-mode]').forEach(function (b) {
-          b.classList.toggle('active', b.dataset.poseMode === (STATE.pose分组 ? 'grouped' : 'single'));
+          b.classList.toggle('active', b.dataset.poseMode === (STATE.poseGrouped ? 'grouped' : 'single'));
         });
         document.querySelectorAll('[data-pose-media]').forEach(function (b) {
-          b.classList.toggle('active', b.dataset.poseMedia === (STATE.pose深度图 ? 'depth' : 'white'));
+          b.classList.toggle('active', b.dataset.poseMedia === (STATE.poseDepth ? 'depth' : 'white'));
         });
+
+        if (STATE.tab === 'overview') {
+          $('filterPanel').style.display = 'none';
+          $('activeFiltersBar').classList.remove('show');
+          $('overviewSection').style.display = 'block';
+          $('galleryGrid').style.display = 'none';
+          $('emptyState').classList.remove('show');
+          $('loadMoreWrap').style.display = 'none';
+          $('resultCount').textContent = (DATA.poses.length + DATA.costumes.length + DATA.characters.length + DATA.katalog.length) + ' refs';
+          renderOverview();
+          return;
+        }
+
+        $('overviewSection').style.display = 'none';
+        $('galleryGrid').style.display = 'grid';
 
         var built = buildDisplayEntries();
         renderFilterPanel(built.facets);
@@ -1501,10 +1976,17 @@
         var totalCount = built.entries.length;
         var visible = built.entries.slice(0, STATE.pageLimit);
 
-        $('resultCount').innerHTML = '共 <b>' + totalCount + '</b> 项' + (STATE.tab === 'poses' && STATE.pose分组 && built.totalRawCount !== totalCount ? '（' + built.totalRawCount + ' 个视角）' : '');
+        if (STATE.tab === 'poses' && STATE.poseGrouped && built.totalRawCount !== totalCount) {
+          $('resultCount').innerHTML = '<b>' + totalCount + '</b> / ' + built.totalRawCount;
+        } else {
+          $('resultCount').innerHTML = '<b>' + totalCount + '</b>';
+        }
 
         var grid = $('galleryGrid');
-        grid.className = 'gallery-grid' + (STATE.compact ? ' compact' : '') + (STATE.tab === 'characters' ? ' wide-cards' : '') + (is目录Tab(STATE.tab) ? ' katalog-cards' : '');
+        grid.className = 'gallery-grid' +
+          (STATE.compact ? ' compact' : '') +
+          (STATE.tab === 'characters' ? ' wide-cards' : '') +
+          (isCatalogTab(STATE.tab) ? ' katalog-cards' : '');
 
         if (!visible.length) {
           grid.innerHTML = '';
@@ -1516,224 +1998,292 @@
         $('emptyState').classList.remove('show');
         grid.innerHTML = visible.map(function (entry, idx) {
           if (entry._isGroup || isVisualTab(entry._kind)) return renderVisualCard(entry, idx);
-          return render目录Card(entry);
+          return renderCatalogCard(entry);
         }).join('');
 
         var remaining = totalCount - visible.length;
         if (remaining > 0) {
           $('loadMoreWrap').style.display = 'flex';
-          $('loadMoreBtn').textContent = '继续加载 ' + Math.min(48, remaining) + ' 项（还剩 ' + remaining + ' 项）';
+          $('loadMoreBtn').textContent = t('load_more', { n: Math.min(48, remaining), r: remaining });
         } else {
           $('loadMoreWrap').style.display = 'none';
         }
       }
 
-      function getKomboSlotForItem(项) {
-        if (项._kind === 'poses') return 'pose';
-        if (项._kind === 'costumes') return 'costume';
-        if (项._kind === 'characters') return 'character';
-        return 项.bucket || 'tema';
+      function getKomboSlotForItem(item) {
+        if (item._kind === 'poses') return 'pose';
+        if (item._kind === 'costumes') return 'costume';
+        if (item._kind === 'characters') return 'character';
+        return item.bucket || 'tema';
       }
 
       function buildKomboPrompt() {
         var s = KOMBO.slots;
-        var clean = function (t) { return String(t || '').replace(/bra and briefs|lingerie|sexy|hot|spicy|sultry|nude|naked|erotic|breasts pressed|duck sit/gi, '').replace(/\s+/g, ' ').trim(); };
-        var lines = ['请根据提供的参考图，生成一张完整的真实人物照片：'];
-        lines.push('• 人物：保持参考图人物的脸型、五官、发型和发色一致，肤色统一，皮肤真实自然。');
-        if (s.character) lines.push('• 角色参考：' + clean(s.character.title) + '（编号 ' + s.character.id + '），只参考服装与整体造型。');
-        lines.push('• 场景：普通卧室，温暖的窗边光，带生活气息的道具为动作提供理由，随手拍的真实感。');
-        if (s.pose) lines.push('• 姿势：按照姿势参考图摆姿势（编号 ' + s.pose.id + (s.pose.angle ? '，' + s.pose.angle : '') + '），侧身或侧坐构图优先，腰线拉成柔和曲线，脖颈拉长，下巴微收，目光看向镜头，嘴唇微张。');
-        if (s.costume) lines.push('• 服装：穿上服装参考图的整套服装和配饰（编号 ' + s.costume.id + '），每件单品的颜色、款式、面料与配饰都以参考图为准，保留丝袜层，浅色平衡。');
-        if (s.mimik) lines.push('• 表情：眼神带一点挑逗感，嘴唇微张，头微微倾斜，目光直接看向镜头。');
-        if (s.body) lines.push('• 身体线条：腰线收紧，髋部向一侧轻送，肩膀与髋部轻轻反向转动，背线拉长。');
-        if (s.hair) lines.push('• 发型：发丝自然蓬松，带一点凌乱感，几缕碎发落在脸侧。');
-        if (s.mood) lines.push('• 光线氛围：温暖柔和的侧光，皮肤带自然光泽，画面有呼吸感。');
-        if (s.angle) lines.push('• 镜头：三分之四角度或侧面构图，人物占画面主体，比例协调。');
-        if (s.bumbu) lines.push('• 造型细节：高级时装造型，线条强烈而挺拔，姿态自信舒展。');
-        lines.push('• 风格：写实商业摄影级质感，85mm 人像镜头，自然柔和光影，真实肌肤纹理与织物细节，竖版构图。');
-        lines.push('画面中没有任何文字、标志或水印。');
-        return lines.join('\n');
+        var fmt = $('wbPromptFormat').value || 'natural';
+        var lang = $('wbPromptLang').value || 'en';
+        var idMode = $('wbIdentityMode').value || 'keep';
+
+        var charDesc = s.character ? sanitizeModelingText((s.character.raw.title_en || s.character.raw.title || s.character.raw.name_en) + ' (Ref ' + s.character.shortId + ')') : '';
+        var costDesc = s.costume ? sanitizeModelingText((s.costume.raw.name_en || s.costume.raw.name) + ' (Ref ' + s.costume.shortId + ')') : '';
+        var poseDesc = s.pose ? sanitizeModelingText((s.pose.raw.name_en || s.pose.raw.name) + ', ' + (s.pose.angle || '') + ' (Ref ' + s.pose.shortId + ')') : '';
+
+        if (fmt === 'json') {
+          var spec = {
+            identity_mode: idMode === 'keep' ? 'preserve_reference_subject' : 'minimalist_display_figure',
+            subject_sheet: charDesc || null,
+            wardrobe: costDesc || null,
+            pose_reference: poseDesc || null,
+            scene_theme: s.tema ? { name: s.tema.nama, direction: s.tema.isi } : null,
+            pose_mechanics: s.bumbu ? { name: s.bumbu.nama, direction: s.bumbu.isi } : null,
+            body_line: s.body ? { name: s.body.nama, direction: s.body.isi } : null,
+            expression: s.mimik ? { name: s.mimik.nama, direction: s.mimik.isi } : null,
+            hair_styling: s.hair ? { name: s.hair.nama, direction: s.hair.isi } : null,
+            camera_framing: s.angle ? { name: s.angle.nama, direction: s.angle.isi } : null,
+            atmosphere: s.mood ? { name: s.mood.nama, direction: s.mood.isi } : null,
+            photography: '85mm portrait prime, photorealistic editorial lighting, authentic skin and fabric texture, zero text or watermark'
+          };
+          return JSON.stringify(spec, null, 2);
+        }
+
+        if (lang === 'zh') {
+          var zhLines = [
+            idMode === 'keep'
+              ? '请根据提供的参考图生成一张写实高级时装画报人像照片：'
+              : '请根据提供的参考图生成一张完整的高级时装无脸穿搭展示图：',
+            idMode === 'keep'
+              ? '• 人物神韵：严格保持参考人像的脸型、五官比例与自然真实肌肤纹理。'
+              : '• 展示形态：保持无五官极简展示面容，肤色自然统一，聚焦服装剪裁与人体线条。'
+          ];
+          if (charDesc) zhLines.push('• 角色造型卡：参考 ' + sanitizeModelingText(s.character.raw.title || s.character.raw.title_en) + ' 的整体风格与配色细节。');
+          if (costDesc) zhLines.push('• 服装穿搭：严格还原 ' + sanitizeModelingText(s.costume.raw.name || s.costume.raw.name_en) + ' 的版型剪裁、面料质感与配饰细节。');
+          if (poseDesc) zhLines.push('• 动作参考：按照 ' + sanitizeModelingText(s.pose.raw.name || s.pose.raw.name_en) + '（' + angleLabel(s.pose.angle) + '）摆姿，体态自然协调。');
+          if (s.tema) zhLines.push('• 场景主题：' + s.tema.nama + ' — ' + s.tema.isi);
+          if (s.bumbu) zhLines.push('• 姿态力学：' + s.bumbu.isi);
+          if (s.body) zhLines.push('• 体态线条：' + s.body.isi);
+          if (s.mimik) zhLines.push('• 面部神态：' + s.mimik.isi);
+          if (s.hair) zhLines.push('• 发型处理：' + s.hair.isi);
+          if (s.angle) zhLines.push('• 镜头构图：' + s.angle.isi);
+          if (s.mood) zhLines.push('• 光影氛围：' + s.mood.isi);
+          zhLines.push('• 摄影规格：85mm 人像定焦镜头，写实商业时装摄影光影，细腻织物纹理与真实皮肤细节，画面无任何文字、标志或水印。');
+          return fmt === 'structured' ? zhLines.join('\n') : zhLines.slice(1).map(function (l) { return l.replace(/^•\s*[^：]+：/, ''); }).join(' ');
+        }
+
+        var parts = [];
+        parts.push(idMode === 'keep'
+          ? '• Subject & Identity: Photorealistic high-fashion editorial portrait preserving consistent facial features, bone structure, and natural skin texture from the subject reference.'
+          : '• Display Presentation: Full-body editorial lookbook presentation with a minimalist featureless display face and uniform natural skin finish, focusing cleanly on silhouette and garment drape.');
+        if (charDesc) parts.push('• Lookbook Ensemble: Styled following character lookbook sheet ' + charDesc + ', matching overall silhouette, layered pieces, and accessories.');
+        if (costDesc) parts.push('• Wardrobe Styling: Dressed in ' + costDesc + ', preserving exact tailoring, fabric weave, color harmony, and footwear details.');
+        if (poseDesc) parts.push('• Reference Pose: Adopting the posture geometry and proportion of ' + poseDesc + ', translated into natural human anatomy.');
+        if (s.tema) parts.push('• Scene & Concept: ' + s.tema.nama + ' — ' + s.tema.isi);
+        if (s.bumbu) parts.push('• Pose Mechanics: ' + s.bumbu.isi);
+        if (s.body) parts.push('• Body Line: ' + s.body.isi);
+        if (s.mimik) parts.push('• Expression & Gaze: ' + s.mimik.isi);
+        if (s.hair) parts.push('• Hair Styling: ' + s.hair.isi);
+        if (s.angle) parts.push('• Camera Framing: ' + s.angle.isi);
+        if (s.mood) parts.push('• Lighting & Atmosphere: ' + s.mood.isi);
+        parts.push('• Technical Finish: Shot on 85mm portrait lens, soft directional editorial lighting, crisp fabric and natural skin detail, balanced composition, zero text or watermarks.');
+
+        if (fmt === 'structured') {
+          return 'EDITORIAL MODELING BRIEF\n' + parts.join('\n');
+        }
+        return parts.map(function (p) { return p.replace(/^•\s*[^:]+:\s*/, ''); }).join(' ');
       }
 
       function renderWorkbench() {
-        var summaryHtml = KOMBO_SLOTS.slice(0, 6).map(function (sl) {
-          var 项 = KOMBO.slots[sl.key];
-          var txt = 项 ? (项.title || 项.nama) : '';
-          return '<span class="wb-chip ' + (项 ? 'filled' : '') + '">' + esc(sl.label) + ' · ' + esc(项 ? txt : '未选') + '</span>';
-        }).join('');
-        var extraFilled = KOMBO_SLOTS.slice(6).filter(function (sl) { return !!KOMBO.slots[sl.key]; }).length;
-        if (extraFilled) summaryHtml += '<span class="wb-chip filled">+' + extraFilled + ' 个槽位</span>';
-        $('wbSummary').innerHTML = summaryHtml;
+        var slotLabels = t('slot_labels');
+        var filledTotal = KOMBO_SLOTS.filter(function (sl) { return !!KOMBO.slots[sl.key]; }).length;
+        $('sidebarStudioCount').textContent = t('slots_active', { n: filledTotal });
 
-        $('toggleWorkbenchBtn').textContent = STATE.workbenchOpen ? '关闭工作室 ▼' : '组合工作室 ▲';
+        var visualChips = ['character', 'costume', 'pose'].map(function (key) {
+          var item = KOMBO.slots[key];
+          var lbl = slotLabels[key];
+          var txt = item ? (item._kind === 'katalog' ? item.nama : itemTitle(item)) : t('slot_empty');
+          var thumb = item && item.thumb ? '<img referrerpolicy="no-referrer" src="' + esc(item.thumb) + '" alt="">' : '';
+          return '<span class="wb-visual-pill ' + (item ? 'filled' : '') + '">' + thumb + '<span>' + esc(lbl) + ': ' + esc(txt) + '</span></span>';
+        }).join('');
+
+        var modCount = ['tema', 'mimik', 'body', 'mood', 'hair', 'angle', 'bumbu'].filter(function (k) { return !!KOMBO.slots[k]; }).length;
+        $('wbSummary').innerHTML = visualChips + '<span class="wb-mod-pill">' + esc(t('mods_active', { n: modCount })) + '</span>';
+
+        $('toggleWorkbenchBtn').textContent = STATE.workbenchOpen ? t('studio_close') : t('studio_open');
         $('workbenchCard').classList.toggle('open', STATE.workbenchOpen);
 
         $('wbSlots').innerHTML = KOMBO_SLOTS.map(function (sl) {
-          var 项 = KOMBO.slots[sl.key];
+          var item = KOMBO.slots[sl.key];
           var locked = KOMBO.locks[sl.key];
-          var thumb = 项 && 项.thumb ? '<img class="slot-thumb" src="' + esc(项.thumb) + '" alt="">' : '';
-          var body = 项
-            ? '<div class="slot-content">' + thumb + '<div class="slot-val">' + esc(项.title || 项.nama) + '</div></div>'
-            : '<div class="slot-content"><span class="slot-empty">未选择</span></div>';
-          return '<div class="slot-box ' + (locked ? 'locked' : '') + '">' +
-            '<div class="slot-head"><span>' + esc(sl.label) + '</span><div class="slot-controls">' +
-              '<button class="slot-mini-btn" data-lock-slot="' + sl.key + '" title="锁定或解锁此槽位">' + (locked ? '已锁' : '锁定') + '</button>' +
-              (项 ? '<button class="slot-mini-btn" data-clear-slot="' + sl.key + '" title="删除">✕</button>' : '') +
-            '</div></div>' +
-            body +
-          '</div>';
+          var thumb = item && item.thumb ? '<img class="slot-thumb" referrerpolicy="no-referrer" src="' + esc(item.thumb) + '" alt="">' : '';
+          var valTxt = item ? (item._kind === 'katalog' ? item.nama : itemTitle(item)) : '';
+          var body = item
+            ? '<div class="slot-content">' + thumb + '<div class="slot-val">' + esc(valTxt) + '</div></div>'
+            : '<div class="slot-content"><span class="slot-empty">' + esc(t('slot_empty')) + '</span></div>';
+          return '<div class="slot-box ' + (item ? 'filled ' : '') + (locked ? 'locked' : '') + '">' +
+            '<div class="slot-head"><span class="slot-title">' + esc(slotLabels[sl.key]) + '</span><div class="slot-controls">' +
+              '<button class="slot-mini-btn" data-roll-slot="' + sl.key + '" title="Randomize">🎲</button>' +
+              '<button class="slot-mini-btn" data-lock-slot="' + sl.key + '" title="Lock">' + (locked ? '🔒' : '🔓') + '</button>' +
+              (item ? '<button class="slot-mini-btn" data-clear-slot="' + sl.key + '" title="Clear">✕</button>' : '') +
+            '</div></div>' + body + '</div>';
         }).join('');
 
+        var refChips = ['character', 'costume', 'pose'].filter(function (k) { return !!KOMBO.slots[k]; }).map(function (k) {
+          var it = KOMBO.slots[k];
+          return '<span class="wb-ref-chip"><img referrerpolicy="no-referrer" src="' + esc(it.thumb) + '" alt="">' + esc(slotLabels[k] + ': ' + it.shortId) + '</span>';
+        }).join('');
+        $('wbRefStrip').innerHTML = refChips;
         $('wbPromptText').value = buildKomboPrompt();
       }
 
-      function pickRandom(arr) {
-        if (!arr || !arr.length) return null;
-        return arr[Math.floor(Math.random() * arr.length)];
-      }
+      function pickRandom(arr) { return (arr && arr.length) ? arr[Math.floor(Math.random() * arr.length)] : null; }
 
-      function find目录Match(entry, bucket) {
-        if (!entry) return null;
-        var found = DATA.katalog.find(function (k) { return k.nama === entry.nama && k.tema === entry.tema; });
-        if (found) return found;
-        return {
-          _key: 'mcp:' + bucket + ':' + (entry.nama || ''),
-          _kind: 'katalog',
-          bucket: bucket,
-          tema: entry.tema || bucket,
-          nama: entry.nama || '',
-          isi: entry.isi || entry.nama || '',
-          sumber: entry.sumber || 'MCP'
-        };
-      }
-
-      async function rollRandomKombo(openDrawer) {
-        var btn = $('rollKomboBtn');
-        var btn2 = $('wbRollUnlockedBtn');
-        btn.disabled = true; btn2.disabled = true;
-        if (!btn._label) btn._label = btn.innerHTML;
-        btn.textContent = '组合中…';
-
-        var mcpData = null;
-        try {
-          var r = await fetch('/mcp', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'random_kombo', arguments: {} } })
-          });
-          if (r.ok) {
-            var j = await r.json();
-            if (j && j.result && j.result.structuredContent) mcpData = j.result.structuredContent;
-          }
-        } catch (err) {}
-
-        if (!KOMBO.locks.character) KOMBO.slots.character = mcpData ? (mcpData.character ? DATA.characters.find(function(c){return c.id===mcpData.character.id;}) || null : null) : null;
-        if (!KOMBO.locks.pose) KOMBO.slots.pose = mcpData && mcpData.library_pose ? DATA.poses.find(function(c){return c.id===mcpData.library_pose.id;}) || pickRandom(DATA.poses) : pickRandom(DATA.poses);
-        if (!KOMBO.locks.costume) {
-          var matchedCostume = mcpData && mcpData.costume && mcpData.costume.id
-            ? DATA.costumes.find(function (c) { return c.id === mcpData.costume.id; })
-            : null;
-          KOMBO.slots.costume = mcpData ? matchedCostume : pickRandom(DATA.costumes);
+      function rollSingleSlot(slotKey) {
+        if (slotKey === 'pose') {
+          var solo = DATA.poses.filter(function (p) { return p.id.indexOf('pair') !== 0; });
+          KOMBO.slots.pose = pickRandom(solo.length ? solo : DATA.poses);
+        } else if (slotKey === 'costume') {
+          KOMBO.slots.costume = pickRandom(DATA.costumes);
+        } else if (slotKey === 'character') {
+          KOMBO.slots.character = pickRandom(DATA.characters);
+        } else {
+          var pool = DATA.katalog.filter(function (k) { return k.bucket === slotKey; });
+          KOMBO.slots[slotKey] = pickRandom(pool.length ? pool : DATA.katalog);
         }
+        renderWorkbench();
+        render();
+      }
 
-        var katBuckets = ['tema', 'mimik', 'body', 'mood', 'hair', 'angle', 'bumbu'];
-        katBuckets.forEach(function (b) {
+      function rollRandomKombo(openDrawer) {
+        if (!KOMBO.locks.character) KOMBO.slots.character = pickRandom(DATA.characters);
+        if (!KOMBO.locks.costume) KOMBO.slots.costume = pickRandom(DATA.costumes);
+        if (!KOMBO.locks.pose) {
+          var solo = DATA.poses.filter(function (p) { return p.id.indexOf('pair') !== 0; });
+          KOMBO.slots.pose = pickRandom(solo.length ? solo : DATA.poses);
+        }
+        ['tema', 'mimik', 'body', 'mood', 'hair', 'angle', 'bumbu'].forEach(function (b) {
           if (KOMBO.locks[b]) return;
-          if (mcpData && mcpData[b]) {
-            KOMBO.slots[b] = find目录Match(mcpData[b], b);
-          } else {
-            var pool = DATA.katalog.filter(function (k) { return k.bucket === b; });
-            KOMBO.slots[b] = pickRandom(pool);
-          }
+          var pool = DATA.katalog.filter(function (k) { return k.bucket === b; });
+          KOMBO.slots[b] = pickRandom(pool.length ? pool : DATA.katalog);
         });
-
         if (openDrawer) STATE.workbenchOpen = true;
         renderWorkbench();
         render();
-        btn.disabled = false; btn2.disabled = false;
-        btn.innerHTML = btn._label || '随机组合';
-        toast('新组合已就绪！');
+        toast(t('toast_rolled'));
+      }
+
+      function applyZoomTransform() {
+        var img = $('lbImgWrap').querySelector('img');
+        if (!img) return;
+        img.style.transform = 'translate(' + LB_PAN.x + 'px, ' + LB_PAN.y + 'px) scale(' + LB_ZOOM + ')';
+        $('lbZoomReset').textContent = Math.round(LB_ZOOM * 100) + '%';
+      }
+
+      function resetZoom() {
+        LB_ZOOM = 1; LB_PAN.x = 0; LB_PAN.y = 0;
+        applyZoomTransform();
       }
 
       function openLightbox(entryIdx) {
         if (entryIdx < 0 || entryIdx >= LAST_RENDERED_ENTRIES.length) return;
         var entry = LAST_RENDERED_ENTRIES[entryIdx];
-        if (!entry) return;
-        if (!entry._isGroup && !isVisualTab(entry._kind)) return;
+        if (!entry || (!entry._isGroup && !isVisualTab(entry._kind))) return;
         LB_INDEX = entryIdx;
-        var isGroup = !!entry._isGroup;
-        var 项 = isGroup ? entry.active : entry;
-        var imgUrl = (STATE.pose深度图 && 项.depthFull) ? 项.depthFull : (项.full || 项.thumb);
+        resetZoom();
 
-        $('lbId').textContent = 项.id;
-        $('lbTitle').textContent = 项.title;
+        var isGroup = !!entry._isGroup;
+        var item = isGroup ? entry.active : entry;
+        var hasDepthItem = !!(item.depthFull || item.depthThumb);
+        var useDepth = STATE.poseDepth && hasDepthItem;
+        var imgUrl = useDepth ? (item.depthFull || item.depthThumb) : (item.full || item.thumb);
+
+        $('lbMediaBox').classList.toggle('depth-bg', useDepth);
+        $('lbMediaSwitch').style.display = hasDepthItem ? 'inline-flex' : 'none';
+        document.querySelectorAll('[data-lb-media]').forEach(function (b) {
+          b.classList.toggle('active', b.dataset.lbMedia === (useDepth ? 'depth' : 'white'));
+        });
+
+        $('lbId').textContent = item.shortId;
+        $('lbTitle').textContent = itemTitle(item);
+        $('lbSubtitle').textContent = itemSubtitle(item);
         $('lbMeta').innerHTML = [
-          项.system ? '<div>系统 · ' + esc(labelZh(项.system)) + '</div>' : '',
-          项.category ? '<div>类别 · ' + esc(labelZh(项.category)) + '</div>' : '',
-          项.angle ? '<div>角度 · ' + esc(labelZh(项.angle)) + '</div>' : ''
+          item.system ? '<div><b>' + esc(t('sys_label')) + ':</b> ' + esc(displaySystem(item.system)) + '</div>' : '',
+          item.category ? '<div><b>' + esc(t('cat_label')) + ':</b> ' + esc(displayCat(item.category)) + '</div>' : '',
+          item.angle ? '<div><b>' + esc(t('ang_label')) + ':</b> ' + esc(angleLabel(item.angle)) + '</div>' : ''
         ].join('');
 
         $('lbImgWrap').innerHTML = imgUrl
-          ? '<img src="' + esc(imgUrl) + '" alt="' + esc(项.title) + '">'
-          : '<div class="img-fallback" style="position:static">无图片</div>';
+          ? '<img referrerpolicy="no-referrer" src="' + esc(imgUrl) + '" alt="' + esc(itemTitle(item)) + '">'
+          : '<div class="img-fallback" style="position:static">No preview</div>';
 
         if (isGroup && entry.variants.length > 1) {
           $('lbAngles').style.display = 'block';
           $('lbAnglesList').innerHTML = entry.variants.map(function (v) {
-            return '<button class="angle-pill ' + (v._key === 项._key ? 'active' : '') + '" data-lb-variant="' + esc(v._key) + '" data-lb-group="' + esc(entry.groupId) + '">' + esc(v.angle ? labelZh(v.angle) : '视角') + '</button>';
+            var vImg = (useDepth && v.depthThumb) ? v.depthThumb : v.thumb;
+            return '<button class="variant-thumb-btn ' + (v._key === item._key ? 'active' : '') + '" data-lb-variant="' + esc(v._key) + '" data-lb-group="' + esc(entry.groupId) + '">' +
+              '<img class="variant-thumb-img ' + (useDepth ? 'depth-bg' : '') + '" referrerpolicy="no-referrer" src="' + esc(vImg) + '" alt="">' +
+              '<span class="variant-thumb-lbl">' + esc(angleLabel(v.angle)) + '</span>' +
+            '</button>';
           }).join('');
         } else {
           $('lbAngles').style.display = 'none';
         }
 
-        if (项.tags && 项.tags.length) {
+        var tags = itemTags(item);
+        if (tags.length) {
           $('lbTagsWrap').style.display = 'block';
-          $('lbTags').innerHTML = 项.tags.map(function (t) { return '<span class="meta-tag">' + esc(t) + '</span>'; }).join('');
+          $('lbTags').innerHTML = tags.map(function (tg) { return '<span class="meta-tag">' + esc(tg) + '</span>'; }).join('');
         } else {
           $('lbTagsWrap').style.display = 'none';
         }
 
-        var isFav = FAVORITES.has(项._key);
-        $('lbFavBtn').textContent = isFav ? '♥ Tersimpan' : '♡ Simpan';
-        $('lbFavBtn').dataset.key = 项._key;
+        var isFav = FAVORITES.has(item._key);
+        $('lbFavBtn').textContent = isFav ? t('saved_fav') : t('save_fav');
+        $('lbFavBtn').dataset.key = item._key;
 
-        var inK = isItemInKombo(项);
-        $('lbAddKomboBtn').textContent = inK ? '✓ Sudah di Kombo' : '+ Masuk ke Kombo';
-        $('lbAddKomboBtn').dataset.key = 项._key;
+        var inK = isItemInKombo(item);
+        $('lbAddKomboBtn').textContent = inK ? t('in_studio') : t('add_studio');
+        $('lbAddKomboBtn').dataset.key = item._key;
 
+        $('lbOrigLink').textContent = t('open_orig');
         $('lbOrigLink').href = imgUrl || '#';
         $('lbOrigLink').style.display = imgUrl ? 'inline-flex' : 'none';
         $('lightboxModal').classList.add('open');
       }
 
-      function closeLightbox() {
-        $('lightboxModal').classList.remove('open');
-        LB_INDEX = -1;
-      }
+      function closeLightbox() { $('lightboxModal').classList.remove('open'); LB_INDEX = -1; }
 
       function toggleFavorite(key) {
-        if (FAVORITES.has(key)) { FAVORITES.delete(key); toast('Dihapus dari Favorites'); }
-        else { FAVORITES.add(key); toast('Disimpan ke Favorites'); }
+        if (FAVORITES.has(key)) { FAVORITES.delete(key); toast(t('toast_fav_del')); }
+        else { FAVORITES.add(key); toast(t('toast_fav_add')); }
         localStorage.setItem('hpa_favorites_v1', JSON.stringify(Array.from(FAVORITES)));
         render();
         if (LB_INDEX !== -1) openLightbox(LB_INDEX);
       }
 
       function addToKomboByKey(key) {
-        var 项 = DATA.byKey[key];
-        if (!项) return;
-        var slot = getKomboSlotForItem(项);
-        KOMBO.slots[slot] = 项;
+        var item = DATA.byKey[key];
+        if (!item) return;
+        var slot = getKomboSlotForItem(item);
+        KOMBO.slots[slot] = item;
         renderWorkbench();
         render();
-        toast('Masuk ke slot ' + slot.toUpperCase());
+        toast(t('toast_added', { slot: t('slot_labels')[slot] || slot }));
+      }
+
+      function switchTab(nextTab) {
+        STATE.tab = nextTab;
+        STATE.mobileFiltersOpen = false;
+        if (window.innerWidth <= 960) {
+          $('sidebar').classList.remove('mobile-open');
+          $('sidebarBackdrop').classList.remove('show');
+        }
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        resetFilters(false);
       }
 
       function bindEvents() {
         $('galleryGrid').addEventListener('error', function (e) {
-          if (e.target && e.target.tagName === 'IMG') {
+          if (e.target && e.target.tagName === 'IMG' && e.target.nextElementSibling) {
             e.target.style.display = 'none';
-            if (e.target.nextElementSibling) e.target.nextElementSibling.style.display = 'grid';
+            e.target.nextElementSibling.style.display = 'grid';
           }
         }, true);
 
@@ -1764,20 +2314,47 @@
 
         $('sidebar').addEventListener('click', function (e) {
           var btn = e.target.closest('[data-tab]');
-          if (!btn) return;
-          STATE.tab = btn.dataset.tab;
-          resetFilters(false);
-          if (window.innerWidth <= 960) { $('sidebar').classList.remove('mobile-open'); $('sidebarBackdrop').classList.remove('show'); }
+          if (btn) switchTab(btn.dataset.tab);
         });
+        $('sidebarStudioBtn').onclick = function () {
+          STATE.workbenchOpen = true;
+          renderWorkbench();
+          if (window.innerWidth <= 960) { $('sidebar').classList.remove('mobile-open'); $('sidebarBackdrop').classList.remove('show'); }
+        };
+
+        $('overviewSection').addEventListener('click', function (e) {
+          var jmp = e.target.closest('[data-jump-tab]');
+          if (jmp) { switchTab(jmp.dataset.jumpTab); return; }
+          var addBtn = e.target.closest('[data-add-kombo]');
+          if (addBtn) { addToKomboByKey(addBtn.dataset.addKombo); return; }
+          if (e.target.id === 'ovOpenStudioBtn') { STATE.workbenchOpen = true; renderWorkbench(); }
+          if (e.target.id === 'ovRandomBtn') rollRandomKombo(true);
+        });
+
+        $('themeBtn').onclick = function () {
+          STATE.theme = STATE.theme === 'dark' ? 'light' : 'dark';
+          localStorage.setItem('pa_theme', STATE.theme);
+          applyThemeAndLang();
+        };
+        document.querySelectorAll('[data-lang]').forEach(function (b) {
+          b.onclick = function () {
+            STATE.lang = this.dataset.lang;
+            localStorage.setItem('pa_lang', STATE.lang);
+            renderWorkbench();
+            render();
+            if (LB_INDEX !== -1) openLightbox(LB_INDEX);
+          };
+        });
+
+        $('mobileFilterBtn').onclick = function () {
+          STATE.mobileFiltersOpen = !STATE.mobileFiltersOpen;
+          render();
+        };
 
         $('searchInput').addEventListener('input', function () {
           clearTimeout(SEARCH_TIMER);
           var val = this.value;
-          SEARCH_TIMER = setTimeout(function () {
-            STATE.q = val;
-            STATE.pageLimit = 48;
-            render();
-          }, 150);
+          SEARCH_TIMER = setTimeout(function () { STATE.q = val; STATE.pageLimit = 48; render(); }, 150);
         });
         $('clearSearchBtn').onclick = function () { STATE.q = ''; $('searchInput').value = ''; STATE.pageLimit = 48; render(); };
 
@@ -1786,25 +2363,19 @@
           if (STATE.sort === 'shuffle') STATE.shuffleSeed = Math.random() * 1000;
           render();
         };
-
-        $('densityBtn').onclick = function () {
-          STATE.compact = !STATE.compact;
-          this.textContent = STATE.compact ? '⊞ Compact' : '⊞ Grid';
-          render();
-        };
+        $('densityBtn').onclick = function () { STATE.compact = !STATE.compact; render(); };
 
         document.querySelectorAll('[data-pose-mode]').forEach(function (b) {
-          b.onclick = function () { STATE.pose分组 = this.dataset.poseMode === 'grouped'; STATE.pageLimit = 48; render(); };
+          b.onclick = function () { STATE.poseGrouped = this.dataset.poseMode === 'grouped'; STATE.pageLimit = 48; render(); };
         });
         document.querySelectorAll('[data-pose-media]').forEach(function (b) {
-          b.onclick = function () { STATE.pose深度图 = this.dataset.poseMedia === 'depth'; render(); };
+          b.onclick = function () { STATE.poseDepth = this.dataset.poseMedia === 'depth'; render(); };
         });
 
         $('filterPanel').addEventListener('click', function (e) {
           var chip = e.target.closest('[data-filter]');
           if (chip) {
-            var fk = chip.dataset.filter;
-            var fv = chip.dataset.val;
+            var fk = chip.dataset.filter, fv = chip.dataset.val;
             STATE[fk] = (STATE[fk] === fv) ? '' : fv;
             if (fk === 'system') { STATE.category = ''; STATE.angle = ''; STATE.tag = ''; }
             if (fk === 'category') { STATE.angle = ''; STATE.tag = ''; }
@@ -1815,7 +2386,7 @@
           var exp = e.target.closest('[data-expand]');
           if (exp) {
             if (exp.dataset.expand === 'cats') STATE.showAllCats = !STATE.showAllCats;
-            if (exp.dataset.expand === 'tags') STATE.showAll标签 = !STATE.showAll标签;
+            if (exp.dataset.expand === 'tags') STATE.showAllTags = !STATE.showAllTags;
             render();
           }
         });
@@ -1826,22 +2397,15 @@
             var k = rm.dataset.clearFilter;
             if (k === 'q') { STATE.q = ''; $('searchInput').value = ''; }
             else STATE[k] = '';
-            STATE.pageLimit = 48;
-            render();
-            return;
+            STATE.pageLimit = 48; render(); return;
           }
           if (e.target.id === 'resetAllBtn') resetFilters(true);
         });
-
         $('emptyResetBtn').onclick = function () { resetFilters(true); };
 
         $('galleryGrid').addEventListener('click', function (e) {
-          var angBtn = e.target.closest('[data-variant-key]');
-          if (angBtn) {
-            ACTIVE_GROUP_VARIANT[angBtn.dataset.groupId] = angBtn.dataset.variantKey;
-            render();
-            return;
-          }
+          var vBtn = e.target.closest('[data-variant-key]');
+          if (vBtn) { ACTIVE_GROUP_VARIANT[vBtn.dataset.groupId] = vBtn.dataset.variantKey; render(); return; }
           var favBtn = e.target.closest('[data-fav-key]');
           if (favBtn) { toggleFavorite(favBtn.dataset.favKey); return; }
           var addBtn = e.target.closest('[data-add-kombo]');
@@ -1849,7 +2413,7 @@
           var copyKat = e.target.closest('[data-copy-kat]');
           if (copyKat) {
             var it = DATA.byKey[copyKat.dataset.copyKat];
-            if (it) copyText(it.nama + '：' + it.isi, '条目已复制');
+            if (it) copyText(it.nama + ' — ' + it.isi);
             return;
           }
           var lbBtn = e.target.closest('[data-open-lb]');
@@ -1857,11 +2421,9 @@
         });
 
         $('loadMoreBtn').onclick = function () { STATE.pageLimit += 48; render(); };
-
         var io = new IntersectionObserver(function (entries) {
           if (entries[0] && entries[0].isIntersecting && $('loadMoreWrap').style.display !== 'none') {
-            STATE.pageLimit += 48;
-            render();
+            STATE.pageLimit += 48; render();
           }
         }, { rootMargin: '320px' });
         io.observe($('sentinel'));
@@ -1870,37 +2432,40 @@
         $('rollKomboBtn').onclick = function () { rollRandomKombo(true); };
         $('wbRollUnlockedBtn').onclick = function () { rollRandomKombo(false); };
         $('wbClearBtn').onclick = function () {
-          KOMBO_SLOTS.forEach(function (sl) {
-            if (!KOMBO.locks[sl.key]) KOMBO.slots[sl.key] = null;
-          });
-          renderWorkbench(); render();
-          toast('未锁定槽位已清除');
+          KOMBO_SLOTS.forEach(function (sl) { if (!KOMBO.locks[sl.key]) KOMBO.slots[sl.key] = null; });
+          renderWorkbench(); render(); toast(t('toast_cleared'));
         };
         $('wbPromptFormat').onchange = function () { $('wbPromptText').value = buildKomboPrompt(); };
-        $('wbCopyPromptBtn').onclick = function () { copyText($('wbPromptText').value, '提示词已复制！'); };
+        $('wbPromptLang').onchange = function () { $('wbPromptText').value = buildKomboPrompt(); };
+        $('wbIdentityMode').onchange = function () { $('wbPromptText').value = buildKomboPrompt(); };
+        $('wbCopyPromptBtn').onclick = function () { copyText($('wbPromptText').value); };
         $('wbCopyJsonBtn').onclick = function () {
           var out = {};
           KOMBO_SLOTS.forEach(function (sl) {
             var it = KOMBO.slots[sl.key];
-            if (it) out[sl.key] = it.id ? { id: it.id, title: it.title || it.nama } : { tema: it.tema, nama: it.nama, isi: it.isi };
+            if (it) out[sl.key] = it._kind === 'katalog' ? { id: it.id, tema: it.tema, nama: it.nama, isi: it.isi } : { id: it.id, title: itemTitle(it) };
           });
           out.prompt = $('wbPromptText').value;
-          copyText(JSON.stringify(out, null, 2), '组合数据已复制');
+          copyText(JSON.stringify(out, null, 2));
         };
 
         $('wbSlots').addEventListener('click', function (e) {
+          var rl = e.target.closest('[data-roll-slot]');
+          if (rl) { rollSingleSlot(rl.dataset.rollSlot); return; }
           var lk = e.target.closest('[data-lock-slot]');
           if (lk) { KOMBO.locks[lk.dataset.lockSlot] = !KOMBO.locks[lk.dataset.lockSlot]; renderWorkbench(); return; }
           var cl = e.target.closest('[data-clear-slot]');
           if (cl) { KOMBO.slots[cl.dataset.clearSlot] = null; renderWorkbench(); render(); }
         });
 
+        // Lightbox controls & zoom/pan
         $('lbCloseBtn').onclick = closeLightbox;
         $('lightboxModal').addEventListener('click', function (e) { if (e.target === $('lightboxModal')) closeLightbox(); });
         $('lbPrevBtn').onclick = function () { if (LB_INDEX > 0) openLightbox(LB_INDEX - 1); };
         $('lbNextBtn').onclick = function () { if (LB_INDEX < LAST_RENDERED_ENTRIES.length - 1) openLightbox(LB_INDEX + 1); };
         $('lbFavBtn').onclick = function () { if (this.dataset.key) toggleFavorite(this.dataset.key); };
         $('lbAddKomboBtn').onclick = function () { if (this.dataset.key) { addToKomboByKey(this.dataset.key); openLightbox(LB_INDEX); } };
+        $('lbId').onclick = function () { copyText(this.textContent); };
         $('lbAnglesList').addEventListener('click', function (e) {
           var b = e.target.closest('[data-lb-variant]');
           if (!b) return;
@@ -1908,12 +2473,40 @@
           render();
           openLightbox(LB_INDEX);
         });
+        document.querySelectorAll('[data-lb-media]').forEach(function (b) {
+          b.onclick = function () {
+            STATE.poseDepth = this.dataset.lbMedia === 'depth';
+            render();
+            if (LB_INDEX !== -1) openLightbox(LB_INDEX);
+          };
+        });
+        $('lbZoomIn').onclick = function () { LB_ZOOM = Math.min(3.5, LB_ZOOM + 0.25); applyZoomTransform(); };
+        $('lbZoomOut').onclick = function () { LB_ZOOM = Math.max(0.6, LB_ZOOM - 0.25); applyZoomTransform(); };
+        $('lbZoomReset').onclick = resetZoom;
+        $('lbZoomFit').onclick = resetZoom;
+        $('lbImgWrap').addEventListener('wheel', function (e) {
+          e.preventDefault();
+          LB_ZOOM = Math.min(3.5, Math.max(0.6, LB_ZOOM + (e.deltaY < 0 ? 0.15 : -0.15)));
+          applyZoomTransform();
+        }, { passive: false });
+        var dragging = false, dragStart = { x: 0, y: 0 };
+        $('lbImgWrap').addEventListener('mousedown', function (e) {
+          if (LB_ZOOM <= 1) return;
+          dragging = true; this.classList.add('dragging');
+          dragStart = { x: e.clientX - LB_PAN.x, y: e.clientY - LB_PAN.y };
+        });
+        window.addEventListener('mousemove', function (e) {
+          if (!dragging) return;
+          LB_PAN.x = e.clientX - dragStart.x; LB_PAN.y = e.clientY - dragStart.y;
+          applyZoomTransform();
+        });
+        window.addEventListener('mouseup', function () { dragging = false; $('lbImgWrap').classList.remove('dragging'); });
 
         $('mcpUrlCode').textContent = location.origin + '/mcp';
         $('openMcpBtn').onclick = function () { $('mcpModal').classList.add('open'); };
         $('closeMcpModal').onclick = function () { $('mcpModal').classList.remove('open'); };
         $('mcpModal').addEventListener('click', function (e) { if (e.target === $('mcpModal')) $('mcpModal').classList.remove('open'); });
-        $('copyMcpBtn').onclick = function () { copyText($('mcpUrlCode').textContent, '接口地址已复制'); };
+        $('copyMcpBtn').onclick = function () { copyText($('mcpUrlCode').textContent); };
 
         document.addEventListener('keydown', function (e) {
           if (e.key === '/' && document.activeElement !== $('searchInput') && document.activeElement.tagName !== 'TEXTAREA') {
@@ -1928,22 +2521,20 @@
       }
 
       function showSkeleton() {
-        $('galleryGrid').innerHTML = Array(12).fill('<div class="skeleton-card"></div>').join('');
+        $('galleryGrid').innerHTML = Array(10).fill('<div class="skeleton-card"></div>').join('');
       }
 
       readHash();
+      applyThemeAndLang();
       bindEvents();
       renderWorkbench();
       showSkeleton();
 
       fetch('/api/data')
         .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-        .then(function (raw) {
-          normalizeData(raw);
-          render();
-        })
+        .then(function (raw) { normalizeData(raw); renderWorkbench(); render(); })
         .catch(function (err) {
-          $('galleryGrid').innerHTML = '<div class="empty-state show" style="grid-column:1/-1"><div>数据加载失败： ' + esc(err.message) + '</div></div>';
+          $('galleryGrid').innerHTML = '<div class="empty-state show" style="grid-column:1/-1"><div>Failed to load data: ' + esc(err.message) + '</div></div>';
         });
     })();
   </script>
