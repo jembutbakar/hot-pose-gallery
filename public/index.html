@@ -420,8 +420,29 @@
       color: var(--gold); background: var(--gold-soft); border: 1px solid rgba(214, 171, 94, 0.25);
     }
     .kcard-title { font-size: 14.5px; font-weight: 700; line-height: 1.35; }
-    .kcard-isi { font-size: 12.5px; line-height: 1.6; color: var(--text-2); flex: 1; }
+    .kcard-isi { font-size: 12px; line-height: 1.55; color: var(--text-2); }
+    .kcard-prompt-box {
+      padding: 8px 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 4px; cursor: pointer; flex: 1;
+    }
+    .kcard-prompt-box:hover { border-color: var(--border-strong); }
+    .kcard-prompt-lbl { font-size: 9.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); }
+    .kcard-prompt-txt {
+      font-size: 11.5px; line-height: 1.5; color: var(--muted);
+      display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+    }
     .kcard-sumber { font-size: 11px; color: var(--muted); }
+    .kat-modal-box {
+      width: min(680px, 94vw); max-height: 88vh; overflow-y: auto;
+      background: var(--bg-elev); border: 1px solid var(--border-strong); border-radius: 16px;
+      padding: 20px 22px; display: flex; flex-direction: column; gap: 14px; box-shadow: var(--shadow-lg);
+    }
+    .kat-modal-textarea {
+      width: 100%; min-height: 140px; padding: 11px 12px; border-radius: 10px; resize: vertical;
+      background: var(--bg); border: 1px solid var(--border); font-size: 12.5px; line-height: 1.6;
+      color: var(--text); outline: none;
+    }
+    .kat-modal-textarea:focus { border-color: var(--accent); }
 
     .load-more-wrap { padding: 26px 0 8px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
     .empty-state {
@@ -465,6 +486,10 @@
       padding: 5px 10px; border-radius: 9px; background: var(--gold-soft); border: 1px solid rgba(214,171,94,0.3);
       font-size: 11.5px; font-weight: 700; color: var(--gold); white-space: nowrap; flex-shrink: 0;
     }
+    .wb-guard-pill {
+      padding: 5px 9px; border-radius: 9px; background: rgba(70,184,123,0.14); border: 1px solid rgba(70,184,123,0.35);
+      font-size: 11px; font-weight: 700; color: var(--green); white-space: nowrap; flex-shrink: 0;
+    }
     .wb-bar-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
 
     .wb-drawer {
@@ -487,6 +512,8 @@
     }
     .slot-box.filled { border-color: var(--border-strong); }
     .slot-box.locked { border-color: var(--gold); background: var(--gold-soft); }
+    .slot-box.muted { opacity: 0.56; border-style: dashed; background: var(--bg); }
+    .slot-muted-tag { font-size: 10.5px; font-weight: 600; color: var(--muted); line-height: 1.3; }
     .slot-head { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
     .slot-title { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
     .slot-box.locked .slot-title { color: var(--gold); }
@@ -769,8 +796,9 @@
       </div>
       <div class="wb-drawer">
         <div>
-          <div class="wb-section-head">
-            <span class="wb-section-label" data-i18n="wb_slots_title">Lookbook Slots (10) · Lock to Preserve</span>
+          <div class="wb-section-head" style="flex-wrap:wrap">
+            <span class="wb-section-label" data-i18n="wb_slots_title">Lookbook Slots (10) · Anti-Collision Lock</span>
+            <select id="wbStudioMode" class="select-ctrl" style="height:28px;font-size:11px"></select>
           </div>
           <div id="wbSlots" class="wb-slots"></div>
         </div>
@@ -845,6 +873,35 @@
     </div>
   </div>
 
+  <div id="katalogModal" class="modal">
+    <div class="kat-modal-box">
+      <div class="modal-head">
+        <div style="min-width:0">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <span id="kmId" class="id-badge"></span>
+            <span id="kmTema" class="kcard-tema"></span>
+          </div>
+          <h2 id="kmTitle" class="modal-title" style="margin-top:8px"></h2>
+        </div>
+        <button id="kmCloseBtn" class="icon-btn" title="Close">✕</button>
+      </div>
+      <div>
+        <div class="modal-label" data-i18n="cue_label">Modeling Cue</div>
+        <div id="kmCue" style="font-size:13px;line-height:1.6;color:var(--text-2);padding:10px 12px;border-radius:9px;background:var(--bg-subtle);border:1px solid var(--border)"></div>
+      </div>
+      <div>
+        <div class="modal-label" data-i18n="ready_prompt_label">Ready Modeling Prompt</div>
+        <textarea id="kmPrompt" class="kat-modal-textarea" spellcheck="false"></textarea>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button id="kmCopyPromptBtn" class="btn-primary" style="flex:1" data-i18n="copy_directive">Copy Prompt</button>
+        <button id="kmCopyCueBtn" class="btn-ghost" data-i18n="copy_cue">Copy Cue</button>
+        <button id="kmAddKomboBtn" class="btn-ghost" data-i18n="add_studio">+ Studio</button>
+        <button id="kmFavBtn" class="btn-ghost"></button>
+      </div>
+    </div>
+  </div>
+
   <div id="mcpModal" class="modal">
     <div class="mcp-box">
       <div style="display:flex;justify-content:space-between;align-items:center">
@@ -909,7 +966,14 @@
           clear_btn: 'Clear',
           studio_open: 'Studio ▲',
           studio_close: 'Studio ▼',
-          wb_slots_title: 'Lookbook Slots (10) · Lock to Preserve',
+          wb_slots_title: 'Lookbook Slots · Anti-Collision Lock',
+          studio_mode_auto: 'Auto (Conflict-Free)',
+          studio_mode_pose: 'Visual Pose Ref Mode',
+          studio_mode_scene: 'Scene Catalog Mode',
+          anti_collision_badge: '✓ Conflict-Free',
+          xor_muted: 'Muted ({reason} active)',
+          toast_unlock_first: 'Unlock {partner} first to use {slot}',
+          toast_swapped: 'Added {slot} ({partner} cleared to avoid conflict)',
           wb_prompt_title: 'Modeling Prompt',
           copy_prompt: 'Copy Prompt',
           copy_json: 'Copy JSON',
@@ -933,7 +997,10 @@
           add_studio: '+ Studio',
           in_studio: '✓ In Studio',
           inspect: 'Inspect',
-          copy_directive: 'Copy Cue',
+          copy_directive: 'Copy Prompt',
+          copy_cue: 'Copy Cue',
+          cue_label: 'Modeling Cue',
+          ready_prompt_label: 'Ready Modeling Prompt',
           save_fav: '♡ Save',
           saved_fav: '♥ Saved',
           open_orig: 'Open Full Image ↗',
@@ -945,7 +1012,7 @@
           copy_btn: 'Copy',
           slot_empty: 'Empty',
           slots_active: '{n} / 10 active',
-          mods_active: 'Modifiers: {n}/7',
+          mods_active: 'Modifiers: {n}',
           total_items: '{n} items',
           total_views: '{n} poses ({v} views)',
           load_more: 'Load {n} more ({r} left)',
@@ -1002,7 +1069,14 @@
           clear_btn: 'Bersihkan',
           studio_open: 'Studio ▲',
           studio_close: 'Studio ▼',
-          wb_slots_title: '10 Slot Kombo · Kunci untuk Pertahankan',
+          wb_slots_title: 'Slot Kombo · Anti-Tabrak Aktif',
+          studio_mode_auto: 'Otomatis (Anti-Tabrak)',
+          studio_mode_pose: 'Mode Referensi Pose',
+          studio_mode_scene: 'Mode Katalog Adegan',
+          anti_collision_badge: '✓ Anti-Tabrak',
+          xor_muted: 'Dikunci ({reason} aktif)',
+          toast_unlock_first: 'Buka kunci {partner} dulu untuk memilih {slot}',
+          toast_swapped: '{slot} dipilih ({partner} dikosongkan agar tidak bentrok)',
           wb_prompt_title: 'Prompt Modeling',
           copy_prompt: 'Salin Prompt',
           copy_json: 'Salin JSON',
@@ -1026,7 +1100,10 @@
           add_studio: '+ Kombo',
           in_studio: '✓ Terpilih',
           inspect: 'Detail',
-          copy_directive: 'Salin Teks',
+          copy_directive: 'Salin Prompt',
+          copy_cue: 'Salin Arahan',
+          cue_label: 'Arahan Modeling',
+          ready_prompt_label: 'Prompt Siap Pakai',
           save_fav: '♡ Simpan',
           saved_fav: '♥ Tersimpan',
           open_orig: 'Buka Gambar Penuh ↗',
@@ -1038,7 +1115,7 @@
           copy_btn: 'Salin',
           slot_empty: 'Kosong',
           slots_active: '{n} / 10 terisi',
-          mods_active: 'Pengarah: {n}/7',
+          mods_active: 'Pengarah: {n}',
           total_items: '{n} item',
           total_views: '{n} pose ({v} sudut)',
           load_more: 'Muat {n} lagi (sisa {r})',
@@ -1095,7 +1172,14 @@
           clear_btn: '清空',
           studio_open: '工作台 ▲',
           studio_close: '工作台 ▼',
-          wb_slots_title: '10 格造型槽位 · 锁定后随机不更换',
+          wb_slots_title: '造型槽位 · 智能防冲突锁',
+          studio_mode_auto: '自动防冲突模式',
+          studio_mode_pose: '人台动作参考模式',
+          studio_mode_scene: '目录场景文字模式',
+          anti_collision_badge: '✓ 防冲突',
+          xor_muted: '已互斥（{reason} 生效中）',
+          toast_unlock_first: '请先解锁 {partner} 再选择 {slot}',
+          toast_swapped: '已选用 {slot}（已自动清空冲突槽位 {partner}）',
           wb_prompt_title: '生成提示词',
           copy_prompt: '复制提示词',
           copy_json: '复制 JSON',
@@ -1119,7 +1203,10 @@
           add_studio: '+ 加入组合',
           in_studio: '✓ 已选',
           inspect: '详情',
-          copy_directive: '复制条目',
+          copy_directive: '复制提示词',
+          copy_cue: '复制要领',
+          cue_label: '造型要领',
+          ready_prompt_label: '可用完整提示词',
           save_fav: '♡ 收藏',
           saved_fav: '♥ 已收藏',
           open_orig: '打开原图 ↗',
@@ -1131,7 +1218,7 @@
           copy_btn: '复制',
           slot_empty: '未选',
           slots_active: '已选 {n} / 10 项',
-          mods_active: '造型词: {n}/7',
+          mods_active: '造型词: {n}',
           total_items: '共 {n} 项',
           total_views: '共 {n} 组 ({v} 个视角)',
           load_more: '再加载 {n} 项（剩 {r} 项）',
@@ -1496,8 +1583,9 @@
             tema: String(it.tema || 'General').trim(),
             nama: String(it.nama || '').trim(),
             isi: String(it.isi || '').trim(),
+            prompt: String(it.prompt || it.isi || '').trim(),
             sumber: String(it.sumber || '').trim(),
-            _search: [id, it.tema, it.nama, it.isi, it.sumber].join(' ').toLowerCase(),
+            _search: [id, it.tema, it.nama, it.isi, it.prompt || '', it.sumber].join(' ').toLowerCase(),
             raw: it
           };
           DATA.byKey[obj._key] = obj;
@@ -1539,6 +1627,13 @@
         var curFmt = fmtEl.value || 'natural';
         fmtEl.innerHTML = '<option value="natural">' + esc(t('fmt_natural')) + '</option><option value="structured">' + esc(t('fmt_structured')) + '</option><option value="json">' + esc(t('fmt_json')) + '</option>';
         fmtEl.value = curFmt;
+
+        var smEl = $('wbStudioMode');
+        if (smEl) {
+          var curSm = smEl.value || 'auto';
+          smEl.innerHTML = '<option value="auto">' + esc(t('studio_mode_auto')) + '</option><option value="pose_ref">' + esc(t('studio_mode_pose')) + '</option><option value="scene_catalog">' + esc(t('studio_mode_scene')) + '</option>';
+          smEl.value = curSm;
+        }
       }
 
       function syncHash() {
@@ -1870,10 +1965,15 @@
           '</div>' +
           '<div class="kcard-title">' + esc(item.nama) + '</div>' +
           '<div class="kcard-isi">' + esc(item.isi) + '</div>' +
+          '<div class="kcard-prompt-box" data-open-kat="' + esc(item._key) + '" title="' + esc(t('ready_prompt_label')) + '">' +
+            '<span class="kcard-prompt-lbl">' + esc(t('ready_prompt_label')) + '</span>' +
+            '<div class="kcard-prompt-txt">' + esc(item.prompt) + '</div>' +
+          '</div>' +
           (item.sumber ? '<div class="kcard-sumber">' + esc(item.id) + ' · ' + esc(item.sumber) + '</div>' : '') +
           '<div class="card-actions">' +
             '<button class="card-btn ' + (inKombo ? 'added' : '') + '" data-add-kombo="' + esc(item._key) + '">' + esc(inKombo ? t('in_studio') : t('add_studio')) + '</button>' +
             '<button class="card-btn" data-copy-kat="' + esc(item._key) + '">' + esc(t('copy_directive')) + '</button>' +
+            '<button class="card-btn" style="flex:0 0 60px" data-open-kat="' + esc(item._key) + '">' + esc(t('inspect')) + '</button>' +
           '</div>' +
         '</article>';
       }
@@ -2095,7 +2195,14 @@
         var filledTotal = KOMBO_SLOTS.filter(function (sl) { return !!KOMBO.slots[sl.key]; }).length;
         $('sidebarStudioCount').textContent = t('slots_active', { n: filledTotal });
 
-        var visualChips = ['character', 'costume', 'pose'].map(function (key) {
+        var activeVisualKeys = [];
+        if (KOMBO.slots.character) activeVisualKeys.push('character');
+        else if (KOMBO.slots.costume) activeVisualKeys.push('costume');
+        else activeVisualKeys.push('character', 'costume');
+        if (KOMBO.slots.pose) activeVisualKeys.push('pose');
+        else if (!KOMBO.slots.tema) activeVisualKeys.push('pose');
+
+        var visualChips = activeVisualKeys.map(function (key) {
           var item = KOMBO.slots[key];
           var lbl = slotLabels[key];
           var txt = item ? (item._kind === 'katalog' ? item.nama : itemTitle(item)) : t('slot_empty');
@@ -2103,8 +2210,13 @@
           return '<span class="wb-visual-pill ' + (item ? 'filled' : '') + '">' + thumb + '<span>' + esc(lbl) + ': ' + esc(txt) + '</span></span>';
         }).join('');
 
-        var modCount = ['tema', 'mimik', 'body', 'mood', 'hair', 'angle', 'bumbu'].filter(function (k) { return !!KOMBO.slots[k]; }).length;
-        $('wbSummary').innerHTML = visualChips + '<span class="wb-mod-pill">' + esc(t('mods_active', { n: modCount })) + '</span>';
+        if (KOMBO.slots.tema) {
+          visualChips += '<span class="wb-visual-pill filled"><span>' + esc(slotLabels.tema + ': ' + KOMBO.slots.tema.nama) + '</span></span>';
+        }
+
+        var modCount = ['mimik', 'body', 'mood', 'hair', 'angle', 'bumbu'].filter(function (k) { return !!KOMBO.slots[k]; }).length;
+        $('wbSummary').innerHTML = visualChips + '<span class="wb-mod-pill">' + esc(t('mods_active', { n: modCount })) + '</span>' +
+          (filledTotal > 0 ? '<span class="wb-guard-pill">' + esc(t('anti_collision_badge')) + '</span>' : '');
 
         $('toggleWorkbenchBtn').textContent = STATE.workbenchOpen ? t('studio_close') : t('studio_open');
         $('workbenchCard').classList.toggle('open', STATE.workbenchOpen);
@@ -2112,12 +2224,15 @@
         $('wbSlots').innerHTML = KOMBO_SLOTS.map(function (sl) {
           var item = KOMBO.slots[sl.key];
           var locked = KOMBO.locks[sl.key];
+          var mutedReason = getSlotMutedReason(sl.key);
           var thumb = item && item.thumb ? '<img class="slot-thumb" referrerpolicy="no-referrer" src="' + esc(item.thumb) + '" alt="">' : '';
           var valTxt = item ? (item._kind === 'katalog' ? item.nama : itemTitle(item)) : '';
           var body = item
             ? '<div class="slot-content">' + thumb + '<div class="slot-val">' + esc(valTxt) + '</div></div>'
-            : '<div class="slot-content"><span class="slot-empty">' + esc(t('slot_empty')) + '</span></div>';
-          return '<div class="slot-box ' + (item ? 'filled ' : '') + (locked ? 'locked' : '') + '">' +
+            : (mutedReason
+              ? '<div class="slot-content"><span class="slot-muted-tag">' + esc(t('xor_muted', { reason: mutedReason })) + '</span></div>'
+              : '<div class="slot-content"><span class="slot-empty">' + esc(t('slot_empty')) + '</span></div>');
+          return '<div class="slot-box ' + (item ? 'filled ' : '') + (locked ? 'locked ' : '') + (mutedReason && !item ? 'muted' : '') + '">' +
             '<div class="slot-head"><span class="slot-title">' + esc(slotLabels[sl.key]) + '</span><div class="slot-controls">' +
               '<button class="slot-mini-btn" data-roll-slot="' + sl.key + '" title="Randomize">🎲</button>' +
               '<button class="slot-mini-btn" data-lock-slot="' + sl.key + '" title="Lock">' + (locked ? '🔒' : '🔓') + '</button>' +
@@ -2135,34 +2250,217 @@
 
       function pickRandom(arr) { return (arr && arr.length) ? arr[Math.floor(Math.random() * arr.length)] : null; }
 
+      function getSlotMutedReason(slotKey) {
+        var sl = t('slot_labels');
+        if (slotKey === 'character' && KOMBO.slots.costume) return sl.costume;
+        if (slotKey === 'costume' && KOMBO.slots.character) return sl.character;
+        if (slotKey === 'pose' && KOMBO.slots.tema) return sl.tema;
+        if (slotKey === 'tema' && KOMBO.slots.pose) return sl.pose;
+        if (slotKey === 'bumbu' && KOMBO.slots.pose) return sl.pose;
+        return '';
+      }
+
+      function inferPostureFromText(txt) {
+        var s = String(txt || '').toLowerCase();
+        if (/\b(lying|lie|recline|prone|on the back|on the stomach|tummy-down|floor-sheet|bed legs|milk bath|bathtub lie)\b/.test(s)) return 'lying';
+        if (/\b(kneel|all fours|crouch|squat)\b/.test(s)) return 'kneeling';
+        if (/\b(sit|sitting|seated|stool|chair|bench|vanity|edge of the bed|tub edge)\b/.test(s)) return 'sitting';
+        if (/\b(close-up|portrait|chest-up|collarbone|lips-to-collarbone|neck line|throat line|selfie)\b/.test(s)) return 'closeup';
+        if (/\b(back-view|back view|back to the camera|over-shoulder|over-the-shoulder|nape|spine line)\b/.test(s)) return 'backview';
+        if (/\b(stand|standing|walk|stride|twirl|wall lean|doorway|window silhouette)\b/.test(s)) return 'standing';
+        return 'general';
+      }
+
+      function isWaterContext(txt) {
+        return /\b(pool|poolside|water|tub|bathtub|shower|bath|droplet|wet|rain|sea|beach|lake|stream|bubbles|swim)\b/i.test(String(txt || ''));
+      }
+
+      function matchCameraForPose(pose) {
+        if (!pose) return null;
+        var ang = String(pose.angle || '').toLowerCase();
+        var angles = DATA.katalog.filter(function (k) { return k.bucket === 'angle'; });
+        if (ang.indexOf('3/4') !== -1) return angles.find(function (a) { return /three-quarter editorial/i.test(a.nama); }) || pickRandom(angles);
+        if (ang.indexOf('side') !== -1) return angles.find(function (a) { return /side profile/i.test(a.nama); }) || pickRandom(angles);
+        if (ang.indexOf('high') !== -1) return angles.find(function (a) { return /high-angle/i.test(a.nama); }) || pickRandom(angles);
+        if (ang.indexOf('low') !== -1) return angles.find(function (a) { return /low-angle/i.test(a.nama); }) || pickRandom(angles);
+        if (ang.indexOf('back') !== -1) return angles.find(function (a) { return /back view/i.test(a.nama); }) || pickRandom(angles);
+        return angles.find(function (a) { return /eye-level/i.test(a.nama); }) || pickRandom(angles);
+      }
+
+      function getActiveContextMeta() {
+        var outfitTxt = KOMBO.slots.character
+          ? (KOMBO.slots.character.category + ' ' + (KOMBO.slots.character.raw.title_en || ''))
+          : (KOMBO.slots.costume ? (KOMBO.slots.costume.category + ' ' + (KOMBO.slots.costume.raw.name_en || '')) : '');
+        if (KOMBO.slots.pose) {
+          var p = KOMBO.slots.pose;
+          var pTxt = p.category + ' ' + (p.raw.name_en || '');
+          return {
+            hasVisualPose: true,
+            posture: inferPostureFromText(pTxt),
+            isBack: /back|looking back|facing away/i.test(pTxt + ' ' + p.angle),
+            isWater: isWaterContext(outfitTxt),
+            isEyesClosed: false
+          };
+        }
+        if (KOMBO.slots.tema) {
+          var tm = KOMBO.slots.tema;
+          var tTxt = tm.tema + ' ' + tm.nama + ' ' + tm.isi;
+          return {
+            hasVisualPose: false,
+            posture: inferPostureFromText(tTxt),
+            isBack: /back-view|back to camera|over-shoulder|over-the-shoulder/i.test(tTxt),
+            isWater: isWaterContext(tTxt) || isWaterContext(outfitTxt),
+            isEyesClosed: /eyes closed|eyes shut/i.test(tm.isi)
+          };
+        }
+        return { hasVisualPose: false, posture: 'general', isBack: false, isWater: isWaterContext(outfitTxt), isEyesClosed: false };
+      }
+
+      function compatiblePoolForBucket(bucket, ctx) {
+        var all = DATA.katalog.filter(function (k) { return k.bucket === bucket; });
+        var isStandingLike = ctx.posture === 'standing' || ctx.posture === 'general';
+        var filtered = all.filter(function (item) {
+          var txt = (item.tema + ' ' + item.nama + ' ' + item.isi).toLowerCase();
+          if (bucket === 'bumbu') {
+            if (!isStandingLike && /\b(standing|wall|knee pop|feet positioned|weight settled onto one leg)\b/.test(txt)) return false;
+            if (ctx.isBack && !/\b(over-the-shoulder|twist|profile|arch|back)\b/.test(txt)) return false;
+            if (!ctx.isBack && /\b(three-quarters away|over-the-shoulder)\b/.test(txt)) return false;
+          } else if (bucket === 'body') {
+            if (ctx.hasVisualPose) {
+              if (item.tema !== 'Body Line Adjustments') return false;
+              if (/\b(wall|crop|pool|water|tub|chair|couch)\b/.test(txt)) return false;
+              if (ctx.posture === 'lying' && /\b(standing|seated|sitting|kneel|ankle-crossed)\b/.test(txt)) return false;
+              if (ctx.posture === 'sitting' && /\b(standing|one leg|contrapposto|reclined)\b/.test(txt)) return false;
+              if (ctx.posture === 'kneeling' && /\b(standing|one leg|seated|lying|reclined)\b/.test(txt)) return false;
+              if (ctx.posture === 'standing' && /\b(seated|sitting|lying|reclined)\b/.test(txt)) return false;
+              return true;
+            }
+            if (ctx.posture !== 'closeup' && /\b(crop|macro)\b/.test(txt)) return false;
+            if (ctx.posture === 'lying' && /\b(standing|seated|sitting|kneel|ankle-crossed|pool edge|chair)\b/.test(txt)) return false;
+            if (ctx.posture === 'sitting' && /\b(standing|one standing leg|reclined palm)\b/.test(txt)) return false;
+            if (ctx.posture === 'kneeling' && /\b(standing|one standing leg|seated|lying)\b/.test(txt)) return false;
+            if (ctx.posture === 'standing' && /\b(seated|sitting|lying|reclined|pool edge)\b/.test(txt)) return false;
+            if (ctx.posture === 'closeup' && /\b(standing|seated|sitting|kneel|lying|lower-back|hip|ankles)\b/.test(txt)) return false;
+            if (!ctx.isWater && /\b(pool|water|tub)\b/.test(txt)) return false;
+            if (!ctx.isBack && /\b(back to camera|from behind|lower-back crop)\b/.test(txt)) return false;
+          } else if (bucket === 'mimik') {
+            if (ctx.isEyesClosed && /\b(eyes locked|eye contact|eyes wide|looking at|direct|gaze at the lens|wink)\b/.test(txt)) return false;
+            if (ctx.isBack && /\b(chin dipped|cheek squish|puffy cheeks|fish face)\b/.test(txt)) return false;
+          } else if (bucket === 'mood') {
+            if (item.tema === 'Editorial Direction') return false;
+            if (!ctx.isWater && /\b(pool|water|tub|droplet)\b/.test(txt)) return false;
+          } else if (bucket === 'angle') {
+            if (ctx.isBack) return /back view/i.test(txt);
+            if (ctx.posture === 'closeup') return /close-up|profile/i.test(txt);
+            if (ctx.posture === 'lying') return /high-angle|three-quarter|side/i.test(txt);
+            return !/back view/i.test(txt);
+          }
+          return true;
+        });
+        return filtered.length ? filtered : all;
+      }
+
+      function resolveXorConflict(slotKey) {
+        var sl = t('slot_labels');
+        var blockers = [];
+        if (slotKey === 'character' && KOMBO.slots.costume) blockers.push('costume');
+        if (slotKey === 'costume' && KOMBO.slots.character) blockers.push('character');
+        if (slotKey === 'pose') {
+          if (KOMBO.slots.tema) blockers.push('tema');
+          if (KOMBO.slots.bumbu) blockers.push('bumbu');
+        }
+        if ((slotKey === 'tema' || slotKey === 'bumbu') && KOMBO.slots.pose) blockers.push('pose');
+
+        for (var i = 0; i < blockers.length; i++) {
+          if (KOMBO.locks[blockers[i]]) {
+            toast(t('toast_unlock_first', { partner: sl[blockers[i]], slot: sl[slotKey] }));
+            return false;
+          }
+        }
+        var swapped = [];
+        for (var j = 0; j < blockers.length; j++) {
+          KOMBO.slots[blockers[j]] = null;
+          swapped.push(sl[blockers[j]]);
+        }
+        return swapped;
+      }
+
       function rollSingleSlot(slotKey) {
+        var swapped = resolveXorConflict(slotKey);
+        if (swapped === false) return;
+
         if (slotKey === 'pose') {
           var solo = DATA.poses.filter(function (p) { return p.id.indexOf('pair') !== 0; });
           KOMBO.slots.pose = pickRandom(solo.length ? solo : DATA.poses);
+          if (!KOMBO.locks.angle) KOMBO.slots.angle = matchCameraForPose(KOMBO.slots.pose);
         } else if (slotKey === 'costume') {
           KOMBO.slots.costume = pickRandom(DATA.costumes);
         } else if (slotKey === 'character') {
           KOMBO.slots.character = pickRandom(DATA.characters);
         } else {
-          var pool = DATA.katalog.filter(function (k) { return k.bucket === slotKey; });
-          KOMBO.slots[slotKey] = pickRandom(pool.length ? pool : DATA.katalog);
+          var ctx = getActiveContextMeta();
+          if (slotKey === 'angle' && KOMBO.slots.pose) {
+            KOMBO.slots.angle = matchCameraForPose(KOMBO.slots.pose);
+          } else {
+            KOMBO.slots[slotKey] = pickRandom(compatiblePoolForBucket(slotKey, ctx));
+          }
         }
         renderWorkbench();
         render();
+        if (swapped.length) toast(t('toast_swapped', { slot: t('slot_labels')[slotKey], partner: swapped.join(', ') }));
       }
 
       function rollRandomKombo(openDrawer) {
-        if (!KOMBO.locks.character) KOMBO.slots.character = pickRandom(DATA.characters);
-        if (!KOMBO.locks.costume) KOMBO.slots.costume = pickRandom(DATA.costumes);
-        if (!KOMBO.locks.pose) {
-          var solo = DATA.poses.filter(function (p) { return p.id.indexOf('pair') !== 0; });
-          KOMBO.slots.pose = pickRandom(solo.length ? solo : DATA.poses);
+        var studioMode = ($('wbStudioMode') && $('wbStudioMode').value) || 'auto';
+
+        // Track A: Lookbook XOR Wardrobe
+        if (KOMBO.locks.character) {
+          if (!KOMBO.locks.costume) KOMBO.slots.costume = null;
+        } else if (KOMBO.locks.costume) {
+          KOMBO.slots.character = null;
+        } else if (Math.random() < 0.35) {
+          KOMBO.slots.character = pickRandom(DATA.characters);
+          KOMBO.slots.costume = null;
+        } else {
+          KOMBO.slots.character = null;
+          KOMBO.slots.costume = pickRandom(DATA.costumes);
         }
-        ['tema', 'mimik', 'body', 'mood', 'hair', 'angle', 'bumbu'].forEach(function (b) {
-          if (KOMBO.locks[b]) return;
-          var pool = DATA.katalog.filter(function (k) { return k.bucket === b; });
-          KOMBO.slots[b] = pickRandom(pool.length ? pool : DATA.katalog);
-        });
+
+        // Track B: Pose Library XOR Scene Theme
+        var usePoseTrack;
+        if (KOMBO.locks.pose && !KOMBO.locks.tema) {
+          usePoseTrack = true;
+        } else if (KOMBO.locks.tema || KOMBO.locks.bumbu) {
+          usePoseTrack = false;
+        } else if (studioMode === 'pose_ref') {
+          usePoseTrack = true;
+        } else if (studioMode === 'scene_catalog') {
+          usePoseTrack = false;
+        } else {
+          usePoseTrack = Math.random() < 0.5;
+        }
+
+        if (usePoseTrack) {
+          if (!KOMBO.locks.tema) KOMBO.slots.tema = null;
+          if (!KOMBO.locks.bumbu) KOMBO.slots.bumbu = null;
+          if (!KOMBO.locks.pose) {
+            var solo = DATA.poses.filter(function (p) { return p.id.indexOf('pair') !== 0; });
+            KOMBO.slots.pose = pickRandom(solo.length ? solo : DATA.poses);
+          }
+          var ctxPose = getActiveContextMeta();
+          if (!KOMBO.locks.angle) KOMBO.slots.angle = matchCameraForPose(KOMBO.slots.pose);
+          ['body', 'mimik', 'mood', 'hair'].forEach(function (b) {
+            if (!KOMBO.locks[b]) KOMBO.slots[b] = pickRandom(compatiblePoolForBucket(b, ctxPose));
+          });
+        } else {
+          if (!KOMBO.locks.pose) KOMBO.slots.pose = null;
+          if (!KOMBO.locks.tema) KOMBO.slots.tema = pickRandom(DATA.katalog.filter(function (k) { return k.bucket === 'tema'; }));
+          var ctxScene = getActiveContextMeta();
+          ['bumbu', 'body', 'mimik', 'mood', 'hair', 'angle'].forEach(function (b) {
+            if (!KOMBO.locks[b]) KOMBO.slots[b] = pickRandom(compatiblePoolForBucket(b, ctxScene));
+          });
+        }
+
         if (openDrawer) STATE.workbenchOpen = true;
         renderWorkbench();
         render();
@@ -2250,22 +2548,47 @@
 
       function closeLightbox() { $('lightboxModal').classList.remove('open'); LB_INDEX = -1; }
 
+      var ACTIVE_KAT_KEY = '';
+      function openCatalogModal(key) {
+        var item = DATA.byKey[key];
+        if (!item) return;
+        ACTIVE_KAT_KEY = key;
+        $('kmId').textContent = item.id;
+        $('kmTema').textContent = item.tema;
+        $('kmTitle').textContent = item.nama;
+        $('kmCue').textContent = item.isi;
+        $('kmPrompt').value = item.prompt;
+        var inK = isItemInKombo(item);
+        $('kmAddKomboBtn').textContent = inK ? t('in_studio') : t('add_studio');
+        var isFav = FAVORITES.has(item._key);
+        $('kmFavBtn').textContent = isFav ? t('saved_fav') : t('save_fav');
+        $('katalogModal').classList.add('open');
+      }
+      function closeCatalogModal() { $('katalogModal').classList.remove('open'); ACTIVE_KAT_KEY = ''; }
+
       function toggleFavorite(key) {
         if (FAVORITES.has(key)) { FAVORITES.delete(key); toast(t('toast_fav_del')); }
         else { FAVORITES.add(key); toast(t('toast_fav_add')); }
         localStorage.setItem('hpa_favorites_v1', JSON.stringify(Array.from(FAVORITES)));
         render();
         if (LB_INDEX !== -1) openLightbox(LB_INDEX);
+        if (ACTIVE_KAT_KEY) openCatalogModal(ACTIVE_KAT_KEY);
       }
 
       function addToKomboByKey(key) {
         var item = DATA.byKey[key];
         if (!item) return;
         var slot = getKomboSlotForItem(item);
+        var swapped = resolveXorConflict(slot);
+        if (swapped === false) return;
         KOMBO.slots[slot] = item;
+        if (slot === 'pose' && !KOMBO.locks.angle) {
+          KOMBO.slots.angle = matchCameraForPose(item);
+        }
         renderWorkbench();
         render();
-        toast(t('toast_added', { slot: t('slot_labels')[slot] || slot }));
+        if (swapped.length) toast(t('toast_swapped', { slot: t('slot_labels')[slot] || slot, partner: swapped.join(', ') }));
+        else toast(t('toast_added', { slot: t('slot_labels')[slot] || slot }));
       }
 
       function switchTab(nextTab) {
@@ -2413,9 +2736,11 @@
           var copyKat = e.target.closest('[data-copy-kat]');
           if (copyKat) {
             var it = DATA.byKey[copyKat.dataset.copyKat];
-            if (it) copyText(it.nama + ' — ' + it.isi);
+            if (it) copyText(it.prompt || it.isi);
             return;
           }
+          var openKat = e.target.closest('[data-open-kat]');
+          if (openKat) { openCatalogModal(openKat.dataset.openKat); return; }
           var lbBtn = e.target.closest('[data-open-lb]');
           if (lbBtn) openLightbox(Number(lbBtn.dataset.openLb));
         });
@@ -2438,6 +2763,17 @@
         $('wbPromptFormat').onchange = function () { $('wbPromptText').value = buildKomboPrompt(); };
         $('wbPromptLang').onchange = function () { $('wbPromptText').value = buildKomboPrompt(); };
         $('wbIdentityMode').onchange = function () { $('wbPromptText').value = buildKomboPrompt(); };
+        $('wbStudioMode').onchange = function () {
+          if (this.value === 'pose_ref' && KOMBO.locks.tema) {
+            toast(t('toast_unlock_first', { partner: t('slot_labels').tema, slot: t('slot_labels').pose }));
+            return;
+          }
+          if (this.value === 'scene_catalog' && KOMBO.locks.pose) {
+            toast(t('toast_unlock_first', { partner: t('slot_labels').pose, slot: t('slot_labels').tema }));
+            return;
+          }
+          rollRandomKombo(false);
+        };
         $('wbCopyPromptBtn').onclick = function () { copyText($('wbPromptText').value); };
         $('wbCopyJsonBtn').onclick = function () {
           var out = {};
@@ -2453,7 +2789,15 @@
           var rl = e.target.closest('[data-roll-slot]');
           if (rl) { rollSingleSlot(rl.dataset.rollSlot); return; }
           var lk = e.target.closest('[data-lock-slot]');
-          if (lk) { KOMBO.locks[lk.dataset.lockSlot] = !KOMBO.locks[lk.dataset.lockSlot]; renderWorkbench(); return; }
+          if (lk) {
+            var sk = lk.dataset.lockSlot;
+            var nextLock = !KOMBO.locks[sk];
+            if (nextLock && KOMBO.slots[sk] && resolveXorConflict(sk) === false) return;
+            KOMBO.locks[sk] = nextLock;
+            renderWorkbench();
+            render();
+            return;
+          }
           var cl = e.target.closest('[data-clear-slot]');
           if (cl) { KOMBO.slots[cl.dataset.clearSlot] = null; renderWorkbench(); render(); }
         });
@@ -2508,10 +2852,18 @@
         $('mcpModal').addEventListener('click', function (e) { if (e.target === $('mcpModal')) $('mcpModal').classList.remove('open'); });
         $('copyMcpBtn').onclick = function () { copyText($('mcpUrlCode').textContent); };
 
+        $('kmCloseBtn').onclick = closeCatalogModal;
+        $('katalogModal').addEventListener('click', function (e) { if (e.target === $('katalogModal')) closeCatalogModal(); });
+        $('kmCopyPromptBtn').onclick = function () { copyText($('kmPrompt').value); };
+        $('kmCopyCueBtn').onclick = function () { copyText($('kmCue').textContent); };
+        $('kmAddKomboBtn').onclick = function () { if (ACTIVE_KAT_KEY) { addToKomboByKey(ACTIVE_KAT_KEY); openCatalogModal(ACTIVE_KAT_KEY); } };
+        $('kmFavBtn').onclick = function () { if (ACTIVE_KAT_KEY) toggleFavorite(ACTIVE_KAT_KEY); };
+
         document.addEventListener('keydown', function (e) {
           if (e.key === '/' && document.activeElement !== $('searchInput') && document.activeElement.tagName !== 'TEXTAREA') {
             e.preventDefault(); $('searchInput').focus();
           }
+          if (e.key === 'Escape' && $('katalogModal').classList.contains('open')) closeCatalogModal();
           if ($('lightboxModal').classList.contains('open')) {
             if (e.key === 'Escape') closeLightbox();
             if (e.key === 'ArrowLeft' && LB_INDEX > 0) openLightbox(LB_INDEX - 1);
@@ -2530,7 +2882,7 @@
       renderWorkbench();
       showSkeleton();
 
-      fetch('/api/data')
+      fetch('/api/data?v=2', { cache: 'no-cache' })
         .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
         .then(function (raw) { normalizeData(raw); renderWorkbench(); render(); })
         .catch(function (err) {
