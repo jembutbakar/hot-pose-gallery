@@ -53,7 +53,7 @@ function callTool(name, args = {}) {
     const clean = (t) => String(t || "").replace(/bra and briefs|lingerie|sexy|hot|spicy|sultry|nude|naked|erotic/gi, "").replace(/内衣套装/g,"贴身套装").replace(/内衣/g,"贴身衣物").trim();
     const prompt = [
       "请根据提供的参考图，生成一张完整的真实人物照片：",
-      "• 人物：保持参考图人物的脸型、五官、发型和发色一致，肤色统一，皮肤真实自然，无纹身，保留小巧的银色肚脐钉。",
+      "• 人物：保持参考图人物的脸型、五官、发型和发色一致，肤色统一，皮肤真实自然。",
       `• 场景：普通卧室，温暖的窗边光，带生活气息的道具为动作提供理由，随手拍的真实感。`,
       `• 姿势：按照姿势参考图摆姿势（${libPose.name || "性感站姿"}，${libPose.angle || "正面"}），侧身或侧坐构图优先，腰线拉成柔和曲线，脖颈拉长，下巴微收，目光看向镜头，嘴唇微张。`,
       character ? `• 服装：按照角色参考卡的整套服装和配饰穿着（${clean(character.name) || "时尚造型"}），保留丝袜层，浅色平衡。` : `• 服装：穿上服装参考图的整套服装和配饰（${clean(costume.name) || "时尚套装"}），保留丝袜层，浅色平衡，品类词中性。`,
