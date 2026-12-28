@@ -18,7 +18,7 @@ code{color:#ffd166}footer{color:#776d82;font-size:13px;max-width:1200px;margin:a
 <div class="mcp">MCP remote (colok ke Muse lo): <code id="mcp"></code><br>
 <span style="color:#a79cae">Tools: search_poses · search_costumes · search_characters · random_combo · get_stats</span></div>
 <div class="bar">
-<button data-k="poses" class="on">Pose</button><button data-k="costumes">Outfit</button><button data-k="characters">Character</button>
+<button data-k="poses" class="on">Pose</button><button data-k="costumes">Outfit</button><button data-k="characters">Character</button><button data-k="katalog">Katalog</button><button id="rk">Random Kombo</button>
 <input id="q" placeholder="cari: lingerie, duck, corset, bikini..."><span id="n"></span>
 </div></header>
 <main><div class="grid" id="g"></div></main>
@@ -29,8 +29,9 @@ let D={},kind='poses';
 const g=document.getElementById('g'),q=document.getElementById('q'),n=document.getElementById('n');
 function render(){const s=q.value.toLowerCase();const items=(D[kind]||[]).filter(it=>JSON.stringify(it).toLowerCase().includes(s)).slice(0,240);
 n.textContent=items.length+' tampil';
-g.innerHTML=items.map(it=>`<div class="card"><img loading="lazy" src="${it.thumbnail_url||it.image_url}" alt=""><div class="t"><div class="id">${it.id}</div>${it.name_en||it.title_en||it.name||''}<br><span style="color:#a79cae">${it.category_en||it.system_en||''} ${it.angle_en||''}</span></div></div>`).join('');}
-fetch('/data.json').then(r=>r.json()).then(d=>{D=d;render();});
+g.innerHTML=items.map(it=>it.tema?`<div class="card"><div class="t"><div class="id">${it.tema}</div><b>${it.nama}</b><br><span style="color:#a79cae">${it.isi}</span></div></div>`:`<div class="card"><img loading="lazy" src="${it.thumbnail_url||it.image_url}" alt=""><div class="t"><div class="id">${it.id}</div>${it.name_en||it.title_en||it.name||''}<br><span style="color:#a79cae">${it.category_en||it.system_en||''} ${it.angle_en||''}</span></div></div>`).join('');}
+Promise.all([fetch('/data.json').then(r=>r.json()),fetch('/katalog.json').then(r=>r.json())]).then(([d,k])=>{D=d;D.katalog=k;render();});
 document.querySelectorAll('button[data-k]').forEach(b=>b.onclick=()=>{document.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');kind=b.dataset.k;render();});
 q.oninput=render;
+document.getElementById('rk').onclick=async()=>{const r=await fetch('/mcp',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/call',params:{name:'random_kombo',arguments:{}}})});const d=(await r.json()).result.structuredContent;g.innerHTML=`<div class="card" style="grid-column:1/-1"><div class="t"><div class="id">RANDOM KOMBO</div><b>${d.pose.tema}: ${d.pose.nama}</b><br>Bumbu: ${d.bumbu.nama} · Mimik: ${d.mimik.nama} · Body: ${d.body.nama} · Angle: ${d.angle.nama}<br>Outfit: ${d.costume.name_en||d.costume.name} (${d.costume.id})<pre style="white-space:pre-wrap;color:#ffd166">${d.prompt}</pre><button onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent)">Copy prompt</button></div></div>`;n.textContent='1 kombo';};
 </script></body></html>
