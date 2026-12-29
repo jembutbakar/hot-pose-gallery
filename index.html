@@ -936,9 +936,9 @@
           nav_catalog: 'Modeling Catalog',
           tab_overview: 'Overview',
           tab_favorites: 'Saved Favorites',
-          tab_poses: 'Pose Library',
+          tab_poses: 'Pose Library (merged)',
           tab_costumes: 'Wardrobe Sets',
-          tab_characters: 'Lookbook Sheets',
+          tab_characters: 'Outfit Sheets (220)',
           tab_tema: 'Scene Themes',
           tab_mimik: 'Expressions & Gaze',
           tab_body: 'Body Mechanics',
@@ -1336,28 +1336,19 @@
         { id: 'costumes', i18n: 'tab_costumes', icon: '❖' },
         { id: 'characters', i18n: 'tab_characters', icon: '▣' }
       ];
+      // Grill rombak 29 Dec 2026: scene themes merged into Pose Library (MCP),
+      // katalog third slot = mimik/body/bumbu only.
       var KATALOG_TABS = [
-        { id: 'tema', i18n: 'tab_tema', icon: '◫' },
         { id: 'mimik', i18n: 'tab_mimik', icon: '◉' },
         { id: 'body', i18n: 'tab_body', icon: '⌖' },
-        { id: 'mood', i18n: 'tab_mood', icon: '☀' },
-        { id: 'hair', i18n: 'tab_hair', icon: '〰' },
-        { id: 'angle', i18n: 'tab_angle', icon: '◰' },
-        { id: 'bumbu', i18n: 'tab_bumbu', icon: '⚡' },
-        { id: 'katalog', i18n: 'tab_katalog', icon: '▤' }
+        { id: 'bumbu', i18n: 'tab_bumbu', icon: '⚡' }
       ];
       var VALID_TABS = ['overview', 'favorites', 'poses', 'costumes', 'characters', 'tema', 'mimik', 'body', 'mood', 'hair', 'angle', 'bumbu', 'katalog'];
+      // 3-stack anhao: outfit sheet + pose + ONE katalog (mimik/body/bumbu)
       var KOMBO_SLOTS = [
         { key: 'character', kind: 'visual' },
-        { key: 'costume', kind: 'visual' },
         { key: 'pose', kind: 'visual' },
-        { key: 'tema', kind: 'katalog' },
-        { key: 'mimik', kind: 'katalog' },
-        { key: 'body', kind: 'katalog' },
-        { key: 'mood', kind: 'katalog' },
-        { key: 'hair', kind: 'katalog' },
-        { key: 'angle', kind: 'katalog' },
-        { key: 'bumbu', kind: 'katalog' }
+        { key: 'mimik', kind: 'katalog' }
       ];
       var ANGLE_ORDER = ['Front', '3/4 view', 'Side', 'High angle', 'Low angle', 'Back'];
       var COSTUME_KW = ['Black', 'White', 'Red', 'Pink', 'Blue', 'Purple', 'Green', 'Gold', 'Silver', 'Silk', 'Satin', 'Lace', 'Mesh', 'Stockings', 'Heels', 'Corset', 'Kimono', 'Maid', 'Dress', 'Skirt', 'Choker', 'Ribbon', 'Resort', 'Swimwear'];
@@ -2411,56 +2402,24 @@
       }
 
       function rollRandomKombo(openDrawer) {
-        var studioMode = ($('wbStudioMode') && $('wbStudioMode').value) || 'auto';
-
-        // Track A: Lookbook XOR Wardrobe
-        if (KOMBO.locks.character) {
-          if (!KOMBO.locks.costume) KOMBO.slots.costume = null;
-        } else if (KOMBO.locks.costume) {
-          KOMBO.slots.character = null;
-        } else if (Math.random() < 0.35) {
-          KOMBO.slots.character = pickRandom(DATA.characters);
-          KOMBO.slots.costume = null;
-        } else {
-          KOMBO.slots.character = null;
-          KOMBO.slots.costume = pickRandom(DATA.costumes);
+        // 3-stack: character outfit sheet + pose + ONE katalog mimik/body/bumbu.
+        // Medium default: pose 18+ allowed, outfit not double-hot (swim/bikini titles re-rolled).
+        if (!KOMBO.locks.character) KOMBO.slots.character = pickRandom(DATA.characters);
+        KOMBO.slots.costume = null; KOMBO.slots.tema = null; KOMBO.slots.mood = null;
+        KOMBO.slots.hair = null; KOMBO.slots.angle = null; KOMBO.slots.body = null; KOMBO.slots.bumbu = null;
+        if (!KOMBO.locks.pose) {
+          var solo = DATA.poses.filter(function (p) { return p.id.indexOf('pair') !== 0; });
+          KOMBO.slots.pose = pickRandom(solo.length ? solo : DATA.poses);
         }
-
-        // Track B: Pose Library XOR Scene Theme
-        var usePoseTrack;
-        if (KOMBO.locks.pose && !KOMBO.locks.tema) {
-          usePoseTrack = true;
-        } else if (KOMBO.locks.tema || KOMBO.locks.bumbu) {
-          usePoseTrack = false;
-        } else if (studioMode === 'pose_ref') {
-          usePoseTrack = true;
-        } else if (studioMode === 'scene_catalog') {
-          usePoseTrack = false;
-        } else {
-          usePoseTrack = Math.random() < 0.5;
+        var outfitHot = KOMBO.slots.character && /swim|bikini/i.test(KOMBO.slots.character.title_en || '');
+        if (outfitHot && KOMBO.slots.pose && KOMBO.slots.pose.is_nsfw && !KOMBO.locks.character) {
+          var calm = DATA.characters.filter(function (c) { return !/swim|bikini/i.test(c.title_en || ''); });
+          if (calm.length) KOMBO.slots.character = pickRandom(calm);
         }
-
-        if (usePoseTrack) {
-          if (!KOMBO.locks.tema) KOMBO.slots.tema = null;
-          if (!KOMBO.locks.bumbu) KOMBO.slots.bumbu = null;
-          if (!KOMBO.locks.pose) {
-            var solo = DATA.poses.filter(function (p) { return p.id.indexOf('pair') !== 0; });
-            KOMBO.slots.pose = pickRandom(solo.length ? solo : DATA.poses);
-          }
-          var ctxPose = getActiveContextMeta();
-          if (!KOMBO.locks.angle) KOMBO.slots.angle = matchCameraForPose(KOMBO.slots.pose);
-          ['body', 'mimik', 'mood', 'hair'].forEach(function (b) {
-            if (!KOMBO.locks[b]) KOMBO.slots[b] = pickRandom(compatiblePoolForBucket(b, ctxPose));
-          });
-        } else {
-          if (!KOMBO.locks.pose) KOMBO.slots.pose = null;
-          if (!KOMBO.locks.tema) KOMBO.slots.tema = pickRandom(DATA.katalog.filter(function (k) { return k.bucket === 'tema'; }));
-          var ctxScene = getActiveContextMeta();
-          ['bumbu', 'body', 'mimik', 'mood', 'hair', 'angle'].forEach(function (b) {
-            if (!KOMBO.locks[b]) KOMBO.slots[b] = pickRandom(compatiblePoolForBucket(b, ctxScene));
-          });
+        if (!KOMBO.locks.mimik) {
+          var pool = DATA.katalog.filter(function (k) { return ['mimik', 'body', 'bumbu'].indexOf(k.bucket) !== -1; });
+          KOMBO.slots.mimik = pickRandom(pool);
         }
-
         if (openDrawer) STATE.workbenchOpen = true;
         renderWorkbench();
         render();
