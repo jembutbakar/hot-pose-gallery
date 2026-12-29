@@ -1582,6 +1582,24 @@
           DATA.byKey[obj._key] = obj;
           return obj;
         });
+
+        // Merged pose library: katalog scene themes as text-geometry pose cards.
+        var HOT_RE = /lying|prone|kneel|hips out|looking back|arch|bridge|duck|recline/i;
+        DATA.katalog.filter(function (k) { return k.bucket === 'tema'; }).forEach(function (k, i) {
+          var g = (k.raw && k.raw.geometry) || {};
+          var posture = g.posture || 'general';
+          var nsfw = ['lying', 'kneeling', 'backview'].indexOf(posture) !== -1 || HOT_RE.test((g.geometry_en || '') + ' ' + k.nama);
+          var obj = {
+            _idx: 10000 + i, _kind: 'poses', _key: 'poses:' + k.id, id: k.id, shortId: k.id,
+            system: 'Katalog Tema', category: k.tema, angle: g.camera || '', groupId: k.id,
+            tags: [nsfw ? '18+' : 'SFW', posture], thumb: '', full: '', depthThumb: '', depthFull: '',
+            is_nsfw: nsfw, geometryZh: g.geometry_zh || '', geometryEn: g.geometry_en || '',
+            _search: [k.id, k.nama, k.tema, g.geometry_en || '', nsfw ? '18+' : 'sfw'].join(' ').toLowerCase(),
+            raw: k.raw
+          };
+          DATA.byKey[obj._key] = obj;
+          DATA.poses.push(obj);
+        });
       }
 
       function applyThemeAndLang() {
@@ -1928,7 +1946,7 @@
           '</div>' +
           '<div class="card-media ' + (useDepth ? 'depth-bg' : '') + '" data-open-lb="' + entryIdx + '">' +
             (inKombo ? '<span class="selected-pill">' + esc(t('in_studio')) + '</span>' : '') +
-            (imgUrl ? '<img loading="lazy" referrerpolicy="no-referrer" src="' + esc(imgUrl) + '" alt="' + esc(title) + '"><div class="img-fallback" style="display:none">Image unavailable</div>' : '<div class="img-fallback">No preview</div>') +
+            (imgUrl ? '<img loading="lazy" referrerpolicy="no-referrer" src="' + esc(imgUrl) + '" alt="' + esc(title) + '"><div class="img-fallback" style="display:none">Image unavailable</div>' : '<div class="img-fallback" style="padding:18px;text-align:left;line-height:1.7"><b>' + (item.is_nsfw ? '18+' : 'SFW') + '</b><br>' + esc(item.geometryZh || item.geometryEn || title) + '</div>') +
           '</div>' +
           '<div class="card-body">' +
             '<div class="card-title">' + esc(title) + '</div>' +
