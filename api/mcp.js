@@ -175,24 +175,27 @@ function compose({ character, costume, pose, tema, modifier, identity, lang }) {
   const refNo = (role) => refs.find((r) => r.role === role)?.index;
 
   const en = [], zh = [];
+  // Template adapted from anhao compose_character_recipe (studied live 29 Dec 2026):
+  // character opening, full preserve list, outfit name as auxiliary only, pose mannequin
+  // as action hint with real-person skin, faceless display without identity, style line.
   en.push(`Generate one cohesive photorealistic portrait image based on the ${refs.length} reference image(s) in order:`);
-  zh.push(`请根据以下 ${refs.length} 张参考图按顺序生成一张完整写实的人像照片：`);
+  zh.push(character ? "请根据提供的角色设定参考，生成一张完整的真实人物照片：" : `请根据以下 ${refs.length} 张参考图按顺序生成一张完整写实的人像照片：`);
   if (identity && !character) {
     en.push(`• Subject (Image ${refNo("subject")}): Preserve this person's face, hairstyle and natural skin texture exactly.`);
     zh.push(`• 人物（图${refNo("subject")}）：严格保留此人的面部、发型与自然肤质。`);
   }
   if (character) {
     const keepOutfit = !costume;
-    en.push(`• Character Sheet (Image ${refNo("character_sheet")}): Multi-view sheet of one single character (${clean(character.name_en)} · ${clean(character.title_en)}), NOT multiple people. Preserve face, hairstyle (${clean(character.hair_en || "")}), body proportions${keepOutfit ? ` and the complete outfit: ${clean(character.outfit_summary_en || character.title_en)}` : "; replace the outfit with the costume reference below"}. Do not copy grid lines, swatches or text labels.`);
-    zh.push(`• 角色造型卡（图${refNo("character_sheet")}）：同一角色的三视图造型卡（${clean(character.title)}），不是多人。保留面部、发型（${clean(character.hair || "")}）与身材比例${keepOutfit ? `，完整服装为：${clean(character.outfit_summary || character.title)}` : "，服装替换为下方服装参考"}。不要复制网格、色卡与文字标签。`);
+    en.push(`• Character Sheet (Image ${refNo("character_sheet")}): Multi-view turnaround sheet of one single character (${clean(character.name_en)} · ${clean(character.title_en)}), NOT multiple people. Strictly keep this character's face shape, facial features, hairstyle (${clean(character.hair_en || "")}), hair color, skin tone, and body proportions${keepOutfit ? `, and the complete outfit, hosiery, footwear, and accessories: ${clean(character.outfit_summary_en || character.title_en)}` : "; replace the outfit with the costume reference below"}. Do not copy the sheet's grid borders, color swatches, or text labels — output a single cohesive artwork.`);
+    zh.push(`• 角色设定卡：图${refNo("character_sheet")}是一张同一位角色的设定参考卡（${clean(character.name)} · ${clean(character.title)}）（包含多视角三视图与细节，不是多个人物）。请严格保持该角色的脸型、五官、发型（${clean(character.hair || "")}）、发色、肤色与身材比例一致${keepOutfit ? `，完整服装为：${clean(character.outfit_summary || character.title)}` : "；服装改穿下方服装参考图中的整套穿搭"}；不要复制角色卡的网格排版、边框或文字标签，仅生成单张完整成图。`);
   }
   if (costume) {
-    en.push(`• Outfit (Image ${refNo("costume")}): Dress the subject in the complete outfit from Image ${refNo("costume")} (${clean(costume.english_keywords || costume.name_en)}), matching cut, color, fabric and accessories.`);
-    zh.push(`• 服装（图${refNo("costume")}）：穿戴图${refNo("costume")}的完整服装（${clean(costume.name)}），版型、配色、面料与配饰保持一致。`);
+    en.push(`• Outfit (Image ${refNo("costume")}): Dress the character in the complete outfit and accessories shown in Image ${refNo("costume")} (${clean(costume.english_keywords || costume.name_en)}), faithfully matching every color, cut, fabric texture, and accessory.`);
+    zh.push(`• 服装：让人物穿上图${refNo("costume")}中展示的整套服装和配饰（参考名称：${clean(costume.name)}），每件单品的颜色、款式、面料与配饰都以图${refNo("costume")}为准，名称仅作辅助说明。`);
   }
   if (pose) {
-    en.push(`• Pose & Framing (Image ${refNo("pose")}): Follow the body pose and camera angle in Image ${refNo("pose")} (${clean(pose.name_en)}, ${clean(pose.angle_en)}). Use it strictly as pose guidance, never render a mannequin or depth surface.`);
-    zh.push(`• 姿势与构图（图${refNo("pose")}）：严格遵循图${refNo("pose")}的身体姿态与镜头角度（${clean(pose.name)}，${clean(pose.angle || "")}），仅作姿态参考，不要渲染成人台或深度图表面。`);
+    en.push(`• Pose & Framing (Image ${refNo("pose")}): Follow the body pose and camera angle in Image ${refNo("pose")} (${clean(pose.name_en)}, ${clean(pose.angle_en)}). Use Image ${refNo("pose")} strictly as pose/composition guidance — render a realistic character${costume ? `, wearing the outfit from Image ${refNo("costume")}` : character ? ", wearing the full outfit from the character sheet" : ""}, never a gray 3D mannequin or depth map surface.`);
+    zh.push(`• 姿势：按照图${refNo("pose")}中人体模型的动作和镜头角度摆姿势（${clean(pose.name)}，${clean(pose.angle || "")}）；图${refNo("pose")}只是动作示意，最终画面中的人物是真人，皮肤真实自然${costume ? `，穿着图${refNo("costume")}的服装` : character ? "，穿着角色卡的完整服装" : ""}。`);
     if (tema) { // tema demoted to scene only, its action must not fight pose geometry
       en.push(`• Scene: ${tema.geometry.scene_en}, soft natural light.`);
       zh.push(`• 场景：${tema.geometry.scene_zh}，柔和自然光。`);
@@ -205,8 +208,14 @@ function compose({ character, costume, pose, tema, modifier, identity, lang }) {
     en.push(`• ${modifier.bucket === "mimik" ? "Expression & Gaze" : modifier.bucket === "hair" ? "Hair" : "Body Line"}: ${clean(modifier.geometry.action_en)}`);
     zh.push(`• ${modifier.bucket === "mimik" ? "面部神态" : modifier.bucket === "hair" ? "发型" : "体态线条"}：${modifier.geometry.geometry_zh}`);
   }
-  en.push("• Style: Commercial portrait photography, 85mm lens, natural soft lighting, authentic skin and fabric detail, balanced anatomy, natural hands. No text, labels, watermarks or collage borders.");
-  zh.push("• 风格：商业人像摄影，85mm 镜头，柔和自然光，真实肤质与面料细节，比例自然，手部自然。画面无文字、标签、水印与拼贴边框。");
+  if (costume && pose && !character && !identity) {
+    en.push("• Faceless Display: Render an adult fashion model with natural uniform skin tone and no facial features, wearing the reference outfit cleanly.");
+    zh.push("• 无脸展示：人物为成年时尚模特，肤色自然均匀，不呈现面部五官，干净地穿着参考服装。");
+  }
+  en.push("• Style: Commercial portrait photography, 85mm lens, natural soft lighting, authentic skin texture and fabric details, 8k crisp detail. Balanced anatomy, natural hands, cohesive lighting.");
+  en.push("No text, labels, watermarks, or collage borders in the final image.");
+  zh.push("• 风格：写实商业摄影级质感，85mm 人像镜头，自然柔和光影，真实肌肤纹理与织物细节，8k 高清画质。人物比例协调，手部与五官自然，光影统一。");
+  zh.push("画面中没有任何文字、标志或水印。");
   const prompt_en = en.join("\n"), prompt_zh = zh.join("\n");
   return {
     reference_images: refs,
