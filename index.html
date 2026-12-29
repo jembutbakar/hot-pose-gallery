@@ -1583,7 +1583,7 @@
             tema: String(it.tema || 'General').trim(),
             nama: String(it.nama || '').trim(),
             isi: String(it.isi || '').trim(),
-            prompt: String(it.prompt || it.isi || '').trim(),
+            prompt: String((it.geometry && it.geometry.geometry_en) || it.isi || '').trim(), promptZh: String((it.geometry && it.geometry.geometry_zh) || '').trim(),
             sumber: String(it.sumber || '').trim(),
             _search: [id, it.tema, it.nama, it.isi, it.prompt || '', it.sumber].join(' ').toLowerCase(),
             raw: it
@@ -1967,7 +1967,7 @@
           '<div class="kcard-isi">' + esc(item.isi) + '</div>' +
           '<div class="kcard-prompt-box" data-open-kat="' + esc(item._key) + '" title="' + esc(t('ready_prompt_label')) + '">' +
             '<span class="kcard-prompt-lbl">' + esc(t('ready_prompt_label')) + '</span>' +
-            '<div class="kcard-prompt-txt">' + esc(item.prompt) + '</div>' +
+            '<div class="kcard-prompt-txt">' + esc(STATE.lang === 'zh' && item.promptZh ? item.promptZh : item.prompt) + '</div>' +
           '</div>' +
           (item.sumber ? '<div class="kcard-sumber">' + esc(item.id) + ' · ' + esc(item.sumber) + '</div>' : '') +
           '<div class="card-actions">' +
@@ -2557,7 +2557,7 @@
         $('kmTema').textContent = item.tema;
         $('kmTitle').textContent = item.nama;
         $('kmCue').textContent = item.isi;
-        $('kmPrompt').value = item.prompt;
+        $('kmPrompt').value = (STATE.lang === 'zh' && item.promptZh) ? item.promptZh : item.prompt;
         var inK = isItemInKombo(item);
         $('kmAddKomboBtn').textContent = inK ? t('in_studio') : t('add_studio');
         var isFav = FAVORITES.has(item._key);

@@ -1,9 +1,9 @@
 import json, re, pathlib
 root=pathlib.Path.home()/'workspace/hot-gallery'
 # 1) restore anhao metadata by id into data.json (keep our subset)
-meta=json.loads(pathlib.Path('/tmp/anhao-meta.json').read_text())
+meta=json.loads(pathlib.Path('/tmp/anhao-meta.json').read_text()) if pathlib.Path('/tmp/anhao-meta.json').exists() else None
 data=json.loads((root/'data.json').read_text())
-for key in ['poses','costumes','characters']:
+for key in (['poses','costumes','characters'] if meta else []):
     by={x['id']:x for x in meta[key]}
     merged=[]
     for item in data[key]:
@@ -44,7 +44,8 @@ def infer(e):
     elif re.search(r'back-view|back view|back to (the )?camera|over-shoulder|over-the-shoulder|from behind',t): posture='backview'
     elif re.search(r'close-up|chest-up|portrait|selfie|collarbone',t) and e['bucket'] in ('tema','body','mimik'): posture='closeup'
     elif re.search(r'\b(stand|standing|walk|stride|twirl|lean)\b',t): posture='standing'
-    else: posture='general'
+    else:
+        posture={'Studio Lounge':'sitting','Poolside & Resort':'standing','Mirror':'standing','Action & Candid':'standing','Photoshoot':'standing','Editorial Glamour':'standing','Bold Editorial':'standing','Playful & Coquette':'standing','Post-Workout Glow':'standing','Natural Active Glow':'standing','High-Contrast Dramatic':'standing','Quiet Studio Moments':'sitting','Props':'standing','Rainy Street Editorial':'standing','Window & Natural Light':'standing','Spa & Morning Routine':'sitting'}.get(e['tema'],'general')
     if 'low angle' in t or 'low-angle' in t: camera='low'
     elif 'high angle' in t or 'high-angle' in t or 'from above' in t: camera='high'
     elif posture=='backview': camera='back'
