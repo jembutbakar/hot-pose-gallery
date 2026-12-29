@@ -74,8 +74,8 @@ const TOOLS = [
   { name: "list_tema", description: "List catalog themes with entry counts.", inputSchema: { type: "object", properties: {} } },
   { name: "get_item_detail", description: "Fetch one exact item by type + ID with full metadata.", inputSchema: { type: "object", properties: { type: { type: "string", enum: ["character", "pose", "costume", "katalog"] }, id: { type: "string" } }, required: ["type", "id"] } },
   { name: "compose_recipe", description: "Compose exact IDs into ordered reference images + one clean prompt. Character XOR costume-as-identity, pose library geometry XOR tema geometry (tema becomes scene only when both given), at most ONE modifier (mimik/body/bumbu/hair). Incompatible modifier is dropped with a reason, never stacked.", inputSchema: { type: "object", properties: { character_id: { type: "string" }, costume_id: { type: "string" }, pose_id: { type: "string" }, tema_id: { type: "string" }, modifier_id: { type: "string" }, identity: { type: "boolean", description: "true = Image 1 is the user's subject reference, preserve identity" }, lang: { type: "string", enum: ["en", "zh"] } } } },
-  { name: "random_kombo", description: "Random IDs composed through the same compose_recipe core: one geometry source, one outfit source, at most one compatible modifier, one clean-language prompt.", inputSchema: { type: "object", properties: { tema: { type: "string" }, mode: { type: "string", enum: ["auto", "pose_ref", "scene_catalog"] }, identity: { type: "boolean" }, lang: { type: "string", enum: ["en", "zh"] } } } },
-  { name: "random_combo", description: "Random pose + costume/character through compose_recipe core.", inputSchema: { type: "object", properties: { identity: { type: "boolean" }, lang: { type: "string", enum: ["en", "zh"] } } } },
+  { name: "random_kombo", description: "Random IDs composed through the same compose_recipe core: one geometry source, one outfit source, at most one compatible modifier, one clean-language prompt.", inputSchema: { type: "object", properties: { tema: { type: "string" }, mode: { type: "string", enum: ["auto", "pose_ref", "scene_catalog"] }, identity: { type: "boolean" }, level: { type: "string", enum: ["safe", "hot"], description: "safe (default) = gate-friendly pools, one star only; hot = full 18+ pool, gate risk high" }, lang: { type: "string", enum: ["en", "zh"] } } } },
+  { name: "random_combo", description: "Random pose + costume/character through compose_recipe core. level safe default.", inputSchema: { type: "object", properties: { identity: { type: "boolean" }, level: { type: "string", enum: ["safe", "hot"] }, lang: { type: "string", enum: ["en", "zh"] } } } },
 ];
 
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
@@ -137,6 +137,27 @@ function compatibleModifiers(ctx) {
     .filter((m) => modifierVerdict(m, ctx).ok);
 }
 
+
+// ---------- gate risk: combination level, learned from live gate tests 29 Dec 2026 ----------
+// A random zh (char_387+KAT-286) gate, B exact bunny+hips-out low-angle gate,
+// anhao random gown couple tembus. Gate follows outfit level x pose level, not prompt cleanliness.
+function gateRisk({ character, costume, pose, tema }) {
+  let score = 0; const reasons = [];
+  const outfit = [costume?.id, costume?.name_en, costume?.english_keywords, character?.title_en, character?.category].filter(Boolean).join(" ").toLowerCase();
+  if (/lng-|sxy-|bunny|lingerie|bra|briefs|lace two-piece|兔女郎/.test(outfit)) { score += 2; reasons.push("outfit level high"); }
+  else if (/swim|bikini|mini|slip|cami|泳装/.test(outfit)) { score += 1; reasons.push("outfit level mid"); }
+  const poseText = [pose?.name_en, pose?.category_en, pose?.angle_en].filter(Boolean).join(" ").toLowerCase();
+  if (/lying|prone|kneel|hips out|looking back|low angle/.test(poseText)) { score += 2; reasons.push("pose level high"); }
+  else if (/sitting|side|three-quarter|3\/4/.test(poseText)) { score += 1; reasons.push("pose level mid"); }
+  if (tema && ["lying", "kneeling", "backview"].includes(tema.geometry.posture)) { score += 2; reasons.push("tema posture " + tema.geometry.posture); }
+  else if (tema && tema.geometry.posture === "sitting") { score += 1; reasons.push("tema posture sitting"); }
+  return { score, level: score >= 4 ? "high" : score >= 2 ? "medium" : "low", reasons };
+}
+function isSafeCostume(c) { return !/^(lng-|sxy-|gia-anime-sxy|gia-anime-lng)/i.test(c.id) && !/bunny|lingerie|bra and briefs/i.test(c.name_en + " " + (c.english_keywords || "")); }
+function isSafeCharacter(c) { return !/swim|bikini/i.test(c.title_en || ""); }
+function isSafePose(p) { return !/^pair/i.test(p.id) && !/lying|prone|kneel|hips out/i.test(p.name_en + " " + p.category_en) && p.angle_en !== "Low angle"; }
+function isSafeTema(e) { return ["standing", "sitting", "closeup", "general"].includes(e.geometry.posture); }
+
 // ---------- compose core: one template, one language, ordered references ----------
 function compose({ character, costume, pose, tema, modifier, identity, lang }) {
   const ctx = contextTags({ character, costume, pose, tema });
@@ -191,6 +212,7 @@ function compose({ character, costume, pose, tema, modifier, identity, lang }) {
     reference_images: refs,
     character: character || null, costume: costume || null, library_pose: pose || null,
     tema: tema || null, modifier: modifier || null, dropped_modifier: dropped,
+    gate_risk: gateRisk({ character, costume, pose, tema }),
     anti_collision: {
       outfit_source: character ? (costume ? "character+costume_override" : "character") : "costume",
       pose_source: pose ? "library_pose" : "tema_geometry",
@@ -234,14 +256,19 @@ function callTool(name, args = {}) {
     return compose({ character, costume, pose, tema, modifier, identity: !!args.identity, lang: args.lang });
   }
   if (name === "random_kombo" || name === "random_combo") {
+    const safe = args.level !== "hot";
+    const charPool = safe ? data.characters.filter(isSafeCharacter) : data.characters;
+    const costumePool = safe ? data.costumes.filter(isSafeCostume) : data.costumes;
     const useCharacter = Math.random() < 0.4;
-    const character = useCharacter ? pick(data.characters) : null;
-    const costume = useCharacter ? null : pick(data.costumes);
+    const character = useCharacter ? pick(charPool) : null;
+    const costume = useCharacter ? null : pick(costumePool);
     let pose = null, tema = null;
     if (name === "random_combo" || args.mode === "pose_ref" || (args.mode !== "scene_catalog" && !args.tema && Math.random() < 0.5)) {
-      pose = pick(data.poses.filter((x) => !/^pair/i.test(x.id)));
+      const pool = data.poses.filter((x) => !/^pair/i.test(x.id) && (!safe || isSafePose(x)));
+      pose = pick(pool);
     } else {
-      const pool = args.tema ? byBucket("tema").filter((e) => e.tema.toLowerCase().includes(String(args.tema).toLowerCase())) : byBucket("tema");
+      let pool = args.tema ? byBucket("tema").filter((e) => e.tema.toLowerCase().includes(String(args.tema).toLowerCase())) : byBucket("tema");
+      if (safe) { const s = pool.filter(isSafeTema); if (s.length) pool = s; }
       tema = pick(pool.length ? pool : byBucket("tema"));
     }
     const ctx = contextTags({ character, costume, pose, tema });
