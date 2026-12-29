@@ -960,7 +960,7 @@
           nav_catalog: 'Modeling Catalog',
           tab_overview: 'Overview',
           tab_favorites: 'Saved Favorites',
-          tab_poses: 'Pose Library (merged)',
+          tab_poses: 'Pose Library (merged)', tab_mastered: 'Mastered Poses (109)',
           tab_costumes: 'Wardrobe Sets',
           tab_characters: 'Outfit Sheets (220)',
           tab_tema: 'Scene Themes',
@@ -1063,7 +1063,7 @@
           nav_catalog: 'Katalog Modeling',
           tab_overview: 'Ringkasan',
           tab_favorites: 'Favorit Tersimpan',
-          tab_poses: 'Pustaka Pose',
+          tab_poses: 'Pustaka Pose', tab_mastered: 'Pose Mastered (109)',
           tab_costumes: 'Set Busana',
           tab_characters: 'Kartu Karakter',
           tab_tema: 'Tema & Adegan',
@@ -1166,7 +1166,7 @@
           nav_catalog: '造型提示词库',
           tab_overview: '图库总览',
           tab_favorites: '已收藏',
-          tab_poses: '动作姿势库',
+          tab_poses: '动作姿势库', tab_mastered: '大师姿势 (109)',
           tab_costumes: '服装造型库',
           tab_characters: '三视图角色卡',
           tab_tema: '主题与场景',
@@ -1357,7 +1357,8 @@
       ];
       var LIB_TABS = [
         { id: 'poses', i18n: 'tab_poses', icon: '✦' },
-        { id: 'characters', i18n: 'tab_characters', icon: '▣' }
+        { id: 'characters', i18n: 'tab_characters', icon: '▣' },
+        { id: 'mastered', i18n: 'tab_mastered', icon: '♛' }
       ];
       // Grill rombak 29 Dec 2026: scene themes merged into Pose Library (MCP),
       // katalog third slot = mimik/body/bumbu only.
@@ -1366,7 +1367,7 @@
         { id: 'body', i18n: 'tab_body', icon: '⌖' },
         { id: 'bumbu', i18n: 'tab_bumbu', icon: '⚡' }
       ];
-      var VALID_TABS = ['overview', 'favorites', 'poses', 'costumes', 'characters', 'tema', 'mimik', 'body', 'mood', 'hair', 'angle', 'bumbu', 'katalog'];
+      var VALID_TABS = ['overview', 'favorites', 'poses', 'costumes', 'characters', 'tema', 'mimik', 'body', 'mood', 'hair', 'angle', 'bumbu', 'katalog', 'mastered'];
       // 3-stack anhao: outfit sheet + pose + ONE katalog (mimik/body/bumbu)
       var KOMBO_SLOTS = [
         { key: 'character', kind: 'visual' },
@@ -1606,6 +1607,11 @@
           return obj;
         });
 
+        DATA.mastered = (raw.mastered || []).map(function (it, idx) {
+          var obj = { _idx: idx, _kind: 'katalog', _key: 'mastered:' + idx, id: it.id, shortId: it.id, bucket: 'mastered', tema: String(it.category || 'mastered'), nama: String(it.title || ''), isi: String(it.desc || ''), prompt: String(it.prompt_mastered || ''), promptZh: '', sumber: String(it.source || ''), _search: [it.id, it.title, it.desc, it.category, (it.tags||[]).join(' ')].join(' ').toLowerCase(), raw: it };
+          DATA.byKey[obj._key] = obj; return obj;
+        });
+
         // Merged pose library: katalog scene themes as text-geometry pose cards.
         var HOT_RE = /lying|prone|kneel|hips out|looking back|arch|bridge|duck|recline/i;
         DATA.katalog.filter(function (k) { return k.bucket === 'tema'; }).forEach(function (k, i) {
@@ -1728,6 +1734,7 @@
         if (tab === 'costumes') return DATA.costumes;
         if (tab === 'characters') return DATA.characters;
         if (tab === 'katalog') return DATA.katalog;
+        if (tab === 'mastered') return DATA.mastered;
         if (tab === 'favorites') {
           var res = [];
           FAVORITES.forEach(function (k) { if (DATA.byKey[k]) res.push(DATA.byKey[k]); });

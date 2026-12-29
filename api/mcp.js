@@ -1,5 +1,6 @@
 const data = require("../data.json");
 const katalog = require("../katalog.json");
+const mastered = require("../mastered.json");
 
 const MODELING_REPLACEMENTS = [
   [/\(standing rear-entry ready\)/gi, "(standing wall-brace profile)"],
@@ -73,6 +74,8 @@ const TOOLS = [
   { name: "list_tema", description: "List catalog themes with entry counts.", inputSchema: { type: "object", properties: {} } },
   { name: "get_item_detail", description: "Fetch one exact item by type + ID with full metadata.", inputSchema: { type: "object", properties: { type: { type: "string", enum: ["character", "pose", "costume", "katalog"] }, id: { type: "string" } }, required: ["type", "id"] } },
   { name: "compose_recipe", description: "Compose exact IDs into ordered reference images + one clean prompt. Character XOR costume-as-identity, pose library geometry XOR tema geometry (tema becomes scene only when both given), at most ONE modifier (mimik/body/bumbu/hair). Incompatible modifier is dropped with a reason, never stacked.", inputSchema: { type: "object", properties: { character_id: { type: "string" }, costume_id: { type: "string" }, pose_id: { type: "string" }, tema_id: { type: "string" }, modifier_id: { type: "string" }, identity: { type: "boolean", description: "true = Image 1 is the user's subject reference, preserve identity" }, lang: { type: "string", enum: ["en", "zh"] } } } },
+  { name: "search_mastered", description: "Search 109 mastered pose-only prompts (exact, long format).", inputSchema: { type: "object", properties: { query: { type: "string" }, limit: { type: "number" } } } },
+  { name: "random_mastered", description: "One random mastered pose exact prompt. Identity from subject base, outfit follows anchor.", inputSchema: { type: "object", properties: {} } },
   { name: "random_kombo", description: "Anhao 3-stack random: character sheet (identity+outfit) + library pose + ONE katalog entry. level safe default, hot = full pool.", inputSchema: { type: "object", properties: { tema: { type: "string" }, mode: { type: "string", enum: ["auto", "pose_ref", "scene_catalog"] }, identity: { type: "boolean" }, level: { type: "string", enum: ["safe", "medium", "hot"], description: "medium (default) = pose 18+ allowed, outfit not double-hot; safe = no 18+ pose; hot = full pool" }, lang: { type: "string", enum: ["en", "zh"] } } } },
   { name: "random_combo", description: "Random pose + costume/character through compose_recipe core. level safe default.", inputSchema: { type: "object", properties: { identity: { type: "boolean" }, level: { type: "string", enum: ["safe", "medium", "hot"] }, lang: { type: "string", enum: ["en", "zh"] } } } },
 ];
@@ -272,7 +275,7 @@ function compose({ character, costume, pose, tema, modifier, identity, lang }) {
 }
 
 function callTool(name, args = {}) {
-  if (name === "get_stats") return { poses: allPoses.length, poses_mannequin: libraryPoses.length, poses_katalog_tema: temaPoses.length, poses_nsfw: allPoses.filter((x) => x.is_nsfw).length, costumes: data.costumes.length, characters: data.characters.length, katalog: katalog.length, buckets: Object.fromEntries([...new Set(katalog.map((e) => e.bucket))].map((b) => [b, byBucket(b).length])), mode: "geometry-compose-v3", source: "Editorial Reference Atlas + Geometry Catalog" };
+  if (name === "get_stats") return { poses: allPoses.length, poses_mannequin: libraryPoses.length, poses_katalog_tema: temaPoses.length, poses_nsfw: allPoses.filter((x) => x.is_nsfw).length, costumes: data.costumes.length, characters: data.characters.length, katalog: katalog.length, mastered: mastered.length, buckets: Object.fromEntries([...new Set(katalog.map((e) => e.bucket))].map((b) => [b, byBucket(b).length])), mode: "geometry-compose-v3", source: "Editorial Reference Atlas + Geometry Catalog" };
   if (name === "search_poses") return search(allPoses.filter((x) => args.include_nsfw === false ? !x.is_nsfw : true), args);
   if (name === "search_characters") return search(data.characters, args);
   if (name === "list_tema") {
