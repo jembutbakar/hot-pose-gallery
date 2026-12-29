@@ -67,18 +67,48 @@ function sanitizeModelingText(raw) {
 
 const TOOLS = [
   { name: "get_stats", description: "Counts of poses, costumes, characters and geometry catalog entries.", inputSchema: { type: "object", properties: {} } },
-  { name: "search_poses", description: "Search pose references by ID, name, category or angle. Full metadata: mannequin + depth URLs.", inputSchema: { type: "object", properties: { query: { type: "string" }, angle: { type: "string" }, limit: { type: "number" }, offset: { type: "number" }, random: { type: "boolean" } } } },
+  { name: "search_poses", description: "Merged pose library: anhao mannequin poses + katalog scene themes as geometry poses. include_nsfw=false filters 18+ out.", inputSchema: { type: "object", properties: { query: { type: "string" }, angle: { type: "string" }, include_nsfw: { type: "boolean" }, limit: { type: "number" }, offset: { type: "number" }, random: { type: "boolean" } } } },
   { name: "search_costumes", description: "Search outfit references by ID, name, category or keywords. Full metadata restored.", inputSchema: { type: "object", properties: { query: { type: "string" }, limit: { type: "number" }, offset: { type: "number" }, random: { type: "boolean" } } } },
   { name: "search_characters", description: "Search character lookbook sheets. Full metadata: hair, outfit summary, palette, age, height.", inputSchema: { type: "object", properties: { query: { type: "string" }, limit: { type: "number" }, offset: { type: "number" }, random: { type: "boolean" } } } },
   { name: "search_katalog", description: "Search geometry catalog: tema pose geometry, mimik, body, bumbu, hair, mood, angle. Every entry carries geometry + compatibility tags.", inputSchema: { type: "object", properties: { query: { type: "string" }, tema: { type: "string" }, bucket: { type: "string" }, limit: { type: "number" }, offset: { type: "number" }, random: { type: "boolean" } } } },
   { name: "list_tema", description: "List catalog themes with entry counts.", inputSchema: { type: "object", properties: {} } },
   { name: "get_item_detail", description: "Fetch one exact item by type + ID with full metadata.", inputSchema: { type: "object", properties: { type: { type: "string", enum: ["character", "pose", "costume", "katalog"] }, id: { type: "string" } }, required: ["type", "id"] } },
   { name: "compose_recipe", description: "Compose exact IDs into ordered reference images + one clean prompt. Character XOR costume-as-identity, pose library geometry XOR tema geometry (tema becomes scene only when both given), at most ONE modifier (mimik/body/bumbu/hair). Incompatible modifier is dropped with a reason, never stacked.", inputSchema: { type: "object", properties: { character_id: { type: "string" }, costume_id: { type: "string" }, pose_id: { type: "string" }, tema_id: { type: "string" }, modifier_id: { type: "string" }, identity: { type: "boolean", description: "true = Image 1 is the user's subject reference, preserve identity" }, lang: { type: "string", enum: ["en", "zh"] } } } },
-  { name: "random_kombo", description: "Anhao 3-stack random: character sheet (identity+outfit) + library pose + ONE katalog entry. level safe default, hot = full pool.", inputSchema: { type: "object", properties: { tema: { type: "string" }, mode: { type: "string", enum: ["auto", "pose_ref", "scene_catalog"] }, identity: { type: "boolean" }, level: { type: "string", enum: ["safe", "hot"], description: "safe (default) = gate-friendly pools, one star only; hot = full 18+ pool, gate risk high" }, lang: { type: "string", enum: ["en", "zh"] } } } },
-  { name: "random_combo", description: "Random pose + costume/character through compose_recipe core. level safe default.", inputSchema: { type: "object", properties: { identity: { type: "boolean" }, level: { type: "string", enum: ["safe", "hot"] }, lang: { type: "string", enum: ["en", "zh"] } } } },
+  { name: "random_kombo", description: "Anhao 3-stack random: character sheet (identity+outfit) + library pose + ONE katalog entry. level safe default, hot = full pool.", inputSchema: { type: "object", properties: { tema: { type: "string" }, mode: { type: "string", enum: ["auto", "pose_ref", "scene_catalog"] }, identity: { type: "boolean" }, level: { type: "string", enum: ["safe", "medium", "hot"], description: "medium (default) = pose 18+ allowed, outfit not double-hot; safe = no 18+ pose; hot = full pool" }, lang: { type: "string", enum: ["en", "zh"] } } } },
+  { name: "random_combo", description: "Random pose + costume/character through compose_recipe core. level safe default.", inputSchema: { type: "object", properties: { identity: { type: "boolean" }, level: { type: "string", enum: ["safe", "medium", "hot"] }, lang: { type: "string", enum: ["en", "zh"] } } } },
 ];
 
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+
+// ---------- merged pose library: anhao mannequin poses + katalog scene themes ----------
+// Grill decisions 29 Dec 2026: scene themes become poses (one pool, 18+ filter),
+// katalog third slot = mimik/body/bumbu only, character = outfit source only
+// (face always Viola base), 220 hot characters stay, default level medium.
+const HOT_GEOMETRY_RE = /lying|prone|kneel|hips out|looking back|arch|bridge|duck|side-lying|recline|卧|跪|趴|侧卧|仰卧|俯卧|顶胯|回眸|拱|桥/i;
+function classifyPoseNsfw(posture, text) {
+  if (["lying", "kneeling", "backview"].includes(posture)) return true;
+  return HOT_GEOMETRY_RE.test(text || "");
+}
+const temaPoses = katalog.filter((e) => e.bucket === "tema").map((e) => ({
+  id: e.id, type: "pose", source: "katalog_tema",
+  name: e.nama, name_en: e.nama, category: e.tema, category_en: e.tema,
+  angle: e.geometry.camera, angle_en: e.geometry.camera,
+  posture: e.geometry.posture,
+  geometry_en: e.geometry.geometry_en, geometry_zh: e.geometry.geometry_zh,
+  scene_en: e.geometry.scene_en, scene_zh: e.geometry.scene_zh,
+  is_nsfw: classifyPoseNsfw(e.geometry.posture, e.geometry.geometry_en + " " + e.nama),
+  image_url: null, thumbnail_url: null,
+}));
+const libraryPoses = data.poses.map((x) => ({ ...x, source: "anhao_mannequin", posture: null,
+  is_nsfw: x.is_nsfw ?? classifyPoseNsfw(null, x.name_en + " " + x.category_en) }));
+const allPoses = [...libraryPoses, ...temaPoses];
+function outfitLevel(character) {
+  const s = ((character?.title_en || "") + " " + (character?.category || "")).toLowerCase();
+  if (/swim|bikini|lingerie|bunny|泳装/.test(s)) return 2;
+  if (/mini|slip|cami|cutout|bodycon/.test(s)) return 1;
+  return 0;
+}
+
 const byBucket = (b) => katalog.filter((e) => e.bucket === b);
 const findById = (arr, id) => arr.find((x) => x.id === id) || null;
 const clean = sanitizeModelingText;
@@ -135,7 +165,7 @@ function modifierVerdict(mod, ctx) {
 function compatibleModifiers(ctx) {
   // Katalog is ONE pool now (rombak 29 Dec 2026): tema/mimik/body/bumbu/hair all
   // compete for the single third slot, anhao-style 3-stack.
-  return katalog.filter((m) => m.bucket !== "angle" && m.bucket !== "mood" && modifierVerdict(m, ctx).ok);
+  return katalog.filter((m) => ["mimik", "body", "bumbu"].includes(m.bucket) && modifierVerdict(m, ctx).ok);
 }
 
 
@@ -169,10 +199,10 @@ function compose({ character, costume, pose, tema, modifier, identity, lang }) {
   }
   const refs = [];
   const addRef = (role, item, label) => { if (item) refs.push({ index: refs.length + 1, role, id: item.id, label, image_url: item.image_url, thumbnail_url: item.thumbnail_url }); };
-  if (identity && !character) refs.push({ index: 1, role: "subject", id: "user_subject", label: "Subject reference (user supplied)", image_url: null });
+  if (identity) refs.push({ index: 1, role: "subject", id: "user_subject", label: "Subject reference (user supplied)", image_url: null });
   addRef("character_sheet", character, character && clean(`${character.name_en} · ${character.title_en}`));
   addRef("costume", costume, costume && clean(costume.name_en || costume.name));
-  addRef("pose", pose, pose && clean(`${pose.name_en} (${pose.angle_en})`));
+  if (pose && pose.image_url) addRef("pose", pose, clean(`${pose.name_en} (${pose.angle_en})`));
   const refNo = (role) => refs.find((r) => r.role === role)?.index;
 
   const en = [], zh = [];
@@ -181,9 +211,9 @@ function compose({ character, costume, pose, tema, modifier, identity, lang }) {
   // as action hint with real-person skin, faceless display without identity, style line.
   en.push(`Generate one cohesive photorealistic portrait image based on the ${refs.length} reference image(s) in order:`);
   zh.push(character ? "请根据提供的角色设定参考，生成一张完整的真实人物照片：" : `请根据以下 ${refs.length} 张参考图按顺序生成一张完整写实的人像照片：`);
-  if (identity && !character) {
-    en.push(`• Subject (Image ${refNo("subject")}): Preserve this person's face, hairstyle and natural skin texture exactly.`);
-    zh.push(`• 人物（图${refNo("subject")}）：严格保留此人的面部、发型与自然肤质。`);
+  if (identity) {
+    en.push(`• Subject (Image ${refNo("subject")}): Preserve this person's face shape, facial features, hairstyle and natural skin texture exactly. The character sheet below is an outfit source only — never take its face.`);
+    zh.push(`• 人物（图${refNo("subject")}）：严格保持此人的脸型、五官、发型与自然真实肌肤纹理。下方角色卡仅作服装来源，绝不取用卡中人物的面部。`);
   }
   if (character) {
     const keepOutfit = !costume;
@@ -195,8 +225,13 @@ function compose({ character, costume, pose, tema, modifier, identity, lang }) {
     zh.push(`• 服装：让人物穿上图${refNo("costume")}中展示的整套服装和配饰（参考名称：${clean(costume.name)}），每件单品的颜色、款式、面料与配饰都以图${refNo("costume")}为准，名称仅作辅助说明。`);
   }
   if (pose) {
-    en.push(`• Pose & Framing (Image ${refNo("pose")}): Follow the body pose and camera angle in Image ${refNo("pose")} (${clean(pose.name_en)}, ${clean(pose.angle_en)}). Use Image ${refNo("pose")} strictly as pose/composition guidance — render a realistic character${costume ? `, wearing the outfit from Image ${refNo("costume")}` : character ? ", wearing the full outfit from the character sheet" : ""}, never a gray 3D mannequin or depth map surface.`);
-    zh.push(`• 姿势：按照图${refNo("pose")}中人体模型的动作和镜头角度摆姿势（${clean(pose.name)}，${clean(pose.angle || "")}）；图${refNo("pose")}只是动作示意，最终画面中的人物是真人，皮肤真实自然${costume ? `，穿着图${refNo("costume")}的服装` : character ? "，穿着角色卡的完整服装" : ""}。`);
+    if (pose.source === "katalog_tema") {
+      en.push(`• Pose Geometry: ${clean(pose.geometry_en)} Scene: ${clean(pose.scene_en)}.`);
+      zh.push(`• 姿势几何：${pose.geometry_zh}场景：${pose.scene_zh}。`);
+    } else {
+      en.push(`• Pose & Framing (Image ${refNo("pose")}): Follow the body pose and camera angle in Image ${refNo("pose")} (${clean(pose.name_en)}, ${clean(pose.angle_en)}). Use Image ${refNo("pose")} strictly as pose/composition guidance — render a realistic character${costume ? `, wearing the outfit from Image ${refNo("costume")}` : character ? ", wearing the full outfit from the character sheet" : ""}, never a gray 3D mannequin or depth map surface.`);
+      zh.push(`• 姿势：按照图${refNo("pose")}中人体模型的动作和镜头角度摆姿势（${clean(pose.name)}，${clean(pose.angle || "")}）；图${refNo("pose")}只是动作示意，最终画面中的人物是真人，皮肤真实自然${costume ? `，穿着图${refNo("costume")}的服装` : character ? "，穿着角色卡的完整服装" : ""}。`);
+    }
     if (tema) { // tema demoted to scene only, its action must not fight pose geometry
       en.push(`• Scene: ${tema.geometry.scene_en}, soft natural light.`);
       zh.push(`• 场景：${tema.geometry.scene_zh}，柔和自然光。`);
@@ -233,8 +268,8 @@ function compose({ character, costume, pose, tema, modifier, identity, lang }) {
 }
 
 function callTool(name, args = {}) {
-  if (name === "get_stats") return { poses: data.poses.length, costumes: data.costumes.length, characters: data.characters.length, katalog: katalog.length, buckets: Object.fromEntries([...new Set(katalog.map((e) => e.bucket))].map((b) => [b, byBucket(b).length])), mode: "geometry-compose-v3", source: "Editorial Reference Atlas + Geometry Catalog" };
-  if (name === "search_poses") return search(data.poses, args);
+  if (name === "get_stats") return { poses: allPoses.length, poses_mannequin: libraryPoses.length, poses_katalog_tema: temaPoses.length, poses_nsfw: allPoses.filter((x) => x.is_nsfw).length, costumes: data.costumes.length, characters: data.characters.length, katalog: katalog.length, buckets: Object.fromEntries([...new Set(katalog.map((e) => e.bucket))].map((b) => [b, byBucket(b).length])), mode: "geometry-compose-v3", source: "Editorial Reference Atlas + Geometry Catalog" };
+  if (name === "search_poses") return search(allPoses.filter((x) => args.include_nsfw === false ? !x.is_nsfw : true), args);
   if (name === "search_costumes") return search(data.costumes, args);
   if (name === "search_characters") return search(data.characters, args);
   if (name === "list_tema") {
@@ -257,7 +292,7 @@ function callTool(name, args = {}) {
   if (name === "compose_recipe") {
     const character = args.character_id ? findById(data.characters, args.character_id) : null;
     const costume = args.costume_id ? findById(data.costumes, args.costume_id) : null;
-    const pose = args.pose_id ? findById(data.poses, args.pose_id) : null;
+    const pose = args.pose_id ? findById(allPoses, args.pose_id) : null;
     const tema = args.tema_id ? findById(katalog, args.tema_id) : null;
     const modifier = args.modifier_id ? findById(katalog, args.modifier_id) : null;
     for (const [k, v] of [["character_id", character], ["costume_id", costume], ["pose_id", pose], ["tema_id", tema], ["modifier_id", modifier]])
@@ -271,10 +306,17 @@ function callTool(name, args = {}) {
     //   2. library pose (geometry)
     //   3. ONE katalog entry (tema/mimik/body/bumbu/hair, one pool)
     // No costume stacking, no tema geometry fighting pose, no modifier pile.
-    const safe = args.level !== "hot";
-    const character = pick(safe ? data.characters.filter(isSafeCharacter) : data.characters);
-    const posePool = data.poses.filter((x) => !/^pair/i.test(x.id) && (!safe || isSafePose(x)));
-    const pose = pick(posePool);
+    const level = args.level || "medium";
+    let character, pose;
+    for (let attempt = 0; attempt < 50; attempt++) {
+      character = pick(data.characters);
+      const pool = allPoses.filter((x) => !/^pair/i.test(x.id) && (level !== "safe" || !x.is_nsfw));
+      pose = pick(pool);
+      // medium: pose 18+ allowed, outfit must not double-hot
+      if (level === "medium" && pose.is_nsfw && outfitLevel(character) >= 2) continue;
+      if (level === "safe" && outfitLevel(character) >= 2) continue;
+      break;
+    }
     const ctx = contextTags({ character, costume: null, pose, tema: null });
     const mods = compatibleModifiers(ctx);
     const modifier = mods.length && Math.random() < 0.85 ? pick(mods) : null;
