@@ -74,7 +74,7 @@ const TOOLS = [
   { name: "list_tema", description: "List catalog themes with entry counts.", inputSchema: { type: "object", properties: {} } },
   { name: "get_item_detail", description: "Fetch one exact item by type + ID with full metadata.", inputSchema: { type: "object", properties: { type: { type: "string", enum: ["character", "pose", "costume", "katalog"] }, id: { type: "string" } }, required: ["type", "id"] } },
   { name: "compose_recipe", description: "Compose exact IDs into ordered reference images + one clean prompt. Character XOR costume-as-identity, pose library geometry XOR tema geometry (tema becomes scene only when both given), at most ONE modifier (mimik/body/bumbu/hair). Incompatible modifier is dropped with a reason, never stacked.", inputSchema: { type: "object", properties: { character_id: { type: "string" }, costume_id: { type: "string" }, pose_id: { type: "string" }, tema_id: { type: "string" }, modifier_id: { type: "string" }, identity: { type: "boolean", description: "true = Image 1 is the user's subject reference, preserve identity" }, lang: { type: "string", enum: ["en", "zh"] } } } },
-  { name: "random_kombo", description: "Random IDs composed through the same compose_recipe core: one geometry source, one outfit source, at most one compatible modifier, one clean-language prompt.", inputSchema: { type: "object", properties: { tema: { type: "string" }, mode: { type: "string", enum: ["auto", "pose_ref", "scene_catalog"] }, identity: { type: "boolean" }, level: { type: "string", enum: ["safe", "hot"], description: "safe (default) = gate-friendly pools, one star only; hot = full 18+ pool, gate risk high" }, lang: { type: "string", enum: ["en", "zh"] } } } },
+  { name: "random_kombo", description: "Anhao 3-stack random: character sheet (identity+outfit) + library pose + ONE katalog entry. level safe default, hot = full pool.", inputSchema: { type: "object", properties: { tema: { type: "string" }, mode: { type: "string", enum: ["auto", "pose_ref", "scene_catalog"] }, identity: { type: "boolean" }, level: { type: "string", enum: ["safe", "hot"], description: "safe (default) = gate-friendly pools, one star only; hot = full 18+ pool, gate risk high" }, lang: { type: "string", enum: ["en", "zh"] } } } },
   { name: "random_combo", description: "Random pose + costume/character through compose_recipe core. level safe default.", inputSchema: { type: "object", properties: { identity: { type: "boolean" }, level: { type: "string", enum: ["safe", "hot"] }, lang: { type: "string", enum: ["en", "zh"] } } } },
 ];
 
@@ -133,8 +133,9 @@ function modifierVerdict(mod, ctx) {
   return { ok: true };
 }
 function compatibleModifiers(ctx) {
-  return [...byBucket("mimik"), ...byBucket("body"), ...byBucket("bumbu"), ...(ctx.hasCharacter ? [] : byBucket("hair"))]
-    .filter((m) => modifierVerdict(m, ctx).ok);
+  // Katalog is ONE pool now (rombak 29 Dec 2026): tema/mimik/body/bumbu/hair all
+  // compete for the single third slot, anhao-style 3-stack.
+  return katalog.filter((m) => m.bucket !== "angle" && m.bucket !== "mood" && modifierVerdict(m, ctx).ok);
 }
 
 
@@ -205,8 +206,8 @@ function compose({ character, costume, pose, tema, modifier, identity, lang }) {
     zh.push(`• 姿态几何：${tema.geometry.geometry_zh}`);
   }
   if (modifier) {
-    en.push(`• ${modifier.bucket === "mimik" ? "Expression & Gaze" : modifier.bucket === "hair" ? "Hair" : "Body Line"}: ${clean(modifier.geometry.action_en)}`);
-    zh.push(`• ${modifier.bucket === "mimik" ? "面部神态" : modifier.bucket === "hair" ? "发型" : "体态线条"}：${modifier.geometry.geometry_zh}`);
+    en.push(`• ${modifier.bucket === "mimik" ? "Expression & Gaze" : modifier.bucket === "hair" ? "Hair" : modifier.bucket === "tema" ? "Scene & Mood" : "Body Line"}: ${clean(modifier.geometry.action_en)}`);
+    zh.push(`• ${modifier.bucket === "mimik" ? "面部神态" : modifier.bucket === "hair" ? "发型" : modifier.bucket === "tema" ? "场景氛围" : "体态线条"}：${modifier.geometry.geometry_zh}`);
   }
   if (costume && pose && !character && !identity) {
     en.push("• Faceless Display: Render an adult fashion model with natural uniform skin tone and no facial features, wearing the reference outfit cleanly.");
@@ -265,32 +266,26 @@ function callTool(name, args = {}) {
     return compose({ character, costume, pose, tema, modifier, identity: !!args.identity, lang: args.lang });
   }
   if (name === "random_kombo" || name === "random_combo") {
+    // ROMBAK TOTAL 29 Dec 2026, anhao 3-stack only:
+    //   1. character sheet (identity + outfit baked in)
+    //   2. library pose (geometry)
+    //   3. ONE katalog entry (tema/mimik/body/bumbu/hair, one pool)
+    // No costume stacking, no tema geometry fighting pose, no modifier pile.
     const safe = args.level !== "hot";
-    const charPool = safe ? data.characters.filter(isSafeCharacter) : data.characters;
-    const costumePool = safe ? data.costumes.filter(isSafeCostume) : data.costumes;
-    const useCharacter = Math.random() < 0.4;
-    const character = useCharacter ? pick(charPool) : null;
-    const costume = useCharacter ? null : pick(costumePool);
-    let pose = null, tema = null;
-    if (name === "random_combo" || args.mode === "pose_ref" || (args.mode !== "scene_catalog" && !args.tema && Math.random() < 0.5)) {
-      const pool = data.poses.filter((x) => !/^pair/i.test(x.id) && (!safe || isSafePose(x)));
-      pose = pick(pool);
-    } else {
-      let pool = args.tema ? byBucket("tema").filter((e) => e.tema.toLowerCase().includes(String(args.tema).toLowerCase())) : byBucket("tema");
-      if (safe) { const s = pool.filter(isSafeTema); if (s.length) pool = s; }
-      tema = pick(pool.length ? pool : byBucket("tema"));
-    }
-    const ctx = contextTags({ character, costume, pose, tema });
+    const character = pick(safe ? data.characters.filter(isSafeCharacter) : data.characters);
+    const posePool = data.poses.filter((x) => !/^pair/i.test(x.id) && (!safe || isSafePose(x)));
+    const pose = pick(posePool);
+    const ctx = contextTags({ character, costume: null, pose, tema: null });
     const mods = compatibleModifiers(ctx);
     const modifier = mods.length && Math.random() < 0.85 ? pick(mods) : null;
-    const out = compose({ character, costume, pose, tema, modifier, identity: !!args.identity, lang: args.lang });
-    // legacy fields for the web UI
-    out.pose = tema; out.bumbu = modifier?.bucket === "bumbu" ? modifier : null;
+    const out = compose({ character, costume: null, pose, tema: null, modifier, identity: !!args.identity, lang: args.lang });
+    out.stack = ["character_sheet", "pose", modifier ? "katalog:" + modifier.bucket : null].filter(Boolean);
+    out.pose = null; out.bumbu = modifier?.bucket === "bumbu" ? modifier : null;
     out.body = modifier?.bucket === "body" ? modifier : null;
     out.mimik = modifier?.bucket === "mimik" ? modifier : null;
     out.hair = modifier?.bucket === "hair" ? modifier : null;
-    out.mood = null;
-    out.angle = pose ? { nama: pose.angle_en, isi: pose.angle_en } : tema ? { nama: tema.geometry.camera, isi: tema.geometry.camera } : null;
+    out.mood = modifier?.bucket === "tema" ? modifier : null;
+    out.angle = { nama: pose.angle_en, isi: pose.angle_en };
     return out;
   }
   throw new Error("unknown tool " + name);
