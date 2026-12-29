@@ -68,7 +68,6 @@ function sanitizeModelingText(raw) {
 const TOOLS = [
   { name: "get_stats", description: "Counts of poses, costumes, characters and geometry catalog entries.", inputSchema: { type: "object", properties: {} } },
   { name: "search_poses", description: "Merged pose library: anhao mannequin poses + katalog scene themes as geometry poses. include_nsfw=false filters 18+ out.", inputSchema: { type: "object", properties: { query: { type: "string" }, angle: { type: "string" }, include_nsfw: { type: "boolean" }, limit: { type: "number" }, offset: { type: "number" }, random: { type: "boolean" } } } },
-  { name: "search_costumes", description: "Search outfit references by ID, name, category or keywords. Full metadata restored.", inputSchema: { type: "object", properties: { query: { type: "string" }, limit: { type: "number" }, offset: { type: "number" }, random: { type: "boolean" } } } },
   { name: "search_characters", description: "Search character lookbook sheets. Full metadata: hair, outfit summary, palette, age, height.", inputSchema: { type: "object", properties: { query: { type: "string" }, limit: { type: "number" }, offset: { type: "number" }, random: { type: "boolean" } } } },
   { name: "search_katalog", description: "Search geometry catalog: tema pose geometry, mimik, body, bumbu, hair, mood, angle. Every entry carries geometry + compatibility tags.", inputSchema: { type: "object", properties: { query: { type: "string" }, tema: { type: "string" }, bucket: { type: "string" }, limit: { type: "number" }, offset: { type: "number" }, random: { type: "boolean" } } } },
   { name: "list_tema", description: "List catalog themes with entry counts.", inputSchema: { type: "object", properties: {} } },
@@ -275,7 +274,6 @@ function compose({ character, costume, pose, tema, modifier, identity, lang }) {
 function callTool(name, args = {}) {
   if (name === "get_stats") return { poses: allPoses.length, poses_mannequin: libraryPoses.length, poses_katalog_tema: temaPoses.length, poses_nsfw: allPoses.filter((x) => x.is_nsfw).length, costumes: data.costumes.length, characters: data.characters.length, katalog: katalog.length, buckets: Object.fromEntries([...new Set(katalog.map((e) => e.bucket))].map((b) => [b, byBucket(b).length])), mode: "geometry-compose-v3", source: "Editorial Reference Atlas + Geometry Catalog" };
   if (name === "search_poses") return search(allPoses.filter((x) => args.include_nsfw === false ? !x.is_nsfw : true), args);
-  if (name === "search_costumes") return search(data.costumes, args);
   if (name === "search_characters") return search(data.characters, args);
   if (name === "list_tema") {
     const counts = {};
