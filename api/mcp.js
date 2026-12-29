@@ -217,8 +217,13 @@ function compose({ character, costume, pose, tema, modifier, identity, lang }) {
   }
   if (character) {
     const keepOutfit = !costume;
-    en.push(`• Character Sheet (Image ${refNo("character_sheet")}): Multi-view turnaround sheet of one single character (${clean(character.name_en)} · ${clean(character.title_en)}), NOT multiple people. Strictly keep this character's face shape, facial features, hairstyle (${clean(character.hair_en || "")}), hair color, skin tone, and body proportions${keepOutfit ? `, and the complete outfit, hosiery, footwear, and accessories: ${clean(character.outfit_summary_en || character.title_en)}` : "; replace the outfit with the costume reference below"}. Do not copy the sheet's grid borders, color swatches, or text labels — output a single cohesive artwork.`);
-    zh.push(`• 角色设定卡：图${refNo("character_sheet")}是一张同一位角色的设定参考卡（${clean(character.name)} · ${clean(character.title)}）（包含多视角三视图与细节，不是多个人物）。请严格保持该角色的脸型、五官、发型（${clean(character.hair || "")}）、发色、肤色与身材比例一致${keepOutfit ? `，完整服装为：${clean(character.outfit_summary || character.title)}` : "；服装改穿下方服装参考图中的整套穿搭"}；不要复制角色卡的网格排版、边框或文字标签，仅生成单张完整成图。`);
+    if (identity) {
+      en.push(`• Outfit Sheet (Image ${refNo("character_sheet")}): Take only the complete outfit, hosiery, footwear, and accessories from this sheet: ${clean(character.outfit_summary_en || character.title_en)}. Ignore its face, hairstyle, and body. Do not copy grid borders, swatches, or text labels.`);
+      zh.push(`• 服装卡：图${refNo("character_sheet")}仅取整套服装、鞋袜与配饰：${clean(character.outfit_summary || character.title)}。忽略卡中人物的面部、发型与身材；不要复制网格排版、边框或文字标签。`);
+    } else {
+      en.push(`• Character Sheet (Image ${refNo("character_sheet")}): Multi-view turnaround sheet of one single character (${clean(character.name_en)} · ${clean(character.title_en)}), NOT multiple people. Strictly keep this character's face shape, facial features, hairstyle (${clean(character.hair_en || "")}), hair color, skin tone, and body proportions${keepOutfit ? `, and the complete outfit, hosiery, footwear, and accessories: ${clean(character.outfit_summary_en || character.title_en)}` : "; replace the outfit with the costume reference below"}. Do not copy the sheet's grid borders, color swatches, or text labels — output a single cohesive artwork.`);
+      zh.push(`• 角色设定卡：图${refNo("character_sheet")}是一张同一位角色的设定参考卡（${clean(character.name)} · ${clean(character.title)}）（包含多视角三视图与细节，不是多个人物）。请严格保持该角色的脸型、五官、发型（${clean(character.hair || "")}）、发色、肤色与身材比例一致${keepOutfit ? `，完整服装为：${clean(character.outfit_summary || character.title)}` : "；服装改穿下方服装参考图中的整套穿搭"}；不要复制角色卡的网格排版、边框或文字标签，仅生成单张完整成图。`);
+    }
   }
   if (costume) {
     en.push(`• Outfit (Image ${refNo("costume")}): Dress the character in the complete outfit and accessories shown in Image ${refNo("costume")} (${clean(costume.english_keywords || costume.name_en)}), faithfully matching every color, cut, fabric texture, and accessory.`);
