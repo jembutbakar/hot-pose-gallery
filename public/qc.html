@@ -1,0 +1,7 @@
+<!doctype html><meta charset=utf-8><title>qc</title>
+<div id=cf></div><pre id=out>loading</pre>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"></script>
+<script>
+const q=new URLSearchParams(location.search);
+window.onload=()=>{try{turnstile.render('#cf',{sitekey:'0x4AAAAAAHJIBuaowGXJQwN8',action:q.get('a')||'qc1960',cData:q.get('c')||'test',callback:t=>{document.title='TOKEN';out.textContent='TOKEN '+t},'error-callback':e=>{document.title='ERR '+e;out.textContent='ERR '+e}})}catch(e){out.textContent='THROW '+e}};
+</script>
