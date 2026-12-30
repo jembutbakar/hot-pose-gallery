@@ -68,18 +68,18 @@ function sanitizeModelingText(raw) {
 
 const TOOLS = [
   { name: "get_stats", description: "Counts of poses, costumes, characters and geometry catalog entries.", inputSchema: { type: "object", properties: {} } },
-  { name: "search_poses", description: "Merged pose library: anhao mannequin poses + katalog scene themes as geometry poses. include_nsfw=false filters 18+ out.", inputSchema: { type: "object", properties: { query: { type: "string" }, angle: { type: "string" }, include_nsfw: { type: "boolean" }, limit: { type: "number" }, offset: { type: "number" }, random: { type: "boolean" } } } },
-  { name: "search_characters", description: "Search character lookbook sheets. Full metadata: hair, outfit summary, palette, age, height.", inputSchema: { type: "object", properties: { query: { type: "string" }, limit: { type: "number" }, offset: { type: "number" }, random: { type: "boolean" } } } },
-  { name: "search_katalog", description: "Search geometry catalog: tema pose geometry, mimik, body, bumbu, hair, mood, angle. Every entry carries geometry + compatibility tags.", inputSchema: { type: "object", properties: { query: { type: "string" }, tema: { type: "string" }, bucket: { type: "string" }, limit: { type: "number" }, offset: { type: "number" }, random: { type: "boolean" } } } },
+  { name: "search_poses", description: "Merged pose library: anhao mannequin poses + katalog scene themes as geometry poses. include_nsfw=false filters 18+ out.", inputSchema: { type: "object", properties: { query: { type: "string" }, angle: { type: "string" }, include_nsfw: { type: "boolean" }, limit: { type: "integer" }, offset: { type: "integer" }, random: { type: "boolean" } } } },
+  { name: "search_characters", description: "Search character lookbook sheets. Full metadata: hair, outfit summary, palette, age, height.", inputSchema: { type: "object", properties: { query: { type: "string" }, limit: { type: "integer" }, offset: { type: "integer" }, random: { type: "boolean" } } } },
+  { name: "search_katalog", description: "Search geometry catalog: tema pose geometry, mimik, body, bumbu, hair, mood, angle. Every entry carries geometry + compatibility tags.", inputSchema: { type: "object", properties: { query: { type: "string" }, tema: { type: "string" }, bucket: { type: "string" }, limit: { type: "integer" }, offset: { type: "integer" }, random: { type: "boolean" } } } },
   { name: "list_tema", description: "List catalog themes with entry counts.", inputSchema: { type: "object", properties: {} } },
-  { name: "get_item_detail", description: "Fetch one exact item by type + ID with full metadata.", inputSchema: { type: "object", properties: { type: { type: "string", enum: ["character", "pose", "costume", "katalog"] }, id: { type: "string" } }, required: ["type", "id"] } },
+  { name: "get_item_detail", description: "Fetch one exact item by type + ID with full metadata.", inputSchema: { type: "object", properties: { type: { type: "string", enum: ["character", "pose", "costume", "katalog", "mastered"] }, id: { type: "string" } }, required: ["type", "id"] } },
   { name: "compose_recipe", description: "Compose exact IDs into ordered reference images + one clean prompt. Character XOR costume-as-identity, pose library geometry XOR tema geometry (tema becomes scene only when both given), at most ONE modifier (mimik/body/bumbu/hair). Incompatible modifier is dropped with a reason, never stacked.", inputSchema: { type: "object", properties: { character_id: { type: "string" }, costume_id: { type: "string" }, pose_id: { type: "string" }, tema_id: { type: "string" }, modifier_id: { type: "string" }, identity: { type: "boolean", description: "true = Image 1 is the user's subject reference, preserve identity" }, lang: { type: "string", enum: ["en", "zh"] } } } },
-  { name: "search_mastered", description: "Search 109 mastered pose-only prompts (exact, long format).", inputSchema: { type: "object", properties: { query: { type: "string" }, category: { type: "string" }, limit: { type: "number" }, offset: { type: "number" }, random: { type: "boolean" } } } },
+  { name: "search_mastered", description: "Search 109 mastered pose-only prompts (exact, long format).", inputSchema: { type: "object", properties: { query: { type: "string" }, category: { type: "string" }, limit: { type: "integer" }, offset: { type: "integer" }, random: { type: "boolean" } } } },
   { name: "random_mastered", description: "One random mastered pose exact prompt. Identity from subject base, outfit follows anchor. Alias of random_mastered_kombo.", inputSchema: { type: "object", properties: { query: { type: "string" }, category: { type: "string" }, exclude_ids: { type: "array", items: { type: "string" } }, identity: { type: "boolean" } } } },
-  { name: "mastered_only", description: "MASTERED ONLY: pick mastered pose(s) verbatim, NO stack. No character sheet, costume, katalog mimik/body/bumbu/hair, tema, or second pose. Subject base is identity only; prompt is used exactly as returned. Optional id for exact pick, query/category filter, count 1-10 distinct random picks, exclude_ids to avoid repeats.", inputSchema: { type: "object", properties: { id: { type: "string", description: "Exact MASTER-### id" }, query: { type: "string" }, category: { type: "string", description: "hot|boudoir|pool|wethair|rain|whitedress|bikini|mirror|shower|wetdress|bath|meigen|sydney" }, count: { type: "number", description: "1-10 distinct picks, default 1" }, exclude_ids: { type: "array", items: { type: "string" } }, identity: { type: "boolean", description: "true = Image 1 is user subject base, identity only" } } } },
+  { name: "mastered_only", description: "MASTERED ONLY: pick mastered pose(s) verbatim, NO stack. No character sheet, costume, katalog mimik/body/bumbu/hair, tema, or second pose. Subject base is identity only; prompt is used exactly as returned. Optional id for exact pick, query/category filter, count 1-10 distinct random picks, exclude_ids to avoid repeats.", inputSchema: { type: "object", properties: { id: { type: "string", description: "Exact MASTER-### id" }, query: { type: "string" }, category: { type: "string", description: "hot|boudoir|pool|wethair|rain|whitedress|bikini|mirror|shower|wetdress|bath|meigen|sydney" }, count: { type: "integer", description: "1-10 distinct picks, default 1" }, exclude_ids: { type: "array", items: { type: "string" } }, identity: { type: "boolean", description: "true = Image 1 is user subject base, identity only" } } } },
   { name: "random_mastered_kombo", description: "One random mastered-only kombo: mastered prompt verbatim alone, no 3-stack. Same as mastered_only count=1. For Viola random mastered rounds.", inputSchema: { type: "object", properties: { query: { type: "string" }, category: { type: "string" }, exclude_ids: { type: "array", items: { type: "string" } }, identity: { type: "boolean" } } } },
-  { name: "random_kombo", description: "Anhao 3-stack random: character sheet (identity+outfit) + library pose + ONE katalog entry. level safe default, hot = full pool.", inputSchema: { type: "object", properties: { tema: { type: "string" }, mode: { type: "string", enum: ["auto", "pose_ref", "scene_catalog"] }, identity: { type: "boolean" }, level: { type: "string", enum: ["safe", "medium", "hot"], description: "medium (default) = pose 18+ allowed, outfit not double-hot; safe = no 18+ pose; hot = full pool" }, lang: { type: "string", enum: ["en", "zh"] } } } },
-  { name: "random_combo", description: "Random pose + costume/character through compose_recipe core. level safe default.", inputSchema: { type: "object", properties: { identity: { type: "boolean" }, level: { type: "string", enum: ["safe", "medium", "hot"] }, lang: { type: "string", enum: ["en", "zh"] } } } },
+  { name: "random_kombo", description: "Anhao 3-stack random: character sheet (identity+outfit) + library pose + ONE katalog entry. level medium default, hot = full pool.", inputSchema: { type: "object", properties: { tema: { type: "string" }, mode: { type: "string", enum: ["auto", "pose_ref", "scene_catalog"] }, identity: { type: "boolean" }, level: { type: "string", enum: ["safe", "medium", "hot"], description: "medium (default) = pose 18+ allowed, outfit not double-hot; safe = no 18+ pose; hot = full pool" }, lang: { type: "string", enum: ["en", "zh"] } } } },
+  { name: "random_combo", description: "Random pose + costume/character through compose_recipe core. level medium default.", inputSchema: { type: "object", properties: { identity: { type: "boolean" }, level: { type: "string", enum: ["safe", "medium", "hot"] }, lang: { type: "string", enum: ["en", "zh"] } } } },
 ];
 
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
@@ -136,14 +136,28 @@ function match(item, q) {
   const hay = JSON.stringify(item).toLowerCase();
   return q.toLowerCase().split(/\s+/).every((w) => hay.includes(w));
 }
+
+// Slim payloads (30 Dec 2026 audit): ChatGPT tool results choked on 45-61KB
+// default searches duplicated in content+structuredContent, mastered prompts
+// repeated 3x. Search returns summaries; full detail via get_item_detail.
+const pickFields = (o, fields) => Object.fromEntries(fields.filter((f) => o && o[f] !== undefined).map((f) => [f, o[f]]));
+function slimItem(it) {
+  if (!it || typeof it !== "object") return it;
+  if (it.prompt_mastered || it.prompt_exact) return pickFields(it, ["id","title","desc","category","tags","source"]);
+  if (it.bucket && it.geometry) return { ...pickFields(it, ["id","tema","bucket","nama","isi"]), geometry: pickFields(it.geometry, ["posture","camera","gaze","geometry_en","geometry_zh","action_en"]) };
+  if (it.outfit_summary_en || it.title_en) return pickFields(it, ["id","name_en","title_en","category","category_en","hair_en","outfit_summary_en","image_url","thumbnail_url"]);
+  if (it.pose_number || it.source === "anhao_mannequin" || it.source === "katalog_tema") return pickFields(it, ["id","source","name_en","category_en","angle_en","posture","is_nsfw","image_url","thumbnail_url","geometry_en","geometry_zh"]);
+  return it;
+}
+const slimSummary = (it) => it ? slimItem(it) : null;
 function search(items, args) {
   let out = items.filter((it) => match(it, args.query || ""));
   if (args.angle) out = out.filter((it) => (it.angle_en || "").toLowerCase() === String(args.angle).toLowerCase());
   const total = out.length;
   if (args.random) out = [...out].sort(() => Math.random() - 0.5);
-  const offset = Math.max(0, args.offset || 0);
-  const limit = Math.min(50, Math.max(1, args.limit || 20));
-  return { total_matched: total, returned: Math.min(limit, Math.max(0, total - offset)), offset, items: out.slice(offset, offset + limit) };
+  const offset = Math.max(0, Math.floor(Number(args.offset) || 0));
+  const limit = Math.min(50, Math.max(1, Math.floor(Number(args.limit) || 10)));
+  return { total_matched: total, returned: Math.min(limit, Math.max(0, total - offset)), offset, items: out.slice(offset, offset + limit).map(slimItem) };
 }
 
 // ---------- compatibility: tags only, no regex guessing at compose time ----------
@@ -264,8 +278,8 @@ function compose({ character, costume, pose, tema, modifier, identity, lang }) {
     zh.push(`• 姿态几何：${tema.geometry.geometry_zh}`);
   }
   if (modifier) {
-    en.push(`• ${modifier.bucket === "mimik" ? "Expression & Gaze" : modifier.bucket === "hair" ? "Hair" : modifier.bucket === "tema" ? "Scene & Mood" : "Body Line"}: ${clean(modifier.geometry.action_en)}`);
-    zh.push(`• ${modifier.bucket === "mimik" ? "面部神态" : modifier.bucket === "hair" ? "发型" : modifier.bucket === "tema" ? "场景氛围" : "体态线条"}：${modifier.geometry.geometry_zh}`);
+    en.push(`• PRIORITY ${modifier.bucket === "mimik" ? "FACIAL EXPRESSION (must be clearly visible, never neutral)" : modifier.bucket === "bumbu" ? "ACTION DETAIL (must be clearly performed)" : modifier.bucket === "hair" ? "Hair" : modifier.bucket === "tema" ? "Scene & Mood" : "Body Line"}: ${clean(modifier.geometry.action_en)}`);
+    zh.push(`• 【最高优先级·${modifier.bucket === "mimik" ? "面部表情，必须清晰可见，绝不能面无表情" : modifier.bucket === "bumbu" ? "动作细节，必须明确做出" : modifier.bucket === "hair" ? "发型" : modifier.bucket === "tema" ? "场景氛围" : "体态线条"}】${modifier.geometry.geometry_zh}`);
   }
   if (costume && pose && !character && !identity) {
     en.push("• Faceless Display: Render an adult fashion model with natural uniform skin tone and no facial features, wearing the reference outfit cleanly.");
@@ -278,8 +292,8 @@ function compose({ character, costume, pose, tema, modifier, identity, lang }) {
   const prompt_en = en.join("\n"), prompt_zh = zh.join("\n");
   return {
     reference_images: refs,
-    character: character || null, costume: costume || null, library_pose: pose || null,
-    tema: tema || null, modifier: modifier || null, dropped_modifier: dropped,
+    character: slimSummary(character), costume: slimSummary(costume), library_pose: slimSummary(pose),
+    tema: slimSummary(tema), modifier: slimSummary(modifier), dropped_modifier: dropped,
     gate_risk: gateRisk({ character, costume, pose, tema }),
     anti_collision: {
       outfit_source: character ? (costume ? "character+costume_override" : "character") : "costume",
@@ -305,15 +319,13 @@ function masteredPayload(entry, identity) {
     mastered: { id: entry.id, title: entry.title, desc: entry.desc, category: entry.category, tags: entry.tags, source: entry.source, file: entry.file },
     prompt,
     prompt_source: entry.prompt_exact ? "prompt_exact" : "prompt_mastered",
-    prompt_mastered: entry.prompt_mastered,
-    prompt_exact: entry.prompt_exact || null,
   };
 }
 function masteredPool(args) {
   let pool = mastered;
   if (args.category) pool = pool.filter((e) => e.category.toLowerCase() === String(args.category).toLowerCase());
   if (args.query) pool = pool.filter((e) => match(e, args.query));
-  const exclude = new Set(args.exclude_ids || []);
+  const exclude = new Set(Array.isArray(args.exclude_ids) ? args.exclude_ids : args.exclude_ids ? [args.exclude_ids] : []);
   if (exclude.size) pool = pool.filter((e) => !exclude.has(e.id));
   return pool;
 }
@@ -325,7 +337,7 @@ function masteredOnly(args) {
   }
   const pool = masteredPool(args);
   if (!pool.length) throw new Error("mastered_only: no mastered entry matches query/category/exclude_ids");
-  const count = Math.min(10, Math.max(1, Math.floor(args.count || 1)));
+  const count = Math.min(10, Math.max(1, Math.floor(Number(args.count) || 1)));
   const picks = [...pool].sort(() => Math.random() - 0.5).slice(0, count);
   if (count === 1) return { ...masteredPayload(picks[0], !!args.identity), pool_size: pool.length };
   return {
@@ -351,7 +363,7 @@ function callTool(name, args = {}) {
     return search(items, args);
   }
   if (name === "get_item_detail") {
-    const pools = { character: data.characters, pose: data.poses, costume: data.costumes, katalog };
+    const pools = { character: data.characters, pose: allPoses, costume: data.costumes, katalog, mastered };
     const item = findById(pools[args.type] || [], args.id);
     if (!item) throw new Error(`not found: ${args.type} ${args.id}`);
     return item;
@@ -396,11 +408,11 @@ function callTool(name, args = {}) {
     const modifier = mods.length && Math.random() < 0.85 ? pick(mods) : null;
     const out = compose({ character, costume: null, pose, tema: null, modifier, identity: !!args.identity, lang: args.lang });
     out.stack = ["character_sheet", "pose", modifier ? "katalog:" + modifier.bucket : null].filter(Boolean);
-    out.pose = null; out.bumbu = modifier?.bucket === "bumbu" ? modifier : null;
-    out.body = modifier?.bucket === "body" ? modifier : null;
-    out.mimik = modifier?.bucket === "mimik" ? modifier : null;
-    out.hair = modifier?.bucket === "hair" ? modifier : null;
-    out.mood = modifier?.bucket === "tema" ? modifier : null;
+    out.pose = null; out.bumbu = modifier?.bucket === "bumbu" ? slimSummary(modifier) : null;
+    out.body = modifier?.bucket === "body" ? slimSummary(modifier) : null;
+    out.mimik = modifier?.bucket === "mimik" ? slimSummary(modifier) : null;
+    out.hair = modifier?.bucket === "hair" ? slimSummary(modifier) : null;
+    out.mood = modifier?.bucket === "tema" ? slimSummary(modifier) : null;
     out.angle = { nama: pose.angle_en, isi: pose.angle_en };
     return out;
   }
@@ -413,16 +425,23 @@ module.exports = async (req, res) => {
   res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
   if (req.method === "OPTIONS") return res.status(204).end();
   if (req.method === "GET") return res.status(200).json({ name: "editorial-pose-atlas-mcp", version: "3.0.0", transport: "streamable-http", tools: TOOLS.map((t) => t.name) });
-  const body = typeof req.body === "string" ? JSON.parse(req.body || "{}") : req.body || {};
+  let body;
+  try { body = typeof req.body === "string" ? JSON.parse(req.body || "{}") : req.body || {}; }
+  catch { return res.status(200).json({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "parse error" } }); }
   const { id, method, params } = body;
+  if (id === undefined && String(method || "").startsWith("notifications/")) return res.status(202).end();
   const reply = (result) => res.status(200).json({ jsonrpc: "2.0", id: id ?? null, result });
   try {
     if (method === "initialize") return reply({ protocolVersion: params?.protocolVersion || "2025-03-26", capabilities: { tools: { listChanged: false } }, serverInfo: { name: "editorial-pose-atlas-mcp", title: "Editorial Pose & Lookbook Studio MCP", version: "3.0.0" }, instructions: "Geometry compose MCP: compose_recipe exact IDs with ordered references, one geometry source, one outfit source, at most one compatible modifier. Random tools use the same core." });
     if (method === "notifications/initialized" || method === "ping") return reply({});
     if (method === "tools/list") return reply({ tools: TOOLS });
     if (method === "tools/call") {
-      const out = callTool(params.name, params.arguments || {});
-      return reply({ content: [{ type: "text", text: JSON.stringify(out, null, 2) }], structuredContent: out });
+      try {
+        const out = callTool(params.name, params.arguments || {});
+        return reply({ content: [{ type: "text", text: JSON.stringify(out) }], structuredContent: out });
+      } catch (e) {
+        return reply({ content: [{ type: "text", text: "Error: " + String(e.message || e) }], isError: true });
+      }
     }
     return res.status(200).json({ jsonrpc: "2.0", id: id ?? null, error: { code: -32601, message: "method not found: " + method } });
   } catch (e) {
