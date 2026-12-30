@@ -26422,5 +26422,34 @@
    "posture": "standing",
    "camera": "eye"
   }
+ },
+ {
+  "id": "KAT-878",
+  "tema": "Facial Expressions",
+  "bucket": "mimik",
+  "nama": "Close-Up Open Mouth",
+  "isi": "Tight close-up, face filling most of the frame, chin slightly down and eyes lifted up into the lens, mouth opened wide in a soft rounded O, tongue resting flat and visible over the lower lip, brows relaxed, expectant and inviting mood.",
+  "sumber": "Viola request 30 Dec 2026 (close-up mulut terbuka)",
+  "prompt": "Tight close-up, face filling most of the frame, chin slightly down and eyes lifted up into the lens, mouth opened wide in a soft rounded O, tongue resting flat and visible over the lower lip, brows relaxed, expectant and inviting mood.",
+  "geometry": {
+   "posture": "closeup",
+   "camera": "closeup",
+   "gaze": "up",
+   "hands": "any",
+   "action_en": "Tight close-up, face filling most of the frame, chin slightly down and eyes lifted up into the lens, mouth opened wide in a soft rounded O, tongue resting flat and visible over the lower lip, brows relaxed, expectant and inviting mood.",
+   "scene_en": "clean editorial studio",
+   "scene_zh": "干净时装影棚",
+   "geometry_en": "Tight close-up, face filling most of the frame, chin slightly down and eyes lifted up into the lens, mouth opened wide in a soft rounded O, tongue resting flat and visible over the lower lip, brows relaxed, expectant and inviting mood. Camera: closeup framing. Setting: clean editorial studio.",
+   "geometry_zh": "面部特写占满画面大半，下巴微微低下、眼睛向上望进镜头，嘴唇张开成柔和的圆形，舌头平坦地伸出搭在下唇上清晰可见，眉毛放松，神情期待而邀约。"
+  },
+  "tags": {
+   "requires": [],
+   "scene_tags": [],
+   "gaze": "up",
+   "hands": "any",
+   "face_visible": true,
+   "posture": "closeup",
+   "camera": "closeup"
+  }
  }
 ]
