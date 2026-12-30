@@ -74,8 +74,10 @@ const TOOLS = [
   { name: "list_tema", description: "List catalog themes with entry counts.", inputSchema: { type: "object", properties: {} } },
   { name: "get_item_detail", description: "Fetch one exact item by type + ID with full metadata.", inputSchema: { type: "object", properties: { type: { type: "string", enum: ["character", "pose", "costume", "katalog"] }, id: { type: "string" } }, required: ["type", "id"] } },
   { name: "compose_recipe", description: "Compose exact IDs into ordered reference images + one clean prompt. Character XOR costume-as-identity, pose library geometry XOR tema geometry (tema becomes scene only when both given), at most ONE modifier (mimik/body/bumbu/hair). Incompatible modifier is dropped with a reason, never stacked.", inputSchema: { type: "object", properties: { character_id: { type: "string" }, costume_id: { type: "string" }, pose_id: { type: "string" }, tema_id: { type: "string" }, modifier_id: { type: "string" }, identity: { type: "boolean", description: "true = Image 1 is the user's subject reference, preserve identity" }, lang: { type: "string", enum: ["en", "zh"] } } } },
-  { name: "search_mastered", description: "Search 109 mastered pose-only prompts (exact, long format).", inputSchema: { type: "object", properties: { query: { type: "string" }, limit: { type: "number" } } } },
-  { name: "random_mastered", description: "One random mastered pose exact prompt. Identity from subject base, outfit follows anchor.", inputSchema: { type: "object", properties: {} } },
+  { name: "search_mastered", description: "Search 109 mastered pose-only prompts (exact, long format).", inputSchema: { type: "object", properties: { query: { type: "string" }, category: { type: "string" }, limit: { type: "number" }, offset: { type: "number" }, random: { type: "boolean" } } } },
+  { name: "random_mastered", description: "One random mastered pose exact prompt. Identity from subject base, outfit follows anchor. Alias of random_mastered_kombo.", inputSchema: { type: "object", properties: { query: { type: "string" }, category: { type: "string" }, exclude_ids: { type: "array", items: { type: "string" } }, identity: { type: "boolean" } } } },
+  { name: "mastered_only", description: "MASTERED ONLY: pick mastered pose(s) verbatim, NO stack. No character sheet, costume, katalog mimik/body/bumbu/hair, tema, or second pose. Subject base is identity only; prompt is used exactly as returned. Optional id for exact pick, query/category filter, count 1-10 distinct random picks, exclude_ids to avoid repeats.", inputSchema: { type: "object", properties: { id: { type: "string", description: "Exact MASTER-### id" }, query: { type: "string" }, category: { type: "string", description: "hot|boudoir|pool|wethair|rain|whitedress|bikini|mirror|shower|wetdress|bath|meigen|sydney" }, count: { type: "number", description: "1-10 distinct picks, default 1" }, exclude_ids: { type: "array", items: { type: "string" } }, identity: { type: "boolean", description: "true = Image 1 is user subject base, identity only" } } } },
+  { name: "random_mastered_kombo", description: "One random mastered-only kombo: mastered prompt verbatim alone, no 3-stack. Same as mastered_only count=1. For Viola random mastered rounds.", inputSchema: { type: "object", properties: { query: { type: "string" }, category: { type: "string" }, exclude_ids: { type: "array", items: { type: "string" } }, identity: { type: "boolean" } } } },
   { name: "random_kombo", description: "Anhao 3-stack random: character sheet (identity+outfit) + library pose + ONE katalog entry. level safe default, hot = full pool.", inputSchema: { type: "object", properties: { tema: { type: "string" }, mode: { type: "string", enum: ["auto", "pose_ref", "scene_catalog"] }, identity: { type: "boolean" }, level: { type: "string", enum: ["safe", "medium", "hot"], description: "medium (default) = pose 18+ allowed, outfit not double-hot; safe = no 18+ pose; hot = full pool" }, lang: { type: "string", enum: ["en", "zh"] } } } },
   { name: "random_combo", description: "Random pose + costume/character through compose_recipe core. level safe default.", inputSchema: { type: "object", properties: { identity: { type: "boolean" }, level: { type: "string", enum: ["safe", "medium", "hot"] }, lang: { type: "string", enum: ["en", "zh"] } } } },
 ];
@@ -288,6 +290,51 @@ function compose({ character, costume, pose, tema, modifier, identity, lang }) {
   };
 }
 
+// ---------- mastered only: verbatim prompt, never stacked (30 Dec 2026) ----------
+// Mastered prompts already carry pose+scene+expression in one long exact text.
+// Stacking character/katalog on top fights the geometry and gates, so these
+// tools return the prompt alone. Subject base = identity reference only.
+function masteredPayload(entry, identity) {
+  const prompt = entry.prompt_exact || entry.prompt_mastered;
+  return {
+    mode: "mastered_only",
+    stack: ["mastered_verbatim"],
+    no_stack: true,
+    instruction: "Use prompt verbatim exactly as returned. Subject base (Image 1) is identity only. Do NOT add character sheet, costume/outfit sheet, katalog mimik/body/bumbu/hair, tema, scene, or another pose. Do not shorten or rewrite the prompt.",
+    reference_images: identity ? [{ index: 1, role: "subject", id: "user_subject", label: "Subject reference (user supplied), identity only", image_url: null }] : [],
+    mastered: { id: entry.id, title: entry.title, desc: entry.desc, category: entry.category, tags: entry.tags, source: entry.source, file: entry.file },
+    prompt,
+    prompt_source: entry.prompt_exact ? "prompt_exact" : "prompt_mastered",
+    prompt_mastered: entry.prompt_mastered,
+    prompt_exact: entry.prompt_exact || null,
+  };
+}
+function masteredPool(args) {
+  let pool = mastered;
+  if (args.category) pool = pool.filter((e) => e.category.toLowerCase() === String(args.category).toLowerCase());
+  if (args.query) pool = pool.filter((e) => match(e, args.query));
+  const exclude = new Set(args.exclude_ids || []);
+  if (exclude.size) pool = pool.filter((e) => !exclude.has(e.id));
+  return pool;
+}
+function masteredOnly(args) {
+  if (args.id) {
+    const entry = findById(mastered, args.id);
+    if (!entry) throw new Error(`not found: mastered ${args.id}`);
+    return masteredPayload(entry, !!args.identity);
+  }
+  const pool = masteredPool(args);
+  if (!pool.length) throw new Error("mastered_only: no mastered entry matches query/category/exclude_ids");
+  const count = Math.min(10, Math.max(1, Math.floor(args.count || 1)));
+  const picks = [...pool].sort(() => Math.random() - 0.5).slice(0, count);
+  if (count === 1) return { ...masteredPayload(picks[0], !!args.identity), pool_size: pool.length };
+  return {
+    mode: "mastered_only", stack: ["mastered_verbatim"], no_stack: true, pool_size: pool.length,
+    instruction: "Each item is a standalone mastered prompt. Generate each verbatim alone, never combine items, never stack character/katalog/outfit sheet on top.",
+    items: picks.map((e) => masteredPayload(e, !!args.identity)),
+  };
+}
+
 function callTool(name, args = {}) {
   if (name === "get_stats") return { poses: allPoses.length, poses_mannequin: libraryPoses.length, poses_katalog_tema: temaPoses.length, poses_nsfw: allPoses.filter((x) => x.is_nsfw).length, costumes: data.costumes.length, characters: data.characters.length, katalog: katalog.length, mastered: mastered.length, buckets: Object.fromEntries([...new Set(katalog.map((e) => e.bucket))].map((b) => [b, byBucket(b).length])), mode: "geometry-compose-v3", source: "Editorial Reference Atlas + Geometry Catalog" };
   if (name === "search_poses") return search(allPoses.filter((x) => args.include_nsfw === false ? !x.is_nsfw : true), args);
@@ -320,6 +367,13 @@ function callTool(name, args = {}) {
     if (!pose && !tema) throw new Error("compose_recipe needs pose_id or tema_id");
     return compose({ character, costume, pose, tema, modifier, identity: !!args.identity, lang: args.lang });
   }
+  if (name === "search_mastered") {
+    let items = mastered;
+    if (args.category) items = items.filter((e) => e.category.toLowerCase() === String(args.category).toLowerCase());
+    return search(items, args);
+  }
+  if (name === "mastered_only") return masteredOnly(args);
+  if (name === "random_mastered" || name === "random_mastered_kombo") return masteredOnly({ ...args, count: 1 });
   if (name === "random_kombo" || name === "random_combo") {
     // ROMBAK TOTAL 29 Dec 2026, anhao 3-stack only:
     //   1. character sheet (identity + outfit baked in)
