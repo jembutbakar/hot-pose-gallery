@@ -1372,7 +1372,8 @@
       var KOMBO_SLOTS = [
         { key: 'character', kind: 'visual' },
         { key: 'pose', kind: 'visual' },
-        { key: 'mimik', kind: 'katalog' }
+        { key: 'mimik', kind: 'katalog' },
+        { key: 'bumbu', kind: 'katalog' }
       ];
       var ANGLE_ORDER = ['Front', '3/4 view', 'Side', 'High angle', 'Low angle', 'Back'];
       var COSTUME_KW = ['Black', 'White', 'Red', 'Pink', 'Blue', 'Purple', 'Green', 'Gold', 'Silver', 'Silk', 'Satin', 'Lace', 'Mesh', 'Stockings', 'Heels', 'Corset', 'Kimono', 'Maid', 'Dress', 'Skirt', 'Choker', 'Ribbon', 'Resort', 'Swimwear'];
@@ -2172,10 +2173,10 @@
             subject_sheet: charDesc || null,
             wardrobe: costDesc || null,
             pose_reference: poseDesc || null,
+            priority_expression_mandatory: s.mimik ? { name: s.mimik.nama, direction: s.mimik.isi, note: 'Facial expression must be clearly visible, never neutral; eyes, brows, lips and gaze all perform it.' } : null,
+            priority_bumbu_mandatory: s.bumbu ? { name: s.bumbu.nama, direction: s.bumbu.isi, note: 'Action accent must be clearly performed, not implied.' } : null,
             scene_theme: s.tema ? { name: s.tema.nama, direction: s.tema.isi } : null,
-            pose_mechanics: s.bumbu ? { name: s.bumbu.nama, direction: s.bumbu.isi } : null,
             body_line: s.body ? { name: s.body.nama, direction: s.body.isi } : null,
-            expression: s.mimik ? { name: s.mimik.nama, direction: s.mimik.isi } : null,
             hair_styling: s.hair ? { name: s.hair.nama, direction: s.hair.isi } : null,
             camera_framing: s.angle ? { name: s.angle.nama, direction: s.angle.isi } : null,
             atmosphere: s.mood ? { name: s.mood.nama, direction: s.mood.isi } : null,
@@ -2193,13 +2194,13 @@
               ? '• 人物神韵：严格保持参考人像的脸型、五官比例与自然真实肌肤纹理。'
               : '• 展示形态：保持无五官极简展示面容，肤色自然统一，聚焦服装剪裁与人体线条。'
           ];
+          if (s.mimik) zhLines.push('【最高优先级·面部表情，必须清晰可见】' + s.mimik.nama + '：' + (s.mimik.promptZh || s.mimik.isi) + ' 眼神、眉毛、嘴唇与下巴必须同时做出这个表情，绝不能是面无表情或中性脸；表情优先于服装卡上的人脸。');
+          if (s.bumbu) zhLines.push('【最高优先级·动作 bumbu，必须明确做出】' + s.bumbu.nama + '：' + (s.bumbu.promptZh || s.bumbu.isi) + ' 这个动作点必须在画面中清楚发生，不能省略、不能只暗示。');
           if (charDesc) zhLines.push('• 角色造型卡：参考 ' + sanitizeModelingText(s.character.raw.title || s.character.raw.title_en) + ' 的整体风格与配色细节。');
           if (costDesc) zhLines.push('• 服装穿搭：严格还原 ' + sanitizeModelingText(s.costume.raw.name || s.costume.raw.name_en) + ' 的版型剪裁、面料质感与配饰细节。');
           if (poseDesc) zhLines.push('• 动作参考：按照 ' + sanitizeModelingText(s.pose.raw.name || s.pose.raw.name_en) + '（' + angleLabel(s.pose.angle) + '）摆姿，体态自然协调。');
           if (s.tema) zhLines.push('• 场景主题：' + s.tema.nama + ' — ' + s.tema.isi);
-          if (s.bumbu) zhLines.push('• 姿态力学：' + s.bumbu.isi);
           if (s.body) zhLines.push('• 体态线条：' + s.body.isi);
-          if (s.mimik) zhLines.push('• 面部神态：' + s.mimik.isi);
           if (s.hair) zhLines.push('• 发型处理：' + s.hair.isi);
           if (s.angle) zhLines.push('• 镜头构图：' + s.angle.isi);
           if (s.mood) zhLines.push('• 光影氛围：' + s.mood.isi);
@@ -2211,13 +2212,13 @@
         parts.push(idMode === 'keep'
           ? '• Subject & Identity: Photorealistic high-fashion editorial portrait preserving consistent facial features, bone structure, and natural skin texture from the subject reference.'
           : '• Display Presentation: Full-body editorial lookbook presentation with a minimalist featureless display face and uniform natural skin finish, focusing cleanly on silhouette and garment drape.');
+        if (s.mimik) parts.push('PRIORITY — FACIAL EXPRESSION, MUST BE CLEARLY VISIBLE: ' + s.mimik.nama + '. ' + s.mimik.isi + ' Eyes, brows, lips, chin and gaze must all perform this expression; never a neutral or blank face. This expression overrides the face on the outfit card.');
+        if (s.bumbu) parts.push('PRIORITY — ACTION ACCENT (bumbu), MUST BE CLEARLY PERFORMED: ' + s.bumbu.nama + '. ' + s.bumbu.isi + ' This action must visibly happen in frame, never omitted or merely implied.');
         if (charDesc) parts.push('• Lookbook Ensemble: Styled following character lookbook sheet ' + charDesc + ', matching overall silhouette, layered pieces, and accessories.');
         if (costDesc) parts.push('• Wardrobe Styling: Dressed in ' + costDesc + ', preserving exact tailoring, fabric weave, color harmony, and footwear details.');
         if (poseDesc) parts.push('• Reference Pose: Adopting the posture geometry and proportion of ' + poseDesc + ', translated into natural human anatomy.');
         if (s.tema) parts.push('• Scene & Concept: ' + s.tema.nama + ' — ' + s.tema.isi);
-        if (s.bumbu) parts.push('• Pose Mechanics: ' + s.bumbu.isi);
         if (s.body) parts.push('• Body Line: ' + s.body.isi);
-        if (s.mimik) parts.push('• Expression & Gaze: ' + s.mimik.isi);
         if (s.hair) parts.push('• Hair Styling: ' + s.hair.isi);
         if (s.angle) parts.push('• Camera Framing: ' + s.angle.isi);
         if (s.mood) parts.push('• Lighting & Atmosphere: ' + s.mood.isi);
@@ -2454,7 +2455,7 @@
         // Medium default: pose 18+ allowed, outfit not double-hot (swim/bikini titles re-rolled).
         if (!KOMBO.locks.character) KOMBO.slots.character = pickRandom(DATA.characters);
         KOMBO.slots.costume = null; KOMBO.slots.tema = null; KOMBO.slots.mood = null;
-        KOMBO.slots.hair = null; KOMBO.slots.angle = null; KOMBO.slots.body = null; KOMBO.slots.bumbu = null;
+        KOMBO.slots.hair = null; KOMBO.slots.angle = null; KOMBO.slots.body = null; if (!KOMBO.locks.bumbu) KOMBO.slots.bumbu = null;
         if (!KOMBO.locks.pose) {
           var solo = DATA.poses.filter(function (p) { return p.id.indexOf('pair') !== 0; });
           KOMBO.slots.pose = pickRandom(solo.length ? solo : DATA.poses);
@@ -2464,9 +2465,14 @@
           var calm = DATA.characters.filter(function (c) { return !/swim|bikini/i.test(c.title_en || ''); });
           if (calm.length) KOMBO.slots.character = pickRandom(calm);
         }
+        // UI copy-to-ChatGPT stack: facial mimik AND bumbu both, correct buckets.
+        // (Old bug: one mimik/body/bumbu item was stuffed into the mimik slot,
+        //  so a bumbu roll produced a prompt with no facial expression at all.)
         if (!KOMBO.locks.mimik) {
-          var pool = DATA.katalog.filter(function (k) { return ['mimik', 'body', 'bumbu'].indexOf(k.bucket) !== -1; });
-          KOMBO.slots.mimik = pickRandom(pool);
+          KOMBO.slots.mimik = pickRandom(DATA.katalog.filter(function (k) { return k.bucket === 'mimik'; }));
+        }
+        if (!KOMBO.locks.bumbu) {
+          KOMBO.slots.bumbu = pickRandom(DATA.katalog.filter(function (k) { return k.bucket === 'bumbu'; }));
         }
         if (openDrawer) STATE.workbenchOpen = true;
         renderWorkbench();
