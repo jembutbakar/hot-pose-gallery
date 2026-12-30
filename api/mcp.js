@@ -221,7 +221,7 @@ function poseInfo(pose, tema) {
   const posture = src.posture || posePosture(src);
   const camera = (src.camera || src.tags?.camera || src.angle_en || "").toLowerCase();
   const closeup = posture === "closeup" || camera.includes("closeup") || /close-?up|faces close|face close|portrait crop|headshot/.test(text);
-  const backview = posture === "backview" || src.face_visible === false || src.tags?.face_visible === false || /back view|looking back|from behind/.test(text) && posture === "backview";
+  const backview = posture === "backview" || src.face_visible === false || src.tags?.face_visible === false || /back view|show the back|from behind|back to (the )?camera|rear view/.test(text); // "looking back" over shoulder keeps face visible, allowed
   const hands = src.hands || src.tags?.hands || "any";
   return {
     posture, camera, closeup, backview, hands,
