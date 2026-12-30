@@ -111,6 +111,20 @@ function outfitLevel(character) {
   return 0;
 }
 
+// Weighted character pick (30 Dec 2026): hot categories are only 220/1000,
+// uniform pick buried them (~22% of random). Weight the hot pool up per level,
+// star-budget re-roll below still rejects double-hot, so final hot share lands
+// lower than the pick weight in medium/safe (swim half of hot pool re-rolls
+// against nsfw poses). Targets: medium ~45% hot, hot ~75%, safe ~18%.
+const HOT_CATEGORIES = new Set(["纯欲辣妹", "泳装度假"]);
+const hotCharacters = data.characters.filter((c) => HOT_CATEGORIES.has(c.category));
+const lightCharacters = data.characters.filter((c) => !HOT_CATEGORIES.has(c.category));
+const HOT_PICK_WEIGHT = { safe: 0.30, medium: 0.55, hot: 0.75 };
+function pickCharacter(level) {
+  const w = HOT_PICK_WEIGHT[level] ?? HOT_PICK_WEIGHT.medium;
+  return pick(Math.random() < w ? hotCharacters : lightCharacters);
+}
+
 const byBucket = (b) => katalog.filter((e) => e.bucket === b);
 const findById = (arr, id) => arr.find((x) => x.id === id) || null;
 const clean = sanitizeModelingText;
@@ -315,7 +329,7 @@ function callTool(name, args = {}) {
     const level = args.level || "medium";
     let character, pose;
     for (let attempt = 0; attempt < 50; attempt++) {
-      character = pick(data.characters);
+      character = pickCharacter(level);
       const pool = allPoses.filter((x) => !/^pair/i.test(x.id) && (level !== "safe" || !x.is_nsfw));
       pose = pick(pool);
       // medium: pose 18+ allowed, outfit must not double-hot
