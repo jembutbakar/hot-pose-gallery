@@ -25378,5 +25378,1049 @@
    "posture": "general",
    "camera": "eye"
   }
+ },
+ {
+  "id": "KAT-842",
+  "tema": "Bumbu Kombo",
+  "bucket": "bumbu",
+  "nama": "Finger Bite Tease",
+  "isi": "One fingertip resting lightly between the lips, teeth catching the fingertip gently, chin slightly down, gaze direct into the lens, the other hand relaxed at the waist.",
+  "sumber": "Katalog Kombo FULL B7-B9/OC adapted + BM variants (riset 30 Dec 2026)",
+  "prompt": "One fingertip resting lightly between the lips, teeth catching the fingertip gently, chin slightly down, gaze direct into the lens, the other hand relaxed at the waist.",
+  "geometry": {
+   "posture": "general",
+   "camera": "eye",
+   "gaze": "front",
+   "hands": "one",
+   "action_en": "One fingertip resting lightly between the lips, teeth catching the fingertip gently, chin slightly down, gaze direct into the lens, the other hand relaxed at the waist.",
+   "scene_en": "clean editorial studio",
+   "scene_zh": "干净时装影棚",
+   "geometry_en": "One fingertip resting lightly between the lips, teeth catching the fingertip gently, chin slightly down, gaze direct into the lens, the other hand relaxed at the waist. Camera: eye framing. Setting: clean editorial studio.",
+   "geometry_zh": "一根指尖轻轻停在双唇之间，牙齿轻咬指尖，下巴微微低下，目光直视镜头，另一只手放松垂在腰侧。"
+  },
+  "tags": {
+   "requires": [],
+   "scene_tags": [],
+   "gaze": "front",
+   "hands": "one",
+   "face_visible": true,
+   "posture": "general",
+   "camera": "eye"
+  }
+ },
+ {
+  "id": "KAT-843",
+  "tema": "Bumbu Kombo",
+  "bucket": "bumbu",
+  "nama": "Fingertip Lip Trace",
+  "isi": "One fingertip tracing slowly along the lower lip from corner to center, head tilted slightly, half-lidded gaze into the lens, shoulders low.",
+  "sumber": "Katalog Kombo FULL B7-B9/OC adapted + BM variants (riset 30 Dec 2026)",
+  "prompt": "One fingertip tracing slowly along the lower lip from corner to center, head tilted slightly, half-lidded gaze into the lens, shoulders low.",
+  "geometry": {
+   "posture": "general",
+   "camera": "eye",
+   "gaze": "front",
+   "hands": "one",
+   "action_en": "One fingertip tracing slowly along the lower lip from corner to center, head tilted slightly, half-lidded gaze into the lens, shoulders low.",
+   "scene_en": "clean editorial studio",
+   "scene_zh": "干净时装影棚",
+   "geometry_en": "One fingertip tracing slowly along the lower lip from corner to center, head tilted slightly, half-lidded gaze into the lens, shoulders low. Camera: eye framing. Setting: clean editorial studio.",
+   "geometry_zh": "一根指尖沿下唇从唇角缓缓滑向中央，头部微微倾斜，半垂眼帘望向镜头，双肩放松下沉。"
+  },
+  "tags": {
+   "requires": [],
+   "scene_tags": [],
+   "gaze": "front",
+   "hands": "one",
+   "face_visible": true,
+   "posture": "general",
+   "camera": "eye"
+  }
+ },
+ {
+  "id": "KAT-844",
+  "tema": "Bumbu Kombo",
+  "bucket": "bumbu",
+  "nama": "Shoulder Strap Tug",
+  "isi": "One hand hooking a finger under the shoulder strap and easing it a fraction outward, the opposite shoulder dropped, chin turned toward the raised shoulder, gaze back to the lens.",
+  "sumber": "Katalog Kombo FULL B7-B9/OC adapted + BM variants (riset 30 Dec 2026)",
+  "prompt": "One hand hooking a finger under the shoulder strap and easing it a fraction outward, the opposite shoulder dropped, chin turned toward the raised shoulder, gaze back to the lens.",
+  "geometry": {
+   "posture": "general",
+   "camera": "eye",
+   "gaze": "front",
+   "hands": "one",
+   "action_en": "One hand hooking a finger under the shoulder strap and easing it a fraction outward, the opposite shoulder dropped, chin turned toward the raised shoulder, gaze back to the lens.",
+   "scene_en": "clean editorial studio",
+   "scene_zh": "干净时装影棚",
+   "geometry_en": "One hand hooking a finger under the shoulder strap and easing it a fraction outward, the opposite shoulder dropped, chin turned toward the raised shoulder, gaze back to the lens. Camera: eye framing. Setting: clean editorial studio.",
+   "geometry_zh": "一只手用手指勾住肩带，轻轻向外拉开少许，对侧肩膀下沉，下巴转向抬起的肩膀，目光回望镜头。"
+  },
+  "tags": {
+   "requires": [],
+   "scene_tags": [],
+   "gaze": "front",
+   "hands": "one",
+   "face_visible": true,
+   "posture": "general",
+   "camera": "eye"
+  }
+ },
+ {
+  "id": "KAT-845",
+  "tema": "Bumbu Kombo",
+  "bucket": "bumbu",
+  "nama": "Waistband Hook Pull",
+  "isi": "One thumb hooked into the waistband pulling it a fraction away from the waist, hip pushed to the opposite side, torso counter-rotated, gaze into the lens.",
+  "sumber": "Katalog Kombo FULL B7-B9/OC adapted + BM variants (riset 30 Dec 2026)",
+  "prompt": "One thumb hooked into the waistband pulling it a fraction away from the waist, hip pushed to the opposite side, torso counter-rotated, gaze into the lens.",
+  "geometry": {
+   "posture": "standing",
+   "camera": "eye",
+   "gaze": "front",
+   "hands": "one",
+   "action_en": "One thumb hooked into the waistband pulling it a fraction away from the waist, hip pushed to the opposite side, torso counter-rotated, gaze into the lens.",
+   "scene_en": "clean editorial studio",
+   "scene_zh": "干净时装影棚",
+   "geometry_en": "One thumb hooked into the waistband pulling it a fraction away from the waist, hip pushed to the opposite side, torso counter-rotated, gaze into the lens. Camera: eye framing. Setting: clean editorial studio.",
+   "geometry_zh": "一只拇指勾住腰头，轻轻向外拉开少许，髋部推向对侧，躯干反向转动，目光望向镜头。"
+  },
+  "tags": {
+   "requires": [],
+   "scene_tags": [],
+   "gaze": "front",
+   "hands": "one",
+   "face_visible": true,
+   "posture": "standing",
+   "camera": "eye"
+  }
+ },
+ {
+  "id": "KAT-846",
+  "tema": "Bumbu Kombo",
+  "bucket": "bumbu",
+  "nama": "Hair Tousle Sweep",
+  "isi": "One hand sweeping up through the hair from forehead to crown, elbow wide, head tipping into the hand, loose strands falling over one shoulder, gaze into the lens.",
+  "sumber": "Katalog Kombo FULL B7-B9/OC adapted + BM variants (riset 30 Dec 2026)",
+  "prompt": "One hand sweeping up through the hair from forehead to crown, elbow wide, head tipping into the hand, loose strands falling over one shoulder, gaze into the lens.",
+  "geometry": {
+   "posture": "general",
+   "camera": "eye",
+   "gaze": "front",
+   "hands": "one",
+   "action_en": "One hand sweeping up through the hair from forehead to crown, elbow wide, head tipping into the hand, loose strands falling over one shoulder, gaze into the lens.",
+   "scene_en": "clean editorial studio",
+   "scene_zh": "干净时装影棚",
+   "geometry_en": "One hand sweeping up through the hair from forehead to crown, elbow wide, head tipping into the hand, loose strands falling over one shoulder, gaze into the lens. Camera: eye framing. Setting: clean editorial studio.",
+   "geometry_zh": "一只手从额前向头顶梳理头发，手肘向外打开，头部轻靠向手掌，散落发丝垂过一侧肩膀，目光望向镜头。"
+  },
+  "tags": {
+   "requires": [],
+   "scene_tags": [],
+   "gaze": "front",
+   "hands": "one",
+   "face_visible": true,
+   "posture": "general",
+   "camera": "eye"
+  }
+ },
+ {
+  "id": "KAT-847",
+  "tema": "Bumbu Kombo",
+  "bucket": "bumbu",
+  "nama": "Hair Strand Twirl",
+  "isi": "One index finger twirling a loose strand of hair beside the cheek, elbow tucked, head tilted toward the hand, teasing half-smile, gaze into the lens.",
+  "sumber": "Katalog Kombo FULL B7-B9/OC adapted + BM variants (riset 30 Dec 2026)",
+  "prompt": "One index finger twirling a loose strand of hair beside the cheek, elbow tucked, head tilted toward the hand, teasing half-smile, gaze into the lens.",
+  "geometry": {
+   "posture": "general",
+   "camera": "eye",
+   "gaze": "front",
+   "hands": "one",
+   "action_en": "One index finger twirling a loose strand of hair beside the cheek, elbow tucked, head tilted toward the hand, teasing half-smile, gaze into the lens.",
+   "scene_en": "clean editorial studio",
+   "scene_zh": "干净时装影棚",
+   "geometry_en": "One index finger twirling a loose strand of hair beside the cheek, elbow tucked, head tilted toward the hand, teasing half-smile, gaze into the lens. Camera: eye framing. Setting: clean editorial studio.",
+   "geometry_zh": "一根食指在脸颊旁缠绕一缕散发，手肘收拢，头部向手的方向倾斜，唇边带戏谑半笑，目光望向镜头。"
+  },
+  "tags": {
+   "requires": [],
+   "scene_tags": [],
+   "gaze": "front",
+   "hands": "one",
+   "face_visible": true,
+   "posture": "general",
+   "camera": "eye"
+  }
+ },
+ {
+  "id": "KAT-848",
+  "tema": "Bumbu Kombo",
+  "bucket": "bumbu",
+  "nama": "Collarbone Nail Trace",
+  "isi": "Fingernails tracing one slow line along the collarbone toward the shoulder, neck elongated, chin lifted slightly, gaze drifting back to the lens.",
+  "sumber": "Katalog Kombo FULL B7-B9/OC adapted + BM variants (riset 30 Dec 2026)",
+  "prompt": "Fingernails tracing one slow line along the collarbone toward the shoulder, neck elongated, chin lifted slightly, gaze drifting back to the lens.",
+  "geometry": {
+   "posture": "general",
+   "camera": "eye",
+   "gaze": "front",
+   "hands": "one",
+   "action_en": "Fingernails tracing one slow line along the collarbone toward the shoulder, neck elongated, chin lifted slightly, gaze drifting back to the lens.",
+   "scene_en": "clean editorial studio",
+   "scene_zh": "干净时装影棚",
+   "geometry_en": "Fingernails tracing one slow line along the collarbone toward the shoulder, neck elongated, chin lifted slightly, gaze drifting back to the lens. Camera: eye framing. Setting: clean editorial studio.",
+   "geometry_zh": "指尖沿锁骨向肩膀缓缓划出一道线，脖颈拉长，下巴微微抬起，目光缓缓回到镜头。"
+  },
+  "tags": {
+   "requires": [],
+   "scene_tags": [],
+   "gaze": "front",
+   "hands": "one",
+   "face_visible": true,
+   "posture": "general",
+   "camera": "eye"
+  }
+ },
+ {
+  "id": "KAT-849",
+  "tema": "Bumbu Kombo",
+  "bucket": "bumbu",
+  "nama": "Neck Glide Hand",
+  "isi": "One hand gliding down the side of the neck to rest at the top of the chest, fingers spread softly, head tilted away from the hand, gaze into the lens.",
+  "sumber": "Katalog Kombo FULL B7-B9/OC adapted + BM variants (riset 30 Dec 2026)",
+  "prompt": "One hand gliding down the side of the neck to rest at the top of the chest, fingers spread softly, head tilted away from the hand, gaze into the lens.",
+  "geometry": {
+   "posture": "general",
+   "camera": "eye",
+   "gaze": "front",
+   "hands": "one",
+   "action_en": "One hand gliding down the side of the neck to rest at the top of the chest, fingers spread softly, head tilted away from the hand, gaze into the lens.",
+   "scene_en": "clean editorial studio",
+   "scene_zh": "干净时装影棚",
+   "geometry_en": "One hand gliding down the side of the neck to rest at the top of the chest, fingers spread softly, head tilted away from the hand, gaze into the lens. Camera: eye framing. Setting: clean editorial studio.",
+   "geometry_zh": "一只手沿颈侧滑下，停在胸口上方，手指柔和展开，头部向远离手的方向倾斜，目光望向镜头。"
+  },
+  "tags": {
+   "requires": [],
+   "scene_tags": [],
+   "gaze": "front",
+   "hands": "one",
+   "face_visible": true,
+   "posture": "general",
+   "camera": "eye"
+  }
+ },
+ {
+  "id": "KAT-850",
+  "tema": "Bumbu Kombo",
+  "bucket": "bumbu",
+  "nama": "Chin Rest Knuckles",
+  "isi": "Chin resting on curled knuckles, elbow propped, head weight settled into the hand, half-lidded gaze into the lens, shoulders relaxed.",
+  "sumber": "Katalog Kombo FULL B7-B9/OC adapted + BM variants (riset 30 Dec 2026)",
+  "prompt": "Chin resting on curled knuckles, elbow propped, head weight settled into the hand, half-lidded gaze into the lens, shoulders relaxed.",
+  "geometry": {
+   "posture": "general",
+   "camera": "eye",
+   "gaze": "front",
+   "hands": "one",
+   "action_en": "Chin resting on curled knuckles, elbow propped, head weight settled into the hand, half-lidded gaze into the lens, shoulders relaxed.",
+   "scene_en": "clean editorial studio",
+   "scene_zh": "干净时装影棚",
+   "geometry_en": "Chin resting on curled knuckles, elbow propped, head weight settled into the hand, half-lidded gaze into the lens, shoulders relaxed. Camera: eye framing. Setting: clean editorial studio.",
+   "geometry_zh": "下巴枕在弯曲的指节上，手肘有支撑，头部重量落在手上，半垂眼帘望向镜头，双肩放松。"
+  },
+  "tags": {
+   "requires": [],
+   "scene_tags": [],
+   "gaze": "front",
+   "hands": "one",
+   "face_visible": true,
+   "posture": "general",
+   "camera": "eye"
+  }
+ },
+ {
+  "id": "KAT-851",
+  "tema": "Bumbu Kombo",
+  "bucket": "bumbu",
+  "nama": "Both Hands Hair Lift",
+  "isi": "Both hands lifting the hair up and back from the nape, elbows wide and high, ribcage lifted, chin raised, gaze down into the lens.",
+  "sumber": "Katalog Kombo FULL B7-B9/OC adapted + BM variants (riset 30 Dec 2026)",
+  "prompt": "Both hands lifting the hair up and back from the nape, elbows wide and high, ribcage lifted, chin raised, gaze down into the lens.",
+  "geometry": {
+   "posture": "general",
+   "camera": "eye",
+   "gaze": "front",
+   "hands": "both",
+   "action_en": "Both hands lifting the hair up and back from the nape, elbows wide and high, ribcage lifted, chin raised, gaze down into the lens.",
+   "scene_en": "clean editorial studio",
+   "scene_zh": "干净时装影棚",
+   "geometry_en": "Both hands lifting the hair up and back from the nape, elbows wide and high, ribcage lifted, chin raised, gaze down into the lens. Camera: eye framing. Setting: clean editorial studio.",
+   "geometry_zh": "双手将头发从颈后向上向后托起，双肘高高向外打开，胸廓上提，下巴抬起，目光向下望向镜头。"
+  },
+  "tags": {
+   "requires": [],
+   "scene_tags": [],
+   "gaze": "front",
+   "hands": "both",
+   "face_visible": true,
+   "posture": "general",
+   "camera": "eye"
+  }
+ },
+ {
+  "id": "KAT-852",
+  "tema": "Bumbu Kombo",
+  "bucket": "bumbu",
+  "nama": "Lower Lip Bite Chin Down",
+  "isi": "Teeth gently catching the lower lip, chin dipped low, eyes peering up through the lashes into the lens, shoulders relaxed and low.",
+  "sumber": "Katalog Kombo FULL B7-B9/OC adapted + BM variants (riset 30 Dec 2026)",
+  "prompt": "Teeth gently catching the lower lip, chin dipped low, eyes peering up through the lashes into the lens, shoulders relaxed and low.",
+  "geometry": {
+   "posture": "general",
+   "camera": "eye",
+   "gaze": "front",
+   "hands": "any",
+   "action_en": "Teeth gently catching the lower lip, chin dipped low, eyes peering up through the lashes into the lens, shoulders relaxed and low.",
+   "scene_en": "clean editorial studio",
+   "scene_zh": "干净时装影棚",
+   "geometry_en": "Teeth gently catching the lower lip, chin dipped low, eyes peering up through the lashes into the lens, shoulders relaxed and low. Camera: eye framing. Setting: clean editorial studio.",
+   "geometry_zh": "牙齿轻轻咬住下唇，下巴低垂，双眼透过睫毛向上望向镜头，双肩放松下沉。"
+  },
+  "tags": {
+   "requires": [],
+   "scene_tags": [],
+   "gaze": "front",
+   "hands": "any",
+   "face_visible": true,
+   "posture": "general",
+   "camera": "eye"
+  }
+ },
+ {
+  "id": "KAT-853",
+  "tema": "Bumbu Kombo",
+  "bucket": "bumbu",
+  "nama": "Tongue Lip Trace",
+  "isi": "Tongue barely tracing the lower lip from one corner, head still, catlike stare locked on the lens, one shoulder raised slightly.",
+  "sumber": "Katalog Kombo FULL B7-B9/OC adapted + BM variants (riset 30 Dec 2026)",
+  "prompt": "Tongue barely tracing the lower lip from one corner, head still, catlike stare locked on the lens, one shoulder raised slightly.",
+  "geometry": {
+   "posture": "general",
+   "camera": "eye",
+   "gaze": "front",
+   "hands": "any",
+   "action_en": "Tongue barely tracing the lower lip from one corner, head still, catlike stare locked on the lens, one shoulder raised slightly.",
+   "scene_en": "clean editorial studio",
+   "scene_zh": "干净时装影棚",
+   "geometry_en": "Tongue barely tracing the lower lip from one corner, head still, catlike stare locked on the lens, one shoulder raised slightly. Camera: eye framing. Setting: clean editorial studio.",
+   "geometry_zh": "舌尖轻轻沿下唇一角划过，头部静止，猫一般的目光锁定镜头，一侧肩膀微微抬起。"
+  },
+  "tags": {
+   "requires": [],
+   "scene_tags": [],
+   "gaze": "front",
+   "hands": "any",
+   "face_visible": true,
+   "posture": "general",
+   "camera": "eye"
+  }
+ },
+ {
+  "id": "KAT-854",
+  "tema": "Bumbu Kombo",
+  "bucket": "bumbu",
+  "nama": "Wink Tongue Tease",
+  "isi": "One eye winked shut, tongue tip peeking at the corner of a parted smile, head tilted, one hand raised beside the cheek.",
+  "sumber": "Katalog Kombo FULL B7-B9/OC adapted + BM variants (riset 30 Dec 2026)",
+  "prompt": "One eye winked shut, tongue tip peeking at the corner of a parted smile, head tilted, one hand raised beside the cheek.",
+  "geometry": {
+   "posture": "general",
+   "camera": "eye",
+   "gaze": "front",
+   "hands": "one",
+   "action_en": "One eye winked shut, tongue tip peeking at the corner of a parted smile, head tilted, one hand raised beside the cheek.",
+   "scene_en": "clean editorial studio",
+   "scene_zh": "干净时装影棚",
+   "geometry_en": "One eye winked shut, tongue tip peeking at the corner of a parted smile, head tilted, one hand raised beside the cheek. Camera: eye framing. Setting: clean editorial studio.",
+   "geometry_zh": "一只眼睛眨闭，舌尖在微张笑容的唇角探出，头部倾斜，一只手抬在脸颊旁。"
+  },
+  "tags": {
+   "requires": [],
+   "scene_tags": [],
+   "gaze": "front",
+   "hands": "one",
+   "face_visible": true,
+   "posture": "general",
+   "camera": "eye"
+  }
+ },
+ {
+  "id": "KAT-855",
+  "tema": "Bumbu Kombo",
+  "bucket": "bumbu",
+  "nama": "Parted Lip Exhale Lean",
+  "isi": "Lips parted mid-exhale, torso leaning a fraction toward the lens, heavy-lidded gaze, hair falling forward over one shoulder.",
+  "sumber": "Katalog Kombo FULL B7-B9/OC adapted + BM variants (riset 30 Dec 2026)",
+  "prompt": "Lips parted mid-exhale, torso leaning a fraction toward the lens, heavy-lidded gaze, hair falling forward over one shoulder.",
+  "geometry": {
+   "posture": "general",
+   "camera": "eye",
+   "gaze": "front",
+   "hands": "any",
+   "action_en": "Lips parted mid-exhale, torso leaning a fraction toward the lens, heavy-lidded gaze, hair falling forward over one shoulder.",
+   "scene_en": "clean editorial studio",
+   "scene_zh": "干净时装影棚",
+   "geometry_en": "Lips parted mid-exhale, torso leaning a fraction toward the lens, heavy-lidded gaze, hair falling forward over one shoulder. Camera: eye framing. Setting: clean editorial studio.",
+   "geometry_zh": "双唇微张如正呼气，躯干向镜头方向微微前倾，眼帘沉沉，头发向前垂过一侧肩膀。"
+  },
+  "tags": {
+   "requires": [],
+   "scene_tags": [],
+   "gaze": "front",
+   "hands": "any",
+   "face_visible": true,
+   "posture": "general",
+   "camera": "eye"
+  }
+ },
+ {
+  "id": "KAT-856",
+  "tema": "Bumbu Kombo",
+  "bucket": "bumbu",
+  "nama": "Air Kiss Fingertips",
+  "isi": "Fingertips pressed to pursed lips then opening toward the lens in an air-kiss, chin up, eyes smiling, shoulders lifted playfully.",
+  "sumber": "Katalog Kombo FULL B7-B9/OC adapted + BM variants (riset 30 Dec 2026)",
+  "prompt": "Fingertips pressed to pursed lips then opening toward the lens in an air-kiss, chin up, eyes smiling, shoulders lifted playfully.",
+  "geometry": {
+   "posture": "general",
+   "camera": "eye",
+   "gaze": "front",
+   "hands": "one",
+   "action_en": "Fingertips pressed to pursed lips then opening toward the lens in an air-kiss, chin up, eyes smiling, shoulders lifted playfully.",
+   "scene_en": "clean editorial studio",
+   "scene_zh": "干净时装影棚",
+   "geometry_en": "Fingertips pressed to pursed lips then opening toward the lens in an air-kiss, chin up, eyes smiling, shoulders lifted playfully. Camera: eye framing. Setting: clean editorial studio.",
+   "geometry_zh": "指尖贴在嘟起的双唇上，随后向镜头打开送出飞吻，下巴抬起，眼中带笑，双肩俏皮上抬。"
+  },
+  "tags": {
+   "requires": [],
+   "scene_tags": [],
+   "gaze": "front",
+   "hands": "one",
+   "face_visible": true,
+   "posture": "general",
+   "camera": "eye"
+  }
+ },
+ {
+  "id": "KAT-857",
+  "tema": "Bumbu Kombo",
+  "bucket": "bumbu",
+  "nama": "Brow Raise Lip Corner",
+  "isi": "One eyebrow raised, one corner of the lips lifted in a knowing smirk, chin level, gaze locked on the lens, head tilted a fraction.",
+  "sumber": "Katalog Kombo FULL B7-B9/OC adapted + BM variants (riset 30 Dec 2026)",
+  "prompt": "One eyebrow raised, one corner of the lips lifted in a knowing smirk, chin level, gaze locked on the lens, head tilted a fraction.",
+  "geometry": {
+   "posture": "general",
+   "camera": "eye",
+   "gaze": "front",
+   "hands": "any",
+   "action_en": "One eyebrow raised, one corner of the lips lifted in a knowing smirk, chin level, gaze locked on the lens, head tilted a fraction.",
+   "scene_en": "clean editorial studio",
+   "scene_zh": "干净时装影棚",
+   "geometry_en": "One eyebrow raised, one corner of the lips lifted in a knowing smirk, chin level, gaze locked on the lens, head tilted a fraction. Camera: eye framing. Setting: clean editorial studio.",
+   "geometry_zh": "一侧眉毛挑起，一侧唇角上扬成会意的坏笑，下巴保持水平，目光锁定镜头，头部微微倾斜。"
+  },
+  "tags": {
+   "requires": [],
+   "scene_tags": [],
+   "gaze": "front",
+   "hands": "any",
+   "face_visible": true,
+   "posture": "general",
+   "camera": "eye"
+  }
+ },
+ {
+  "id": "KAT-858",
+  "tema": "Bumbu Kombo",
+  "bucket": "bumbu",
+  "nama": "Come Closer Lean",
+  "isi": "Torso leaning in toward the lens from the hips, one hand reaching low out of frame, chin down eyes up, hair swinging forward, intimate close framing.",
+  "sumber": "Katalog Kombo FULL B7-B9/OC adapted + BM variants (riset 30 Dec 2026)",
+  "prompt": "Torso leaning in toward the lens from the hips, one hand reaching low out of frame, chin down eyes up, hair swinging forward, intimate close framing.",
+  "geometry": {
+   "posture": "general",
+   "camera": "eye",
+   "gaze": "front",
+   "hands": "one",
+   "action_en": "Torso leaning in toward the lens from the hips, one hand reaching low out of frame, chin down eyes up, hair swinging forward, intimate close framing.",
+   "scene_en": "clean editorial studio",
+   "scene_zh": "干净时装影棚",
+   "geometry_en": "Torso leaning in toward the lens from the hips, one hand reaching low out of frame, chin down eyes up, hair swinging forward, intimate close framing. Camera: eye framing. Setting: clean editorial studio.",
+   "geometry_zh": "躯干从髋部向镜头方向探近，一只手向画面下方伸出，下巴低下双眼上抬，头发向前摆动，近距离亲密构图。"
+  },
+  "tags": {
+   "requires": [],
+   "scene_tags": [],
+   "gaze": "front",
+   "hands": "one",
+   "face_visible": true,
+   "posture": "general",
+   "camera": "eye"
+  }
+ },
+ {
+  "id": "KAT-859",
+  "tema": "Bumbu Kombo",
+  "bucket": "bumbu",
+  "nama": "Reach Toward Lens Palm Soft",
+  "isi": "One arm reaching straight toward the lens, fingers soft and slightly curled, shoulder rolled forward, head tilted behind the reaching hand, gaze into the lens.",
+  "sumber": "Katalog Kombo FULL B7-B9/OC adapted + BM variants (riset 30 Dec 2026)",
+  "prompt": "One arm reaching straight toward the lens, fingers soft and slightly curled, shoulder rolled forward, head tilted behind the reaching hand, gaze into the lens.",
+  "geometry": {
+   "posture": "general",
+   "camera": "eye",
+   "gaze": "front",
+   "hands": "one",
+   "action_en": "One arm reaching straight toward the lens, fingers soft and slightly curled, shoulder rolled forward, head tilted behind the reaching hand, gaze into the lens.",
+   "scene_en": "clean editorial studio",
+   "scene_zh": "干净时装影棚",
+   "geometry_en": "One arm reaching straight toward the lens, fingers soft and slightly curled, shoulder rolled forward, head tilted behind the reaching hand, gaze into the lens. Camera: eye framing. Setting: clean editorial studio.",
+   "geometry_zh": "一只手臂直直伸向镜头，手指柔和微卷，肩膀向前滚动，头部在伸出的手后倾斜，目光望向镜头。"
+  },
+  "tags": {
+   "requires": [],
+   "scene_tags": [],
+   "gaze": "front",
+   "hands": "one",
+   "face_visible": true,
+   "posture": "general",
+   "camera": "eye"
+  }
+ },
+ {
+  "id": "KAT-860",
+  "tema": "Bumbu Kombo",
+  "bucket": "bumbu",
+  "nama": "Beckoning Finger Curl",
+  "isi": "One index finger curling in a beckoning gesture at chest height, elbow tucked, chin dipped, teasing half-smile, gaze locked on the lens.",
+  "sumber": "Katalog Kombo FULL B7-B9/OC adapted + BM variants (riset 30 Dec 2026)",
+  "prompt": "One index finger curling in a beckoning gesture at chest height, elbow tucked, chin dipped, teasing half-smile, gaze locked on the lens.",
+  "geometry": {
+   "posture": "general",
+   "camera": "eye",
+   "gaze": "front",
+   "hands": "one",
+   "action_en": "One index finger curling in a beckoning gesture at chest height, elbow tucked, chin dipped, teasing half-smile, gaze locked on the lens.",
+   "scene_en": "clean editorial studio",
+   "scene_zh": "干净时装影棚",
+   "geometry_en": "One index finger curling in a beckoning gesture at chest height, elbow tucked, chin dipped, teasing half-smile, gaze locked on the lens. Camera: eye framing. Setting: clean editorial studio.",
+   "geometry_zh": "一根食指在胸口高度弯曲招手，手肘收拢，下巴低垂，唇边戏谑半笑，目光锁定镜头。"
+  },
+  "tags": {
+   "requires": [],
+   "scene_tags": [],
+   "gaze": "front",
+   "hands": "one",
+   "face_visible": true,
+   "posture": "general",
+   "camera": "eye"
+  }
+ },
+ {
+  "id": "KAT-861",
+  "tema": "Bumbu Kombo",
+  "bucket": "bumbu",
+  "nama": "Palm Press Glass",
+  "isi": "One palm pressed flat toward the lens as if against glass, fingers spread, face close beside the hand, gaze through the fingers into the lens.",
+  "sumber": "Katalog Kombo FULL B7-B9/OC adapted + BM variants (riset 30 Dec 2026)",
+  "prompt": "One palm pressed flat toward the lens as if against glass, fingers spread, face close beside the hand, gaze through the fingers into the lens.",
+  "geometry": {
+   "posture": "general",
+   "camera": "eye",
+   "gaze": "front",
+   "hands": "one",
+   "action_en": "One palm pressed flat toward the lens as if against glass, fingers spread, face close beside the hand, gaze through the fingers into the lens.",
+   "scene_en": "clean editorial studio",
+   "scene_zh": "干净时装影棚",
+   "geometry_en": "One palm pressed flat toward the lens as if against glass, fingers spread, face close beside the hand, gaze through the fingers into the lens. Camera: eye framing. Setting: clean editorial studio.",
+   "geometry_zh": "一只手掌平贴伸向镜头如同按在玻璃上，手指展开，脸贴近手旁，目光透过指间望向镜头。"
+  },
+  "tags": {
+   "requires": [],
+   "scene_tags": [],
+   "gaze": "front",
+   "hands": "one",
+   "face_visible": true,
+   "posture": "general",
+   "camera": "eye"
+  }
+ },
+ {
+  "id": "KAT-862",
+  "tema": "Bumbu Kombo",
+  "bucket": "bumbu",
+  "nama": "Over Shoulder Beckon",
+  "isi": "Body turned three-quarters away, looking back over the shoulder, one hand beckoning low behind the hip, chin close to the shoulder.",
+  "sumber": "Katalog Kombo FULL B7-B9/OC adapted + BM variants (riset 30 Dec 2026)",
+  "prompt": "Body turned three-quarters away, looking back over the shoulder, one hand beckoning low behind the hip, chin close to the shoulder.",
+  "geometry": {
+   "posture": "standing",
+   "camera": "eye",
+   "gaze": "front",
+   "hands": "one",
+   "action_en": "Body turned three-quarters away, looking back over the shoulder, one hand beckoning low behind the hip, chin close to the shoulder.",
+   "scene_en": "clean editorial studio",
+   "scene_zh": "干净时装影棚",
+   "geometry_en": "Body turned three-quarters away, looking back over the shoulder, one hand beckoning low behind the hip, chin close to the shoulder. Camera: eye framing. Setting: clean editorial studio.",
+   "geometry_zh": "身体四分之三转离镜头，回头越过肩膀望来，一只手在髋后低处招手，下巴贴近肩膀。"
+  },
+  "tags": {
+   "requires": [],
+   "scene_tags": [],
+   "gaze": "front",
+   "hands": "one",
+   "face_visible": true,
+   "posture": "standing",
+   "camera": "eye"
+  }
+ },
+ {
+  "id": "KAT-863",
+  "tema": "Bumbu Kombo",
+  "bucket": "bumbu",
+  "nama": "Kneeling Come Closer",
+  "isi": "Kneeling tall, torso leaning forward from the knees toward the lens, both hands resting on the thighs, chin down eyes up.",
+  "sumber": "Katalog Kombo FULL B7-B9/OC adapted + BM variants (riset 30 Dec 2026)",
+  "prompt": "Kneeling tall, torso leaning forward from the knees toward the lens, both hands resting on the thighs, chin down eyes up.",
+  "geometry": {
+   "posture": "kneeling",
+   "camera": "eye",
+   "gaze": "front",
+   "hands": "both",
+   "action_en": "Kneeling tall, torso leaning forward from the knees toward the lens, both hands resting on the thighs, chin down eyes up.",
+   "scene_en": "clean editorial studio",
+   "scene_zh": "干净时装影棚",
+   "geometry_en": "Kneeling tall, torso leaning forward from the knees toward the lens, both hands resting on the thighs, chin down eyes up. Camera: eye framing. Setting: clean editorial studio.",
+   "geometry_zh": "高跪姿，躯干从膝盖向镜头方向前倾，双手放在大腿上，下巴低下双眼上抬。"
+  },
+  "tags": {
+   "requires": [],
+   "scene_tags": [],
+   "gaze": "front",
+   "hands": "both",
+   "face_visible": true,
+   "posture": "kneeling",
+   "camera": "eye"
+  }
+ },
+ {
+  "id": "KAT-864",
+  "tema": "Bumbu Kombo",
+  "bucket": "bumbu",
+  "nama": "Hip Sway Counter Shoulder",
+  "isi": "Hips swayed to one side with weight on one leg, shoulders counter-rotated against the hips, waist pulled into a soft S curve, gaze back at the lens.",
+  "sumber": "Katalog Kombo FULL B7-B9/OC adapted + BM variants (riset 30 Dec 2026)",
+  "prompt": "Hips swayed to one side with weight on one leg, shoulders counter-rotated against the hips, waist pulled into a soft S curve, gaze back at the lens.",
+  "geometry": {
+   "posture": "standing",
+   "camera": "eye",
+   "gaze": "front",
+   "hands": "any",
+   "action_en": "Hips swayed to one side with weight on one leg, shoulders counter-rotated against the hips, waist pulled into a soft S curve, gaze back at the lens.",
+   "scene_en": "clean editorial studio",
+   "scene_zh": "干净时装影棚",
+   "geometry_en": "Hips swayed to one side with weight on one leg, shoulders counter-rotated against the hips, waist pulled into a soft S curve, gaze back at the lens. Camera: eye framing. Setting: clean editorial studio.",
+   "geometry_zh": "髋部摆向一侧，重心落在一只脚上，双肩与髋部反向转动，腰线拉成柔和的S形曲线，目光回望镜头。"
+  },
+  "tags": {
+   "requires": [],
+   "scene_tags": [],
+   "gaze": "front",
+   "hands": "any",
+   "face_visible": true,
+   "posture": "standing",
+   "camera": "eye"
+  }
+ },
+ {
+  "id": "KAT-865",
+  "tema": "Bumbu Kombo",
+  "bucket": "bumbu",
+  "nama": "Hip Push Diagonal Front",
+  "isi": "One hip pushed forward toward the lens, hip line diagonal, torso twisted back, one hand on the pushed hip, gaze into the lens.",
+  "sumber": "Katalog Kombo FULL B7-B9/OC adapted + BM variants (riset 30 Dec 2026)",
+  "prompt": "One hip pushed forward toward the lens, hip line diagonal, torso twisted back, one hand on the pushed hip, gaze into the lens.",
+  "geometry": {
+   "posture": "standing",
+   "camera": "eye",
+   "gaze": "front",
+   "hands": "one",
+   "action_en": "One hip pushed forward toward the lens, hip line diagonal, torso twisted back, one hand on the pushed hip, gaze into the lens.",
+   "scene_en": "clean editorial studio",
+   "scene_zh": "干净时装影棚",
+   "geometry_en": "One hip pushed forward toward the lens, hip line diagonal, torso twisted back, one hand on the pushed hip, gaze into the lens. Camera: eye framing. Setting: clean editorial studio.",
+   "geometry_zh": "一侧髋部向前送向镜头，髋线成斜线，躯干向后扭转，一只手放在送出的髋上，目光望向镜头。"
+  },
+  "tags": {
+   "requires": [],
+   "scene_tags": [],
+   "gaze": "front",
+   "hands": "one",
+   "face_visible": true,
+   "posture": "standing",
+   "camera": "eye"
+  }
+ },
+ {
+  "id": "KAT-866",
+  "tema": "Bumbu Kombo",
+  "bucket": "bumbu",
+  "nama": "Chest Lift Shoulder Roll",
+  "isi": "Chest lifted and open, shoulders rolled back and down, spine arched slightly, collarbones defined, chin raised, gaze into the lens.",
+  "sumber": "Katalog Kombo FULL B7-B9/OC adapted + BM variants (riset 30 Dec 2026)",
+  "prompt": "Chest lifted and open, shoulders rolled back and down, spine arched slightly, collarbones defined, chin raised, gaze into the lens.",
+  "geometry": {
+   "posture": "general",
+   "camera": "eye",
+   "gaze": "front",
+   "hands": "any",
+   "action_en": "Chest lifted and open, shoulders rolled back and down, spine arched slightly, collarbones defined, chin raised, gaze into the lens.",
+   "scene_en": "clean editorial studio",
+   "scene_zh": "干净时装影棚",
+   "geometry_en": "Chest lifted and open, shoulders rolled back and down, spine arched slightly, collarbones defined, chin raised, gaze into the lens. Camera: eye framing. Setting: clean editorial studio.",
+   "geometry_zh": "胸部抬起打开，双肩向后向下滚动，脊柱微微后弯，锁骨线条清晰，下巴抬起，目光望向镜头。"
+  },
+  "tags": {
+   "requires": [],
+   "scene_tags": [],
+   "gaze": "front",
+   "hands": "any",
+   "face_visible": true,
+   "posture": "general",
+   "camera": "eye"
+  }
+ },
+ {
+  "id": "KAT-867",
+  "tema": "Bumbu Kombo",
+  "bucket": "bumbu",
+  "nama": "Waist Cinch Hands Frame",
+  "isi": "Both hands framing the waist with fingers spread and thumbs forward, elbows out, waist drawn in, hips and shoulders opened outward, gaze into the lens.",
+  "sumber": "Katalog Kombo FULL B7-B9/OC adapted + BM variants (riset 30 Dec 2026)",
+  "prompt": "Both hands framing the waist with fingers spread and thumbs forward, elbows out, waist drawn in, hips and shoulders opened outward, gaze into the lens.",
+  "geometry": {
+   "posture": "general",
+   "camera": "eye",
+   "gaze": "front",
+   "hands": "both",
+   "action_en": "Both hands framing the waist with fingers spread and thumbs forward, elbows out, waist drawn in, hips and shoulders opened outward, gaze into the lens.",
+   "scene_en": "clean editorial studio",
+   "scene_zh": "干净时装影棚",
+   "geometry_en": "Both hands framing the waist with fingers spread and thumbs forward, elbows out, waist drawn in, hips and shoulders opened outward, gaze into the lens. Camera: eye framing. Setting: clean editorial studio.",
+   "geometry_zh": "双手以展开的手指框住腰部，拇指向前，双肘向外，腰部收紧，髋部与肩膀向外打开，目光望向镜头。"
+  },
+  "tags": {
+   "requires": [],
+   "scene_tags": [],
+   "gaze": "front",
+   "hands": "both",
+   "face_visible": true,
+   "posture": "general",
+   "camera": "eye"
+  }
+ },
+ {
+  "id": "KAT-868",
+  "tema": "Bumbu Kombo",
+  "bucket": "bumbu",
+  "nama": "Lower Back Dip Side",
+  "isi": "Lower back dipped inward in profile, waistline curving into a soft arc, hip line lifted, head turned back toward the lens over the shoulder.",
+  "sumber": "Katalog Kombo FULL B7-B9/OC adapted + BM variants (riset 30 Dec 2026)",
+  "prompt": "Lower back dipped inward in profile, waistline curving into a soft arc, hip line lifted, head turned back toward the lens over the shoulder.",
+  "geometry": {
+   "posture": "standing",
+   "camera": "eye",
+   "gaze": "front",
+   "hands": "any",
+   "action_en": "Lower back dipped inward in profile, waistline curving into a soft arc, hip line lifted, head turned back toward the lens over the shoulder.",
+   "scene_en": "clean editorial studio",
+   "scene_zh": "干净时装影棚",
+   "geometry_en": "Lower back dipped inward in profile, waistline curving into a soft arc, hip line lifted, head turned back toward the lens over the shoulder. Camera: eye framing. Setting: clean editorial studio.",
+   "geometry_zh": "侧面腰部向内微塌，腰线弯成柔和弧线，臀线随之上扬，头部回转越过肩膀望向镜头。"
+  },
+  "tags": {
+   "requires": [],
+   "scene_tags": [],
+   "gaze": "front",
+   "hands": "any",
+   "face_visible": true,
+   "posture": "standing",
+   "camera": "eye"
+  }
+ },
+ {
+  "id": "KAT-869",
+  "tema": "Bumbu Kombo",
+  "bucket": "bumbu",
+  "nama": "Seated Hip Shift",
+  "isi": "Seated with weight shifted onto one hip, legs angled to the opposite side, torso twisted back toward the lens, one hand planted behind.",
+  "sumber": "Katalog Kombo FULL B7-B9/OC adapted + BM variants (riset 30 Dec 2026)",
+  "prompt": "Seated with weight shifted onto one hip, legs angled to the opposite side, torso twisted back toward the lens, one hand planted behind.",
+  "geometry": {
+   "posture": "sitting",
+   "camera": "eye",
+   "gaze": "front",
+   "hands": "one",
+   "action_en": "Seated with weight shifted onto one hip, legs angled to the opposite side, torso twisted back toward the lens, one hand planted behind.",
+   "scene_en": "clean editorial studio",
+   "scene_zh": "干净时装影棚",
+   "geometry_en": "Seated with weight shifted onto one hip, legs angled to the opposite side, torso twisted back toward the lens, one hand planted behind. Camera: eye framing. Setting: clean editorial studio.",
+   "geometry_zh": "坐姿重心移向一侧髋部，双腿斜向对侧，躯干扭转回望镜头，一只手撑在身后。"
+  },
+  "tags": {
+   "requires": [],
+   "scene_tags": [],
+   "gaze": "front",
+   "hands": "one",
+   "face_visible": true,
+   "posture": "sitting",
+   "camera": "eye"
+  }
+ },
+ {
+  "id": "KAT-870",
+  "tema": "Bumbu Kombo",
+  "bucket": "bumbu",
+  "nama": "Seated Knee Up Toe Point",
+  "isi": "Seated tall with one knee bent up, calf flexed and toe pointed, arms resting loose, spine in a soft S line, gaze into the lens.",
+  "sumber": "Katalog Kombo FULL B7-B9/OC adapted + BM variants (riset 30 Dec 2026)",
+  "prompt": "Seated tall with one knee bent up, calf flexed and toe pointed, arms resting loose, spine in a soft S line, gaze into the lens.",
+  "geometry": {
+   "posture": "sitting",
+   "camera": "eye",
+   "gaze": "front",
+   "hands": "any",
+   "action_en": "Seated tall with one knee bent up, calf flexed and toe pointed, arms resting loose, spine in a soft S line, gaze into the lens.",
+   "scene_en": "clean editorial studio",
+   "scene_zh": "干净时装影棚",
+   "geometry_en": "Seated tall with one knee bent up, calf flexed and toe pointed, arms resting loose, spine in a soft S line, gaze into the lens. Camera: eye framing. Setting: clean editorial studio.",
+   "geometry_zh": "坐姿挺直，一侧膝盖弯起，小腿绷紧脚尖点地，双臂放松，脊柱成柔和S线，目光望向镜头。"
+  },
+  "tags": {
+   "requires": [],
+   "scene_tags": [],
+   "gaze": "front",
+   "hands": "any",
+   "face_visible": true,
+   "posture": "sitting",
+   "camera": "eye"
+  }
+ },
+ {
+  "id": "KAT-871",
+  "tema": "Bumbu Kombo",
+  "bucket": "bumbu",
+  "nama": "Ankle Cross Thigh Press",
+  "isi": "Seated with ankles crossed and thighs pressed together, seated tall, hands resting on the knees, chin level, gaze into the lens.",
+  "sumber": "Katalog Kombo FULL B7-B9/OC adapted + BM variants (riset 30 Dec 2026)",
+  "prompt": "Seated with ankles crossed and thighs pressed together, seated tall, hands resting on the knees, chin level, gaze into the lens.",
+  "geometry": {
+   "posture": "sitting",
+   "camera": "eye",
+   "gaze": "front",
+   "hands": "both",
+   "action_en": "Seated with ankles crossed and thighs pressed together, seated tall, hands resting on the knees, chin level, gaze into the lens.",
+   "scene_en": "clean editorial studio",
+   "scene_zh": "干净时装影棚",
+   "geometry_en": "Seated with ankles crossed and thighs pressed together, seated tall, hands resting on the knees, chin level, gaze into the lens. Camera: eye framing. Setting: clean editorial studio.",
+   "geometry_zh": "坐姿双脚踝交叉，大腿并拢贴合，坐姿挺直，双手放在膝盖上，下巴水平，目光望向镜头。"
+  },
+  "tags": {
+   "requires": [],
+   "scene_tags": [],
+   "gaze": "front",
+   "hands": "both",
+   "face_visible": true,
+   "posture": "sitting",
+   "camera": "eye"
+  }
+ },
+ {
+  "id": "KAT-872",
+  "tema": "Bumbu Kombo",
+  "bucket": "bumbu",
+  "nama": "Cat Stretch Overhead",
+  "isi": "Stretching tall with both arms overhead, ribcage lifted, waist elongated, head tipped back slightly, gaze returning to the lens.",
+  "sumber": "Katalog Kombo FULL B7-B9/OC adapted + BM variants (riset 30 Dec 2026)",
+  "prompt": "Stretching tall with both arms overhead, ribcage lifted, waist elongated, head tipped back slightly, gaze returning to the lens.",
+  "geometry": {
+   "posture": "general",
+   "camera": "eye",
+   "gaze": "front",
+   "hands": "both",
+   "action_en": "Stretching tall with both arms overhead, ribcage lifted, waist elongated, head tipped back slightly, gaze returning to the lens.",
+   "scene_en": "clean editorial studio",
+   "scene_zh": "干净时装影棚",
+   "geometry_en": "Stretching tall with both arms overhead, ribcage lifted, waist elongated, head tipped back slightly, gaze returning to the lens. Camera: eye framing. Setting: clean editorial studio.",
+   "geometry_zh": "双臂举过头顶向上伸展，胸廓上提，腰部拉长，头部微微后仰，目光回到镜头。"
+  },
+  "tags": {
+   "requires": [],
+   "scene_tags": [],
+   "gaze": "front",
+   "hands": "both",
+   "face_visible": true,
+   "posture": "general",
+   "camera": "eye"
+  }
+ },
+ {
+  "id": "KAT-873",
+  "tema": "Bumbu Kombo",
+  "bucket": "bumbu",
+  "nama": "Recline Palm Chest Lift",
+  "isi": "Leaning back on both palms, chest lifted toward the light, throat exposed, legs extended to one side, gaze into the lens.",
+  "sumber": "Katalog Kombo FULL B7-B9/OC adapted + BM variants (riset 30 Dec 2026)",
+  "prompt": "Leaning back on both palms, chest lifted toward the light, throat exposed, legs extended to one side, gaze into the lens.",
+  "geometry": {
+   "posture": "sitting",
+   "camera": "eye",
+   "gaze": "front",
+   "hands": "both",
+   "action_en": "Leaning back on both palms, chest lifted toward the light, throat exposed, legs extended to one side, gaze into the lens.",
+   "scene_en": "clean editorial studio",
+   "scene_zh": "干净时装影棚",
+   "geometry_en": "Leaning back on both palms, chest lifted toward the light, throat exposed, legs extended to one side, gaze into the lens. Camera: eye framing. Setting: clean editorial studio.",
+   "geometry_zh": "双掌撑地向后倚靠，胸部向光线方向抬起，喉部线条展开，双腿伸向一侧，目光望向镜头。"
+  },
+  "tags": {
+   "requires": [],
+   "scene_tags": [],
+   "gaze": "front",
+   "hands": "both",
+   "face_visible": true,
+   "posture": "sitting",
+   "camera": "eye"
+  }
+ },
+ {
+  "id": "KAT-874",
+  "tema": "Bumbu Kombo",
+  "bucket": "bumbu",
+  "nama": "Shoulder Leading Arch",
+  "isi": "Back arched just enough to accentuate the silhouette, one shoulder leading toward the lens, waist cinched by the twist, gaze over the leading shoulder.",
+  "sumber": "Katalog Kombo FULL B7-B9/OC adapted + BM variants (riset 30 Dec 2026)",
+  "prompt": "Back arched just enough to accentuate the silhouette, one shoulder leading toward the lens, waist cinched by the twist, gaze over the leading shoulder.",
+  "geometry": {
+   "posture": "general",
+   "camera": "eye",
+   "gaze": "front",
+   "hands": "any",
+   "action_en": "Back arched just enough to accentuate the silhouette, one shoulder leading toward the lens, waist cinched by the twist, gaze over the leading shoulder.",
+   "scene_en": "clean editorial studio",
+   "scene_zh": "干净时装影棚",
+   "geometry_en": "Back arched just enough to accentuate the silhouette, one shoulder leading toward the lens, waist cinched by the twist, gaze over the leading shoulder. Camera: eye framing. Setting: clean editorial studio.",
+   "geometry_zh": "背部微微后弯凸显轮廓，一侧肩膀向镜头方向领先，扭转收紧腰部，目光越过领先的肩膀望来。"
+  },
+  "tags": {
+   "requires": [],
+   "scene_tags": [],
+   "gaze": "front",
+   "hands": "any",
+   "face_visible": true,
+   "posture": "general",
+   "camera": "eye"
+  }
+ },
+ {
+  "id": "KAT-875",
+  "tema": "Bumbu Kombo",
+  "bucket": "bumbu",
+  "nama": "Spine S Hip Cocked",
+  "isi": "Spine curved in a soft S line, one hip cocked high, opposite shoulder dropped, neck elongated, gaze back at the lens.",
+  "sumber": "Katalog Kombo FULL B7-B9/OC adapted + BM variants (riset 30 Dec 2026)",
+  "prompt": "Spine curved in a soft S line, one hip cocked high, opposite shoulder dropped, neck elongated, gaze back at the lens.",
+  "geometry": {
+   "posture": "standing",
+   "camera": "eye",
+   "gaze": "front",
+   "hands": "any",
+   "action_en": "Spine curved in a soft S line, one hip cocked high, opposite shoulder dropped, neck elongated, gaze back at the lens.",
+   "scene_en": "clean editorial studio",
+   "scene_zh": "干净时装影棚",
+   "geometry_en": "Spine curved in a soft S line, one hip cocked high, opposite shoulder dropped, neck elongated, gaze back at the lens. Camera: eye framing. Setting: clean editorial studio.",
+   "geometry_zh": "脊柱弯成柔和的S线，一侧髋部高高顶起，对侧肩膀下沉，脖颈拉长，目光回望镜头。"
+  },
+  "tags": {
+   "requires": [],
+   "scene_tags": [],
+   "gaze": "front",
+   "hands": "any",
+   "face_visible": true,
+   "posture": "standing",
+   "camera": "eye"
+  }
+ },
+ {
+  "id": "KAT-876",
+  "tema": "Bumbu Kombo",
+  "bucket": "bumbu",
+  "nama": "Torso Twist Waist Cinch",
+  "isi": "Torso twisted to push one shoulder forward, waist cinched by the rotation, hips square, face turned back square to the lens.",
+  "sumber": "Katalog Kombo FULL B7-B9/OC adapted + BM variants (riset 30 Dec 2026)",
+  "prompt": "Torso twisted to push one shoulder forward, waist cinched by the rotation, hips square, face turned back square to the lens.",
+  "geometry": {
+   "posture": "general",
+   "camera": "eye",
+   "gaze": "front",
+   "hands": "any",
+   "action_en": "Torso twisted to push one shoulder forward, waist cinched by the rotation, hips square, face turned back square to the lens.",
+   "scene_en": "clean editorial studio",
+   "scene_zh": "干净时装影棚",
+   "geometry_en": "Torso twisted to push one shoulder forward, waist cinched by the rotation, hips square, face turned back square to the lens. Camera: eye framing. Setting: clean editorial studio.",
+   "geometry_zh": "躯干扭转将一侧肩膀向前送出，旋转收紧腰部，髋部保持正对，脸转回正对镜头。"
+  },
+  "tags": {
+   "requires": [],
+   "scene_tags": [],
+   "gaze": "front",
+   "hands": "any",
+   "face_visible": true,
+   "posture": "general",
+   "camera": "eye"
+  }
+ },
+ {
+  "id": "KAT-877",
+  "tema": "Bumbu Kombo",
+  "bucket": "bumbu",
+  "nama": "Knee Pop Hip Ease",
+  "isi": "One knee bent slightly to break the straight line, weight settled on the other leg, hip eased to one side, shoulders level, gaze into the lens.",
+  "sumber": "Katalog Kombo FULL B7-B9/OC adapted + BM variants (riset 30 Dec 2026)",
+  "prompt": "One knee bent slightly to break the straight line, weight settled on the other leg, hip eased to one side, shoulders level, gaze into the lens.",
+  "geometry": {
+   "posture": "standing",
+   "camera": "eye",
+   "gaze": "front",
+   "hands": "any",
+   "action_en": "One knee bent slightly to break the straight line, weight settled on the other leg, hip eased to one side, shoulders level, gaze into the lens.",
+   "scene_en": "clean editorial studio",
+   "scene_zh": "干净时装影棚",
+   "geometry_en": "One knee bent slightly to break the straight line, weight settled on the other leg, hip eased to one side, shoulders level, gaze into the lens. Camera: eye framing. Setting: clean editorial studio.",
+   "geometry_zh": "一侧膝盖微微弯曲打破直线，重心落在另一只脚上，髋部向一侧放松，双肩保持水平，目光望向镜头。"
+  },
+  "tags": {
+   "requires": [],
+   "scene_tags": [],
+   "gaze": "front",
+   "hands": "any",
+   "face_visible": true,
+   "posture": "standing",
+   "camera": "eye"
+  }
  }
 ]
