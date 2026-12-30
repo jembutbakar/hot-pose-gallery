@@ -1368,7 +1368,7 @@
         { id: 'bumbu', i18n: 'tab_bumbu', icon: '⚡' }
       ];
       var VALID_TABS = ['overview', 'favorites', 'poses', 'costumes', 'characters', 'tema', 'mimik', 'body', 'mood', 'hair', 'angle', 'bumbu', 'katalog', 'mastered'];
-      // 3-stack anhao: outfit sheet + pose + ONE katalog (mimik/body/bumbu)
+      // 4-stack: outfit sheet + pose + mimik + bumbu
       var KOMBO_SLOTS = [
         { key: 'character', kind: 'visual' },
         { key: 'pose', kind: 'visual' },
@@ -2451,7 +2451,7 @@
       }
 
       function rollRandomKombo(openDrawer) {
-        // 3-stack: character outfit sheet + pose + ONE katalog mimik/body/bumbu.
+        // 4-stack: character outfit sheet + pose + mimik + bumbu.
         // Medium default: pose 18+ allowed, outfit not double-hot (swim/bikini titles re-rolled).
         if (!KOMBO.locks.character) KOMBO.slots.character = pickRandom(DATA.characters);
         KOMBO.slots.costume = null; KOMBO.slots.tema = null; KOMBO.slots.mood = null;
