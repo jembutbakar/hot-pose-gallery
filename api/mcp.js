@@ -85,7 +85,7 @@ const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 // ---------- merged pose library: anhao mannequin poses + katalog scene themes ----------
 // Grill decisions 29 Dec 2026: scene themes become poses (one pool, 18+ filter),
 // katalog third slot = mimik/body/bumbu only, character = outfit source only
-// (face always Viola base), 220 hot characters stay, default level medium.
+// (face always Viola base), 1000 characters (220 hot + 780 light categories for star budget), default level medium.
 const HOT_GEOMETRY_RE = /lying|prone|kneel|hips out|looking back|arch|bridge|duck|side-lying|recline|卧|跪|趴|侧卧|仰卧|俯卧|顶胯|回眸|拱|桥/i;
 function classifyPoseNsfw(posture, text) {
   if (["lying", "kneeling", "backview"].includes(posture)) return true;
