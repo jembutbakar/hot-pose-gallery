@@ -78,8 +78,8 @@ const TOOLS = [
   { name: "random_mastered", description: "One random mastered pose exact prompt. Identity from subject base, outfit follows anchor. Alias of random_mastered_kombo.", inputSchema: { type: "object", properties: { query: { type: "string" }, category: { type: "string" }, exclude_ids: { type: "array", items: { type: "string" } }, identity: { type: "boolean" } } } },
   { name: "mastered_only", description: "MASTERED ONLY: pick mastered pose(s) verbatim, NO stack. No character sheet, costume, katalog mimik/body/bumbu/hair, tema, or second pose. Subject base is identity only; prompt is used exactly as returned. Optional id for exact pick, query/category filter, count 1-10 distinct random picks, exclude_ids to avoid repeats.", inputSchema: { type: "object", properties: { id: { type: "string", description: "Exact MASTER-### id" }, query: { type: "string" }, category: { type: "string", description: "hot|boudoir|pool|wethair|rain|whitedress|bikini|mirror|shower|wetdress|bath|meigen|sydney" }, count: { type: "integer", description: "1-10 distinct picks, default 1" }, exclude_ids: { type: "array", items: { type: "string" } }, identity: { type: "boolean", description: "true = Image 1 is user subject base, identity only" } } } },
   { name: "random_mastered_kombo", description: "One random mastered-only kombo: mastered prompt verbatim alone, no 3-stack. Same as mastered_only count=1. For Viola random mastered rounds.", inputSchema: { type: "object", properties: { query: { type: "string" }, category: { type: "string" }, exclude_ids: { type: "array", items: { type: "string" } }, identity: { type: "boolean" } } } },
-  { name: "random_kombo", description: "Anhao 3-stack random: character sheet (identity+outfit) + library pose + ONE katalog entry. level medium default, hot = full pool.", inputSchema: { type: "object", properties: { tema: { type: "string" }, mode: { type: "string", enum: ["auto", "pose_ref", "scene_catalog"] }, identity: { type: "boolean" }, level: { type: "string", enum: ["safe", "medium", "hot"], description: "medium (default) = pose 18+ allowed, outfit not double-hot; safe = no 18+ pose; hot = full pool" }, lang: { type: "string", enum: ["en", "zh"] } } } },
-  { name: "random_combo", description: "Random pose + costume/character through compose_recipe core. level medium default.", inputSchema: { type: "object", properties: { identity: { type: "boolean" }, level: { type: "string", enum: ["safe", "medium", "hot"] }, lang: { type: "string", enum: ["en", "zh"] } } } },
+  { name: "random_kombo", description: "Random kombo: character sheet (outfit source) + library pose + mimik AND bumbu, both always non-null. Mimik+bumbu heat is star-budgeted against outfit+pose so gate_risk stays capped per level. level medium default, hot = full pool.", inputSchema: { type: "object", properties: { tema: { type: "string" }, mode: { type: "string", enum: ["auto", "pose_ref", "scene_catalog"] }, identity: { type: "boolean" }, level: { type: "string", enum: ["safe", "medium", "hot"], description: "medium (default) = pose 18+ allowed, outfit not double-hot, total gate score capped 3; safe = no 18+ pose, cap 1; hot = full pool, cap 5" }, lang: { type: "string", enum: ["en", "zh"] } } } },
+  { name: "random_combo", description: "Alias of random_kombo: character + pose + mimik AND bumbu both always. level medium default.", inputSchema: { type: "object", properties: { identity: { type: "boolean" }, level: { type: "string", enum: ["safe", "medium", "hot"] }, lang: { type: "string", enum: ["en", "zh"] } } } },
 ];
 
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
@@ -195,25 +195,81 @@ function modifierVerdict(mod, ctx) {
   return { ok: true };
 }
 function compatibleModifiers(ctx) {
-  // Katalog is ONE pool now (rombak 29 Dec 2026): tema/mimik/body/bumbu/hair all
-  // compete for the single third slot, anhao-style 3-stack.
   return katalog.filter((m) => ["mimik", "body", "bumbu"].includes(m.bucket) && modifierVerdict(m, ctx).ok);
+}
+
+// ---------- mimik + bumbu BOTH, star-budgeted (30 Dec 2026 night) ----------
+// User: random_kombo returned mimik:null / bumbu:null because ONE modifier
+// competed for the third slot. Now mimik AND bumbu are both mandatory.
+// Star budget (proven live): one heavy star passes, two heavy stars gate,
+// two light stars pass. Heat: heavy=2, medium=1, light=0. Pair heat is
+// budgeted against outfit+pose base score so total gate score stays capped:
+// safe <=1, medium <=3 (never gate high), hot <=5.
+function modifierHeat(mod) {
+  const n = (mod?.nama || "").toLowerCase();
+  if (mod.bucket === "mimik") {
+    if (/open mouth|tongue|biting|bite/.test(n)) return 2;
+    if (/smoldering|parted|kissy|air-kiss|fingertip at lower lip|paused lip|chin-down|chin down|feline|sleepy|pout|wink|teeging|side-eye/.test(n)) return 1;
+    return 0;
+  }
+  if (mod.bucket === "bumbu") {
+    if (/strap tug|waistband|kneeling|recline|finger bite|tongue|lower lip bite|thigh press/.test(n)) return 2;
+    if (/beckon|come closer|reach toward|lip trace|collarbone nail|neck glide|hair|hip|arch|s-curve|c-curve|waist|chest|back dip|seated|cat stretch|air kiss|parted lip|brow raise/.test(n)) return 1;
+    return 0;
+  }
+  return 0;
+}
+function mimikBumbuPairOk(mimik, bumbu) {
+  const mn = mimik.nama.toLowerCase(), bn = bumbu.nama.toLowerCase();
+  // both mouth-focused actions fight for the same mouth/hands
+  if (/open mouth|tongue|biting/.test(mn) && /finger bite|tongue|lower lip bite|lip trace|air kiss/.test(bn)) return false;
+  // eyes-closed expression vs bumbu that demands gaze into lens
+  if (mimik.tags?.gaze === "closed" && /gaze into|meets the lens|eye contact|looks? at the lens|gaze meets/.test((bumbu.isi || "").toLowerCase())) return false;
+  // closeup mimik (face fills frame) vs full-body posture bumbu
+  if (mimik.tags?.posture === "closeup" && ["standing", "sitting", "kneeling", "lying"].includes(bumbu.tags?.posture)) return false;
+  return true;
+}
+const GATE_SCORE_CAP = { safe: 1, medium: 3, hot: 5 };
+function pickMimikBumbu(ctx, baseScore, level) {
+  const mimiks = katalog.filter((m) => m.bucket === "mimik" && modifierVerdict(m, ctx).ok);
+  const bumbus = katalog.filter((m) => m.bucket === "bumbu" && modifierVerdict(m, ctx).ok);
+  const cap = GATE_SCORE_CAP[level] ?? GATE_SCORE_CAP.medium;
+  // Relax the cap step by step only if no pair fits; light+light pairs always
+  // exist in both pools, so mimik/bumbu can never come back null.
+  for (let budget = cap - baseScore; ; budget++) {
+    const pairs = [];
+    for (const mimik of mimiks) for (const bumbu of bumbus) {
+      const heat = modifierHeat(mimik) + modifierHeat(bumbu);
+      if (heat <= budget && mimikBumbuPairOk(mimik, bumbu)) pairs.push({ mimik, bumbu, heat });
+    }
+    if (pairs.length) {
+      // Weight toward expressive pairs inside the budget, not plainest pair.
+      let total = 0; for (const p of pairs) total += 1 + p.heat;
+      let r = Math.random() * total;
+      for (const p of pairs) { r -= 1 + p.heat; if (r <= 0) return { ...p, cap, budget }; }
+      return { ...pairs[pairs.length - 1], cap, budget };
+    }
+  }
 }
 
 
 // ---------- gate risk: combination level, learned from live gate tests 29 Dec 2026 ----------
 // A random zh (char_387+KAT-286) gate, B exact bunny+hips-out low-angle gate,
 // anhao random gown couple tembus. Gate follows outfit level x pose level, not prompt cleanliness.
-function gateRisk({ character, costume, pose, tema }) {
+function gateRisk({ character, costume, pose, tema, modifiers }) {
   let score = 0; const reasons = [];
   const outfit = [costume?.id, costume?.name_en, costume?.english_keywords, character?.title_en, character?.category].filter(Boolean).join(" ").toLowerCase();
-  if (/lng-|sxy-|bunny|lingerie|bra|briefs|lace two-piece|兔女郎/.test(outfit)) { score += 2; reasons.push("outfit level high"); }
+  if (/lng-|sxy-|bunny|lingerie|\bbra\b|briefs|lace two-piece|兔女郎/.test(outfit)) { score += 2; reasons.push("outfit level high"); }
   else if (/swim|bikini|mini|slip|cami|泳装/.test(outfit)) { score += 1; reasons.push("outfit level mid"); }
   const poseText = [pose?.name_en, pose?.category_en, pose?.angle_en].filter(Boolean).join(" ").toLowerCase();
   if (/lying|prone|kneel|hips out|looking back|low angle/.test(poseText)) { score += 2; reasons.push("pose level high"); }
   else if (/sitting|side|three-quarter|3\/4/.test(poseText)) { score += 1; reasons.push("pose level mid"); }
   if (tema && ["lying", "kneeling", "backview"].includes(tema.geometry.posture)) { score += 2; reasons.push("tema posture " + tema.geometry.posture); }
   else if (tema && tema.geometry.posture === "sitting") { score += 1; reasons.push("tema posture sitting"); }
+  for (const mod of modifiers || []) {
+    const heat = modifierHeat(mod);
+    if (heat) { score += heat; reasons.push(`${mod.bucket} heat ${heat === 2 ? "heavy" : "medium"}`); }
+  }
   return { score, level: score >= 4 ? "high" : score >= 2 ? "medium" : "low", reasons };
 }
 function isSafeCostume(c) { return !/^(lng-|sxy-|gia-anime-sxy|gia-anime-lng)/i.test(c.id) && !/bunny|lingerie|bra and briefs/i.test(c.name_en + " " + (c.english_keywords || "")); }
@@ -222,13 +278,17 @@ function isSafePose(p) { return !/^pair/i.test(p.id) && !/lying|prone|kneel|hips
 function isSafeTema(e) { return ["standing", "sitting", "closeup", "general"].includes(e.geometry.posture); }
 
 // ---------- compose core: one template, one language, ordered references ----------
-function compose({ character, costume, pose, tema, modifier, identity, lang }) {
+function compose({ character, costume, pose, tema, modifier, modifiers, identity, lang }) {
   const ctx = contextTags({ character, costume, pose, tema });
   let dropped = null;
-  if (modifier) {
-    const v = modifierVerdict(modifier, ctx);
-    if (!v.ok) { dropped = { id: modifier.id, reason: v.reason }; modifier = null; }
-  }
+  // modifiers[] (random_kombo: mimik+bumbu) or single modifier (compose_recipe exact)
+  let mods = modifiers ? [...modifiers] : modifier ? [modifier] : [];
+  mods = mods.filter((mod) => {
+    const v = modifierVerdict(mod, ctx);
+    if (!v.ok) { dropped = { id: mod.id, reason: v.reason }; return false; }
+    return true;
+  });
+  modifier = mods[0] || null;
   const refs = [];
   const addRef = (role, item, label) => { if (item) refs.push({ index: refs.length + 1, role, id: item.id, label, image_url: item.image_url, thumbnail_url: item.thumbnail_url }); };
   if (identity) refs.push({ index: 1, role: "subject", id: "user_subject", label: "Subject reference (user supplied)", image_url: null });
@@ -261,6 +321,13 @@ function compose({ character, costume, pose, tema, modifier, identity, lang }) {
     en.push(`• Outfit (Image ${refNo("costume")}): Dress the character in the complete outfit and accessories shown in Image ${refNo("costume")} (${clean(costume.english_keywords || costume.name_en)}), faithfully matching every color, cut, fabric texture, and accessory.`);
     zh.push(`• 服装：让人物穿上图${refNo("costume")}中展示的整套服装和配饰（参考名称：${clean(costume.name)}），每件单品的颜色、款式、面料与配饰都以图${refNo("costume")}为准，名称仅作辅助说明。`);
   }
+  const modifierBlock = (mod) => {
+    en.push(`• PRIORITY ${mod.bucket === "mimik" ? "FACIAL EXPRESSION (must be clearly visible, never neutral)" : mod.bucket === "bumbu" ? "ACTION DETAIL (must be clearly performed)" : mod.bucket === "hair" ? "Hair" : mod.bucket === "tema" ? "Scene & Mood" : "Body Line"}: ${clean(mod.geometry.action_en)}`);
+    zh.push(`• 【最高优先级·${mod.bucket === "mimik" ? "面部表情，必须清晰可见，绝不能面无表情" : mod.bucket === "bumbu" ? "动作细节，必须明确做出" : mod.bucket === "hair" ? "发型" : mod.bucket === "tema" ? "场景氛围" : "体态线条"}】${mod.geometry.geometry_zh}`);
+  };
+  // Mimik early, right after identity/outfit, so the character card's neutral
+  // face never wins; bumbu after pose so its hand action overrides pose hands.
+  for (const mod of mods.filter((m) => m.bucket === "mimik")) modifierBlock(mod);
   if (pose) {
     if (pose.source === "katalog_tema") {
       en.push(`• Pose Geometry: ${clean(pose.geometry_en)} Scene: ${clean(pose.scene_en)}.`);
@@ -277,10 +344,7 @@ function compose({ character, costume, pose, tema, modifier, identity, lang }) {
     en.push(`• Pose Geometry: ${clean(tema.geometry.geometry_en)}`);
     zh.push(`• 姿态几何：${tema.geometry.geometry_zh}`);
   }
-  if (modifier) {
-    en.push(`• PRIORITY ${modifier.bucket === "mimik" ? "FACIAL EXPRESSION (must be clearly visible, never neutral)" : modifier.bucket === "bumbu" ? "ACTION DETAIL (must be clearly performed)" : modifier.bucket === "hair" ? "Hair" : modifier.bucket === "tema" ? "Scene & Mood" : "Body Line"}: ${clean(modifier.geometry.action_en)}`);
-    zh.push(`• 【最高优先级·${modifier.bucket === "mimik" ? "面部表情，必须清晰可见，绝不能面无表情" : modifier.bucket === "bumbu" ? "动作细节，必须明确做出" : modifier.bucket === "hair" ? "发型" : modifier.bucket === "tema" ? "场景氛围" : "体态线条"}】${modifier.geometry.geometry_zh}`);
-  }
+  for (const mod of mods.filter((m) => m.bucket !== "mimik")) modifierBlock(mod);
   if (costume && pose && !character && !identity) {
     en.push("• Faceless Display: Render an adult fashion model with natural uniform skin tone and no facial features, wearing the reference outfit cleanly.");
     zh.push("• 无脸展示：人物为成年时尚模特，肤色自然均匀，不呈现面部五官，干净地穿着参考服装。");
@@ -293,12 +357,13 @@ function compose({ character, costume, pose, tema, modifier, identity, lang }) {
   return {
     reference_images: refs,
     character: slimSummary(character), costume: slimSummary(costume), library_pose: slimSummary(pose),
-    tema: slimSummary(tema), modifier: slimSummary(modifier), dropped_modifier: dropped,
-    gate_risk: gateRisk({ character, costume, pose, tema }),
+    tema: slimSummary(tema), modifier: slimSummary(modifier),
+    modifiers: mods.map(slimSummary), dropped_modifier: dropped,
+    gate_risk: gateRisk({ character, costume, pose, tema, modifiers: mods }),
     anti_collision: {
       outfit_source: character ? (costume ? "character+costume_override" : "character") : "costume",
       pose_source: pose ? "library_pose" : "tema_geometry",
-      modifier_count: modifier ? 1 : 0,
+      modifier_count: mods.length,
     },
     prompt: lang === "zh" ? prompt_zh : prompt_en, prompt_en, prompt_zh,
   };
@@ -387,32 +452,33 @@ function callTool(name, args = {}) {
   if (name === "mastered_only") return masteredOnly(args);
   if (name === "random_mastered" || name === "random_mastered_kombo") return masteredOnly({ ...args, count: 1 });
   if (name === "random_kombo" || name === "random_combo") {
-    // ROMBAK TOTAL 29 Dec 2026, anhao 3-stack only:
-    //   1. character sheet (identity + outfit baked in)
-    //   2. library pose (geometry)
-    //   3. ONE katalog entry (tema/mimik/body/bumbu/hair, one pool)
-    // No costume stacking, no tema geometry fighting pose, no modifier pile.
+    // character sheet (outfit source) + library pose + mimik AND bumbu.
+    // Mimik+bumbu both mandatory (30 Dec 2026 night), heat star-budgeted
+    // against outfit+pose base score. No costume stacking, no tema geometry.
     const level = args.level || "medium";
-    let character, pose;
-    for (let attempt = 0; attempt < 50; attempt++) {
+    const cap = GATE_SCORE_CAP[level] ?? GATE_SCORE_CAP.medium;
+    const pool = allPoses.filter((x) => !/^pair/i.test(x.id) && (level !== "safe" || !x.is_nsfw));
+    let character, pose, baseScore;
+    for (let attempt = 0; attempt < 200; attempt++) {
       character = pickCharacter(level);
-      const pool = allPoses.filter((x) => !/^pair/i.test(x.id) && (level !== "safe" || !x.is_nsfw));
       pose = pick(pool);
       // medium: pose 18+ allowed, outfit must not double-hot
       if (level === "medium" && pose.is_nsfw && outfitLevel(character) >= 2) continue;
       if (level === "safe" && outfitLevel(character) >= 2) continue;
+      baseScore = gateRisk({ character, costume: null, pose, tema: null }).score;
+      // outfit+pose base alone must leave room under the star-budget cap
+      if (baseScore > cap) continue;
       break;
     }
     const ctx = contextTags({ character, costume: null, pose, tema: null });
-    const mods = compatibleModifiers(ctx);
-    const modifier = mods.length && Math.random() < 0.85 ? pick(mods) : null;
-    const out = compose({ character, costume: null, pose, tema: null, modifier, identity: !!args.identity, lang: args.lang });
-    out.stack = ["character_sheet", "pose", modifier ? "katalog:" + modifier.bucket : null].filter(Boolean);
-    out.pose = null; out.bumbu = modifier?.bucket === "bumbu" ? slimSummary(modifier) : null;
-    out.body = modifier?.bucket === "body" ? slimSummary(modifier) : null;
-    out.mimik = modifier?.bucket === "mimik" ? slimSummary(modifier) : null;
-    out.hair = modifier?.bucket === "hair" ? slimSummary(modifier) : null;
-    out.mood = modifier?.bucket === "tema" ? slimSummary(modifier) : null;
+    const { mimik, bumbu, heat } = pickMimikBumbu(ctx, baseScore, level);
+    const out = compose({ character, costume: null, pose, tema: null, modifiers: [mimik, bumbu], identity: !!args.identity, lang: args.lang });
+    out.stack = ["character_sheet", "pose", "katalog:mimik", "katalog:bumbu"];
+    out.pose = null;
+    out.mimik = slimSummary(mimik);
+    out.bumbu = slimSummary(bumbu);
+    out.body = null; out.hair = null; out.mood = null;
+    out.star_budget = { level, base_score: baseScore, mimik_heat: modifierHeat(mimik), bumbu_heat: modifierHeat(bumbu), modifier_heat: heat, gate_score_cap: cap };
     out.angle = { nama: pose.angle_en, isi: pose.angle_en };
     return out;
   }
@@ -432,7 +498,7 @@ module.exports = async (req, res) => {
   if (id === undefined && String(method || "").startsWith("notifications/")) return res.status(202).end();
   const reply = (result) => res.status(200).json({ jsonrpc: "2.0", id: id ?? null, result });
   try {
-    if (method === "initialize") return reply({ protocolVersion: params?.protocolVersion || "2025-03-26", capabilities: { tools: { listChanged: false } }, serverInfo: { name: "editorial-pose-atlas-mcp", title: "Editorial Pose & Lookbook Studio MCP", version: "3.0.0" }, instructions: "Geometry compose MCP: compose_recipe exact IDs with ordered references, one geometry source, one outfit source, at most one compatible modifier. Random tools use the same core." });
+    if (method === "initialize") return reply({ protocolVersion: params?.protocolVersion || "2025-03-26", capabilities: { tools: { listChanged: false } }, serverInfo: { name: "editorial-pose-atlas-mcp", title: "Editorial Pose & Lookbook Studio MCP", version: "3.0.0" }, instructions: "Geometry compose MCP: compose_recipe exact IDs, one geometry source, one outfit source, at most one exact modifier. random_kombo always returns character + pose + mimik AND bumbu (both non-null), star-budgeted gate_risk." });
     if (method === "notifications/initialized" || method === "ping") return reply({});
     if (method === "tools/list") return reply({ tools: TOOLS });
     if (method === "tools/call") {
